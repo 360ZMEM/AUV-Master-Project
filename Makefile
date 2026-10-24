@@ -1,6 +1,6 @@
 # Documentation entry points; implementation and outputs remain in thuthesis/.
-.PHONY: auv-thesis clean-auv-thesis distclean-auv-thesis auv-middle-defense auv-middle-defense-main auv-middle-defense-school verify-thuthesis
-auv-thesis clean-auv-thesis distclean-auv-thesis auv-middle-defense auv-middle-defense-main auv-middle-defense-school verify-thuthesis:
+.PHONY: auv-thesis auv-thesis-single clean-auv-thesis distclean-auv-thesis auv-middle-defense auv-middle-defense-single auv-middle-defense-main auv-middle-defense-school verify-thuthesis
+auv-thesis auv-thesis-single clean-auv-thesis distclean-auv-thesis auv-middle-defense auv-middle-defense-single auv-middle-defense-main auv-middle-defense-school verify-thuthesis:
 	$(MAKE) -C thuthesis $@
 
 # Isolated bibliography tooling; does not load ROS pytest plug-ins.

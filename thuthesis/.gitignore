@@ -21,6 +21,12 @@ build/*
 !build/auv-thesis/
 build/auv-thesis/*
 !build/auv-thesis/auv-thesis.pdf
+!build/auv-thesis-single/
+build/auv-thesis-single/*
+!build/auv-thesis-single/auv-thesis-single.pdf
+!build/middle-school-single/
+build/middle-school-single/*
+!build/middle-school-single/auv-middle-defense-single.pdf
 testfiles/**/*.pdf
 
 ## Core latex/pdflatex auxiliary files:

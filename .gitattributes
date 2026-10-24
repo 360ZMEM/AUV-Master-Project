@@ -37,6 +37,8 @@ docs/internals/figures/**/*.png filter=lfs diff=lfs merge=lfs -text
 /thuthesis/build/auv-thesis/auv-thesis.pdf filter=lfs diff=lfs merge=lfs -text
 /thuthesis/build/middle-main/auv-middle-defense-main.pdf filter=lfs diff=lfs merge=lfs -text
 /thuthesis/build/middle-school/auv-middle-defense-school.pdf filter=lfs diff=lfs merge=lfs -text
+/thuthesis/build/auv-thesis-single/auv-thesis-single.pdf filter=lfs diff=lfs merge=lfs -text
+/thuthesis/build/middle-school-single/auv-middle-defense-single.pdf filter=lfs diff=lfs merge=lfs -text
 /thuthesis/backups/*/*.pdf filter=lfs diff=lfs merge=lfs -text
 /docs/thesis/bibliography/**/before/*.pdf filter=lfs diff=lfs merge=lfs -text
 /thuthesis/middle/figures/**/*.pdf filter=lfs diff=lfs merge=lfs -text

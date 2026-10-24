@@ -33,16 +33,26 @@ else
 	RM = rm -f
 endif
 
-.PHONY: all all-dev clean clean-auv-thesis distclean-auv-thesis preview-auv-thesis distclean dist thesis auv-thesis viewthesis viewauvthesis doc viewdoc cls check save test FORCE_MAKE
+.PHONY: all all-dev clean clean-auv-thesis distclean-auv-thesis preview-auv-thesis distclean dist thesis auv-thesis auv-thesis-single viewthesis viewauvthesis doc viewdoc cls check save test FORCE_MAKE
 
 thesis: $(THESIS).pdf
 
 auv-thesis: $(AUV_THESIS_PDF)
 
+# These editing copies contain the substantive text inline.  Never regenerate
+# them during a build: an AI or author may have edited the single file directly.
+auv-thesis-single: verify-thuthesis
+	$(LATEXMK) -recorder -outdir=build/auv-thesis-single auv-thesis-single
+	python3 ../tools/check_middle_build.py build/auv-thesis-single/auv-thesis-single
+
 # Both report variants share auv-middle-defense.tex and middle/*.tex.
 # Template updates are explicit: python3 ../tools/manage_thuthesis.py fetch/activate.
-.PHONY: auv-middle-defense auv-middle-defense-main auv-middle-defense-school verify-thuthesis
+.PHONY: auv-middle-defense auv-middle-defense-single auv-middle-defense-main auv-middle-defense-school verify-thuthesis
 auv-middle-defense: auv-middle-defense-school
+
+auv-middle-defense-single: verify-thuthesis
+	$(LATEXMK) -recorder -outdir=build/middle-school-single auv-middle-defense-single
+	python3 ../tools/check_middle_build.py build/middle-school-single/auv-middle-defense-single
 
 verify-thuthesis:
 	python3 ../tools/manage_thuthesis.py verify
