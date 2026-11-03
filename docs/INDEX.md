@@ -1,6 +1,6 @@
 # AUV 文档总入口
 
-当前文档以本目录为唯一入口。接手顺序：[根 AGENTS](../AGENTS.md) → [根 README](../README.md) → 本页 → 当前模块文档 → 目标代码与测试。`.trae/documents/`、`docs_old/` 和已从工作区移出的 `docs_new/` 是历史或本地资料，不能作为当前事实源；其有效安装知识已迁入[安装说明](user-guide/00_install.md)。
+当前文档以本目录为唯一入口。接手顺序：[根 AGENTS](../AGENTS.md) → [根 README](../README.md) → 本页 → 当前模块文档 → 目标代码与测试。`.trae/documents/` 是历史资料；本地 `docs_old/` 镜像已在[逐文件核查](handover/DOCS_OLD_REVIEW.md)后删除，`docs_new/` 已从工作区移出，二者都不是当前事实源。有效安装知识已迁入[安装说明](user-guide/00_install.md)。
 
 | 任务 | 入口 | 事实边界 |
 | --- | --- | --- |

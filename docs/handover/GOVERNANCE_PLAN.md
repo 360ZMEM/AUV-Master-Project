@@ -5,7 +5,7 @@
 | ID | 原始问题 / 事实源 | 决定与目标 | 风险、验收及下一入口 |
 | --- | --- | --- | --- |
 | GOV-01 | 根 README 含旧机器路径、缺失依赖旧结论；`common/env_utils.py`、本机检查 | 改为平台前提和离线 quickstart；`README.md`、`user-guide/00_install.md` | 检查平台命令及 smoke 参数；跨机不可沿用本机依赖状态 |
-| GOV-02 | `docs_new` 在本轮前已被标记删除，`docs_old/01_getting_started/02_quick_install.md` 有独立安装知识 | 将有效内容筛选迁到 `docs/user-guide/00_install.md`；保留旧源本地 | 32 份旧 Markdown 已与 HEAD 逐文件比对，见 `DOCS_OLD_COMPARISON.json`；其余 31 份与当前 `docs/` 的知识差异待核 |
+| GOV-02 | `docs_new` 在本轮前已被标记删除，`docs_old/01_getting_started/02_quick_install.md` 有安装线索 | 有效内容筛入 `docs/user-guide/00_install.md`；2026-11-03 逐文件核查后删除本地旧镜像 | 32 份旧 Markdown 与 HEAD 的差异见 `DOCS_OLD_COMPARISON.json`；现行用途、风险和 Git 恢复方法见 [DOCS_OLD_REVIEW](DOCS_OLD_REVIEW.md) |
 | GOV-03 | `docs/INDEX.md`、`docs/user-guide/INDEX.md` 曾指不存在的无编号路径；README 指缺失 `prompt.md` | 唯一入口 `docs/INDEX.md`，修正当前入口链接 | `tools/docs_governance.py --check-entries`；全仓遗留链接继续逐项修复 |
 | GOV-04 | 根与 docs AGENTS 重复主线命令且旧绝对路径 | 根管 Git/证据/硬件，docs 管文档与图源 | 对照两个文件、当前模块文档；避免改变论文事实源 |
 | GOV-05 | `passed.flag` 与退出码可能被误作正式通过；`_lib.sh` 和 S0-S5 | 结构化记录、匹配前序证据、真实授权门；`tools/rd_acceptance.py` | 离线负向测试 + mock dry-run；实际控制行为变更仍需独立现场复核 |

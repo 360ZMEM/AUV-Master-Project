@@ -13,3 +13,7 @@
 | 原始实验数据、图源、论文 PDF、专利草稿 | 本轮不清理 | 由各自事实源及 Git/LFS 记录维护 |
 
 本轮没有证明可安全删除的辅助代码，因此实际删除数为 0。对 `docs_new` 或 `docs_old` 的其余内容继续按 [GOV-02](GOVERNANCE_PLAN.md) 比较；未证明冗余的文件保持历史或待核。
+
+## 2026-11-03 后续清理
+
+根据用户明确要求，已对 `docs_old/` 的 32 份 Markdown 逐文件核查现行用途，结果见 [DOCS_OLD_REVIEW.md](DOCS_OLD_REVIEW.md)。其中可直接采用的安装知识此前已进入现行安装页；其余旧操作命令、硬件参数和安全结论未经同版证据确认，部分与当前代码或旧文档自身矛盾。32 份正文均可从 Git 中的 `docs_new/` 旧版本恢复，6 个 `.gitkeep` 无独立内容。因此本次仅删除被忽略的本地 `docs_old/` 目录（38 个文件，其中 6 个为 `.gitkeep`；不含任何 Git 跟踪删除）。需要恢复单份时：`git show 929c68a:docs_new/01_getting_started/02_quick_install.md`；其他文件按相同相对路径替换。原先 `docs_new/` 的 38 个工作区删除标记仍由其修改方处理。

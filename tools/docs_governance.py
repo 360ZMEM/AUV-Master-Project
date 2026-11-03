@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
 import subprocess
@@ -36,22 +35,14 @@ def commit_map() -> dict[str, str]:
 
 
 def paths() -> list[str]:
-    current = set(git("ls-files", "-co", "--exclude-standard", "--", "*.md").splitlines())
-    # docs_old is intentionally ignored by Git, yet its local history needs
-    # inventory and per-file comparison before any cleanup decision.
-    current.update(str(path.relative_to(ROOT)) for path in (ROOT / "docs_old").rglob("*.md"))
-    return sorted(current)
+    return sorted(set(git("ls-files", "-co", "--exclude-standard", "--", "*.md").splitlines()))
 
 
 def classification(path: str, exists: bool) -> tuple[str, str, str | None, str]:
     if not exists:
         return "UNRESOLVED", "preserve parallel-session deletion; inspect before commit", "docs/INDEX.md", "tracked path absent in current worktree"
-    if path == "docs_old/01_getting_started/02_quick_install.md":
-        return "HISTORICAL", "knowledge migrated; retain ignored source locally", "docs/user-guide/00_install.md", "old commands have unverified and unsafe assumptions"
     if path.startswith((".trae/", "docs/thesis/paper/")):
         return "HISTORICAL", "retain with date and scope", "docs/INDEX.md", "historical research or agent material"
-    if path.startswith("docs_old/"):
-        return "HISTORICAL", "retain locally pending comparison", "docs/INDEX.md", "ignored prior documentation"
     if path in ENTRIES or path == "docs/user-guide/00_install.md":
         return "CANONICAL", "maintain", None, "designated current entry"
     if path.startswith(("docs/", "thuthesis/", "real_experiments/", "PPT制作/")):
@@ -103,28 +94,6 @@ def inventory() -> list[dict]:
     return result
 
 
-def compare_docs_old() -> list[dict]:
-    result = []
-    for path in git("ls-files", "docs_new").splitlines():
-        if not path.endswith(".md"):
-            continue
-        old_path = path.replace("docs_new/", "docs_old/", 1)
-        old = ROOT / old_path
-        source = subprocess.check_output(["git", "-C", str(ROOT), "show", f"HEAD:{path}"])
-        actual = old.read_bytes() if old.is_file() else None
-        normalized = lambda data: data.replace(b"\r\n", b"\n")
-        result.append({
-            "tracked_source_at_head": path, "local_old_path": old_path,
-            "source_sha256": hashlib.sha256(source).hexdigest(),
-            "old_sha256": hashlib.sha256(actual).hexdigest() if actual is not None else None,
-            "classification": ("MISSING" if actual is None else "BYTE_IDENTICAL" if actual == source
-                               else "LINE_ENDINGS_ONLY" if normalized(actual) == normalized(source)
-                               else "CONTENT_DIFFERENT"),
-            "action": "inspect current docs before deletion; preserve source in Git history",
-        })
-    return result
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
@@ -149,8 +118,6 @@ def main() -> int:
         dest.mkdir(parents=True, exist_ok=True)
         (dest / "ASSET_INDEX.json").write_text(json.dumps(assets, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         (dest / "DOC_LINK_REPORT.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        (dest / "DOCS_OLD_COMPARISON.json").write_text(
-            json.dumps(compare_docs_old(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     scope = set(ENTRIES) if args.check_entries else None
     relevant = [item for item in broken if (scope is None or item["source"] in scope)
                 and (not args.check_active or item in active)]

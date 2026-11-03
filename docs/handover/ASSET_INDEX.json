@@ -3924,7 +3924,7 @@
     "title": "AUV 硕士研究项目协作约定",
     "purpose": "AUV 硕士研究项目协作约定",
     "owner_scope": "root",
-    "last_commit": "f7e5658aec79174a7b3694e4ae5ada16170c04d4",
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [],
     "canonical_target": null,
@@ -5574,7 +5574,7 @@
     "title": "AUV Master Project",
     "purpose": "AUV Master Project",
     "owner_scope": "root",
-    "last_commit": "07c6038e35b1c7d7630a6643f83dac1a5438e9e1",
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -5730,7 +5730,7 @@
     "title": "AUV Decision ROS Package (auv_decision_ros)",
     "purpose": "AUV Decision ROS Package (auv_decision_ros)",
     "owner_scope": "brain_linux",
-    "last_commit": "6ed3fbfb7e403743e7ecb816a7374f459f209aba",
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -5894,7 +5894,7 @@
     "title": "文档治理约定",
     "purpose": "文档治理约定",
     "owner_scope": "docs",
-    "last_commit": "966e21fd396a3fb09706030a2332f6acef0d7d32",
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -5920,7 +5920,7 @@
     "title": "AUV 文档总入口",
     "purpose": "AUV 文档总入口",
     "owner_scope": "docs",
-    "last_commit": "f7e5658aec79174a7b3694e4ae5ada16170c04d4",
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -5933,6 +5933,12 @@
         "raw": "../README.md",
         "kind": "internal",
         "target": "README.md",
+        "exists": true
+      },
+      {
+        "raw": "handover/DOCS_OLD_REVIEW.md",
+        "kind": "internal",
+        "target": "docs/handover/DOCS_OLD_REVIEW.md",
         "exists": true
       },
       {
@@ -6072,7 +6078,7 @@
     "title": "Jetson Orin NX 部署主线上下文",
     "purpose": "Jetson Orin NX 部署主线上下文",
     "owner_scope": "docs",
-    "last_commit": "f7e5658aec79174a7b3694e4ae5ada16170c04d4",
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -7522,7 +7528,7 @@
     "title": "清理与保留清单",
     "purpose": "清理与保留清单",
     "owner_scope": "docs",
-    "last_commit": null,
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -7554,6 +7560,12 @@
         "kind": "internal",
         "target": "docs/handover/GOVERNANCE_PLAN.md",
         "exists": true
+      },
+      {
+        "raw": "DOCS_OLD_REVIEW.md",
+        "kind": "internal",
+        "target": "docs/handover/DOCS_OLD_REVIEW.md",
+        "exists": true
       }
     ],
     "canonical_target": "docs/INDEX.md",
@@ -7566,7 +7578,7 @@
     "title": "冲突台账",
     "purpose": "冲突台账",
     "owner_scope": "docs",
-    "last_commit": null,
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -7606,13 +7618,219 @@
     "reason": "topic or evidence record"
   },
   {
-    "path": "docs/handover/GOVERNANCE_OUTPUT.md",
-    "title": "文档与实物安全治理实绩",
-    "purpose": "文档与实物安全治理实绩",
+    "path": "docs/handover/DOCS_OLD_REVIEW.md",
+    "title": "`docs_old/` 逐文件核查与删除记录",
+    "purpose": "`docs_old/` 逐文件核查与删除记录",
     "owner_scope": "docs",
     "last_commit": null,
     "last_verified": null,
     "references": [
+      {
+        "raw": "DOCS_OLD_COMPARISON.json",
+        "kind": "internal",
+        "target": "docs/handover/DOCS_OLD_COMPARISON.json",
+        "exists": true
+      },
+      {
+        "raw": "../../README.md",
+        "kind": "internal",
+        "target": "README.md",
+        "exists": true
+      },
+      {
+        "raw": "../internals/01_architecture.md",
+        "kind": "internal",
+        "target": "docs/internals/01_architecture.md",
+        "exists": true
+      },
+      {
+        "raw": "../user-guide/00_install.md",
+        "kind": "internal",
+        "target": "docs/user-guide/00_install.md",
+        "exists": true
+      },
+      {
+        "raw": "../user-guide/01_quick_start.md",
+        "kind": "internal",
+        "target": "docs/user-guide/01_quick_start.md",
+        "exists": true
+      },
+      {
+        "raw": "../user-guide/00_install.md",
+        "kind": "internal",
+        "target": "docs/user-guide/00_install.md",
+        "exists": true
+      },
+      {
+        "raw": "../internals/01_architecture.md",
+        "kind": "internal",
+        "target": "docs/internals/01_architecture.md",
+        "exists": true
+      },
+      {
+        "raw": "../internals/06_ros2_stack.md",
+        "kind": "internal",
+        "target": "docs/internals/06_ros2_stack.md",
+        "exists": true
+      },
+      {
+        "raw": "../internals/02_pvs_backend.md",
+        "kind": "internal",
+        "target": "docs/internals/02_pvs_backend.md",
+        "exists": true
+      },
+      {
+        "raw": "../internals/05_binary_protocol.md",
+        "kind": "internal",
+        "target": "docs/internals/05_binary_protocol.md",
+        "exists": true
+      },
+      {
+        "raw": "../internals/03_mock_amd.md",
+        "kind": "internal",
+        "target": "docs/internals/03_mock_amd.md",
+        "exists": true
+      },
+      {
+        "raw": "../user-guide/01_quick_start.md",
+        "kind": "internal",
+        "target": "docs/user-guide/01_quick_start.md",
+        "exists": true
+      },
+      {
+        "raw": "../internals/08_controllers.md",
+        "kind": "internal",
+        "target": "docs/internals/08_controllers.md",
+        "exists": true
+      },
+      {
+        "raw": "../user-guide/04_rosbag_analysis.md",
+        "kind": "internal",
+        "target": "docs/user-guide/04_rosbag_analysis.md",
+        "exists": true
+      },
+      {
+        "raw": "../internals/03_mock_amd.md",
+        "kind": "internal",
+        "target": "docs/internals/03_mock_amd.md",
+        "exists": true
+      },
+      {
+        "raw": "../internals/05_binary_protocol.md",
+        "kind": "internal",
+        "target": "docs/internals/05_binary_protocol.md",
+        "exists": true
+      },
+      {
+        "raw": "../user-guide/09_config_reference.md",
+        "kind": "internal",
+        "target": "docs/user-guide/09_config_reference.md",
+        "exists": true
+      },
+      {
+        "raw": "../../README.md",
+        "kind": "internal",
+        "target": "README.md",
+        "exists": true
+      },
+      {
+        "raw": "../user-guide/01_quick_start.md",
+        "kind": "internal",
+        "target": "docs/user-guide/01_quick_start.md",
+        "exists": true
+      },
+      {
+        "raw": "../real_deployment/INDEX.md",
+        "kind": "internal",
+        "target": "docs/real_deployment/INDEX.md",
+        "exists": true
+      },
+      {
+        "raw": "../internals/13_mag_lever_arm_calibration.md",
+        "kind": "internal",
+        "target": "docs/internals/13_mag_lever_arm_calibration.md",
+        "exists": true
+      },
+      {
+        "raw": "../internals/09_es_ekf.md",
+        "kind": "internal",
+        "target": "docs/internals/09_es_ekf.md",
+        "exists": true
+      },
+      {
+        "raw": "../internals/07_arbiter.md",
+        "kind": "internal",
+        "target": "docs/internals/07_arbiter.md",
+        "exists": true
+      },
+      {
+        "raw": "SAFETY_ACCEPTANCE.md",
+        "kind": "internal",
+        "target": "docs/handover/SAFETY_ACCEPTANCE.md",
+        "exists": true
+      },
+      {
+        "raw": "../real_deployment/INDEX.md",
+        "kind": "internal",
+        "target": "docs/real_deployment/INDEX.md",
+        "exists": true
+      },
+      {
+        "raw": "../user-guide/01_quick_start.md",
+        "kind": "internal",
+        "target": "docs/user-guide/01_quick_start.md",
+        "exists": true
+      },
+      {
+        "raw": "../INDEX.md",
+        "kind": "internal",
+        "target": "docs/INDEX.md",
+        "exists": true
+      },
+      {
+        "raw": "../user-guide/00_install.md",
+        "kind": "internal",
+        "target": "docs/user-guide/00_install.md",
+        "exists": true
+      },
+      {
+        "raw": "../internals/08_controllers.md",
+        "kind": "internal",
+        "target": "docs/internals/08_controllers.md",
+        "exists": true
+      },
+      {
+        "raw": "../user-guide/05_benchmarks.md",
+        "kind": "internal",
+        "target": "docs/user-guide/05_benchmarks.md",
+        "exists": true
+      },
+      {
+        "raw": "../internals/08_controllers.md",
+        "kind": "internal",
+        "target": "docs/internals/08_controllers.md",
+        "exists": true
+      }
+    ],
+    "canonical_target": "docs/INDEX.md",
+    "status": "SUPPLEMENT",
+    "action": "retain and link from task entry where applicable",
+    "reason": "topic or evidence record"
+  },
+  {
+    "path": "docs/handover/GOVERNANCE_OUTPUT.md",
+    "title": "文档与实物安全治理实绩",
+    "purpose": "文档与实物安全治理实绩",
+    "owner_scope": "docs",
+    "last_commit": "929c68ac0005f060769f5470ce09b286c3f33dc7",
+    "last_verified": null,
+    "references": [
+      {
+        "raw": "DOCS_OLD_REVIEW.md",
+        "kind": "internal",
+        "target": "docs/handover/DOCS_OLD_REVIEW.md",
+        "exists": true
+      },
       {
         "raw": "HANDOVER.md",
         "kind": "internal",
@@ -7623,6 +7841,12 @@
         "raw": "GOVERNANCE_PLAN.md",
         "kind": "internal",
         "target": "docs/handover/GOVERNANCE_PLAN.md",
+        "exists": true
+      },
+      {
+        "raw": "DOCS_OLD_REVIEW.md",
+        "kind": "internal",
+        "target": "docs/handover/DOCS_OLD_REVIEW.md",
         "exists": true
       }
     ],
@@ -7636,13 +7860,19 @@
     "title": "文档与实物安全治理计划",
     "purpose": "文档与实物安全治理计划",
     "owner_scope": "docs",
-    "last_commit": null,
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
         "raw": "../INDEX.md",
         "kind": "internal",
         "target": "docs/INDEX.md",
+        "exists": true
+      },
+      {
+        "raw": "DOCS_OLD_REVIEW.md",
+        "kind": "internal",
+        "target": "docs/handover/DOCS_OLD_REVIEW.md",
         "exists": true
       },
       {
@@ -7662,7 +7892,7 @@
     "title": "项目交接总览",
     "purpose": "项目交接总览",
     "owner_scope": "docs",
-    "last_commit": null,
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -7687,6 +7917,12 @@
         "raw": "../user-guide/00_install.md",
         "kind": "internal",
         "target": "docs/user-guide/00_install.md",
+        "exists": true
+      },
+      {
+        "raw": "DOCS_OLD_REVIEW.md",
+        "kind": "internal",
+        "target": "docs/handover/DOCS_OLD_REVIEW.md",
         "exists": true
       },
       {
@@ -7754,7 +7990,7 @@
     "title": "阶段准入与验收判据",
     "purpose": "阶段准入与验收判据",
     "owner_scope": "docs",
-    "last_commit": null,
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -7774,7 +8010,7 @@
     "title": "真实执行路径与安全审计",
     "purpose": "真实执行路径与安全审计",
     "owner_scope": "docs",
-    "last_commit": null,
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -7794,7 +8030,7 @@
     "title": "RD 与 AE 阶段编号映射",
     "purpose": "RD 与 AE 阶段编号映射",
     "owner_scope": "docs",
-    "last_commit": null,
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [],
     "canonical_target": "docs/INDEX.md",
@@ -8755,7 +8991,7 @@
     "title": "00 — 原则页：上电之前必读",
     "purpose": "00 — 原则页：上电之前必读",
     "owner_scope": "docs",
-    "last_commit": "33b0576f70738bc5c21fa68d36a0ab2a0976138e",
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -8847,7 +9083,7 @@
     "title": "S1 — 通信协议与时钟审计",
     "purpose": "S1 — 通信协议与时钟审计",
     "owner_scope": "docs",
-    "last_commit": "33b0576f70738bc5c21fa68d36a0ab2a0976138e",
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -8927,7 +9163,7 @@
     "title": "S2 — 全静态硬件自检（上架不入水）",
     "purpose": "S2 — 全静态硬件自检（上架不入水）",
     "owner_scope": "docs",
-    "last_commit": "33b0576f70738bc5c21fa68d36a0ab2a0976138e",
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -9007,7 +9243,7 @@
     "title": "S3 — 影子导航（入水但 Jetson 不接管）",
     "purpose": "S3 — 影子导航（入水但 Jetson 不接管）",
     "owner_scope": "docs",
-    "last_commit": "a81c9d7758026e521ba566ee1c9bfe0e8584126a",
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -9081,7 +9317,7 @@
     "title": "S4 — 单回路闭环（恒定 setpoint，0xEE/0xEF 模式）",
     "purpose": "S4 — 单回路闭环（恒定 setpoint，0xEE/0xEF 模式）",
     "owner_scope": "docs",
-    "last_commit": "a81c9d7758026e521ba566ee1c9bfe0e8584126a",
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -9197,7 +9433,7 @@
     "title": "S5 — 全自主巡检（行为树 + ros2 bag）",
     "purpose": "S5 — 全自主巡检（行为树 + ros2 bag）",
     "owner_scope": "docs",
-    "last_commit": "33b0576f70738bc5c21fa68d36a0ab2a0976138e",
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -9301,7 +9537,7 @@
     "title": "急停请求脚本与证据边界",
     "purpose": "急停请求脚本与证据边界",
     "owner_scope": "docs",
-    "last_commit": "33b0576f70738bc5c21fa68d36a0ab2a0976138e",
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -9333,7 +9569,7 @@
     "title": "07 — 参数差异速查（仿真 vs 真机）",
     "purpose": "07 — 参数差异速查（仿真 vs 真机）",
     "owner_scope": "docs",
-    "last_commit": "a81c9d7758026e521ba566ee1c9bfe0e8584126a",
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -9762,7 +9998,7 @@
     "title": "实物部署 — 五阶段路线图（详尽 SOP 体系）",
     "purpose": "实物部署 — 五阶段路线图（详尽 SOP 体系）",
     "owner_scope": "docs",
-    "last_commit": "6e2a32cc7874834e4c2450e9d4b683e575d2e895",
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -11500,7 +11736,7 @@
     "title": "论文与实验文档索引",
     "purpose": "论文与实验文档索引",
     "owner_scope": "docs",
-    "last_commit": "d8a76aee2435d1460b276eb01369333ce3aafd4a",
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -19886,7 +20122,7 @@
     "title": "安装与环境验证",
     "purpose": "安装与环境验证",
     "owner_scope": "docs",
-    "last_commit": null,
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -19906,7 +20142,7 @@
     "title": "第一次离线运行",
     "purpose": "第一次离线运行",
     "owner_scope": "docs",
-    "last_commit": "fe04dd73cb0a7dd79b123ed335d9ae5493498c3a",
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -20041,7 +20277,7 @@
     "title": "真机迁移SOP",
     "purpose": "真机迁移SOP",
     "owner_scope": "docs",
-    "last_commit": "ddd474cb9ebbb4fbe68f2b9878e1b4213ebfd99e",
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -20085,7 +20321,7 @@
     "title": "配置文件速查",
     "purpose": "配置文件速查",
     "owner_scope": "docs",
-    "last_commit": "fe04dd73cb0a7dd79b123ed335d9ae5493498c3a",
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -20105,7 +20341,7 @@
     "title": "地形跟随（Terrain Following）",
     "purpose": "地形跟随（Terrain Following）",
     "owner_scope": "docs",
-    "last_commit": "33b0576f70738bc5c21fa68d36a0ab2a0976138e",
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -20285,7 +20521,7 @@
     "title": "明线 — 使用者指南索引",
     "purpose": "明线 — 使用者指南索引",
     "owner_scope": "docs",
-    "last_commit": "18ac3e353a2d5b808efc7bd7e3290a4a70d561b1",
+    "last_commit": "0db6d0c1beb1123c891f1d6f61f2e7e5efe3f527",
     "last_verified": null,
     "references": [
       {
@@ -20805,1525 +21041,6 @@
     "status": "UNRESOLVED",
     "action": "preserve parallel-session deletion; inspect before commit",
     "reason": "tracked path absent in current worktree"
-  },
-  {
-    "path": "docs_old/01_getting_started/01_project_intro.md",
-    "title": "项目简介",
-    "purpose": "项目简介",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "02_quick_install.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/02_quick_install.md",
-        "exists": true
-      },
-      {
-        "raw": "03_first_run.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/03_first_run.md",
-        "exists": true
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/01_getting_started/02_quick_install.md",
-    "title": "快速安装",
-    "purpose": "快速安装",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "03_first_run.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/03_first_run.md",
-        "exists": true
-      }
-    ],
-    "canonical_target": "docs/user-guide/00_install.md",
-    "status": "HISTORICAL",
-    "action": "knowledge migrated; retain ignored source locally",
-    "reason": "old commands have unverified and unsafe assumptions"
-  },
-  {
-    "path": "docs_old/01_getting_started/03_first_run.md",
-    "title": "第一次运行",
-    "purpose": "第一次运行",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "../02_architecture/01_system_architecture.md",
-        "kind": "internal",
-        "target": "docs_old/02_architecture/01_system_architecture.md",
-        "exists": true
-      },
-      {
-        "raw": "04_faq.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/04_faq.md",
-        "exists": true
-      },
-      {
-        "raw": "../03_core_concepts/04_mock_amd.md",
-        "kind": "internal",
-        "target": "docs_old/03_core_concepts/04_mock_amd.md",
-        "exists": true
-      },
-      {
-        "raw": "04_faq.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/04_faq.md",
-        "exists": true
-      },
-      {
-        "raw": "../05_operations/05_log_analysis.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/05_log_analysis.md",
-        "exists": true
-      },
-      {
-        "raw": "../05_operations/02_control_debugging.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/02_control_debugging.md",
-        "exists": true
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/01_getting_started/04_faq.md",
-    "title": "常见问题",
-    "purpose": "常见问题",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "../05_operations/02_control_debugging.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/02_control_debugging.md",
-        "exists": true
-      },
-      {
-        "raw": "../05_operations/01_mode_switching.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/01_mode_switching.md",
-        "exists": true
-      },
-      {
-        "raw": "../05_operations/03_log_analysis.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/03_log_analysis.md",
-        "exists": false
-      },
-      {
-        "raw": "../05_operations/02_control_debugging.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/02_control_debugging.md",
-        "exists": true
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/02_architecture/01_system_architecture.md",
-    "title": "系统架构概览",
-    "purpose": "系统架构概览",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "02_layered_design.md",
-        "kind": "internal",
-        "target": "docs_old/02_architecture/02_layered_design.md",
-        "exists": false
-      },
-      {
-        "raw": "03_data_flow.md",
-        "kind": "internal",
-        "target": "docs_old/02_architecture/03_data_flow.md",
-        "exists": false
-      },
-      {
-        "raw": "04_arbiter_architecture.md",
-        "kind": "internal",
-        "target": "docs_old/02_architecture/04_arbiter_architecture.md",
-        "exists": false
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/02_architecture/02_pvs_architecture.md",
-    "title": "PVS 后端架构详解",
-    "purpose": "PVS 后端架构详解",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "../01_getting_started/03_first_run.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/03_first_run.md",
-        "exists": true
-      },
-      {
-        "raw": "../03_core_concepts/04_mock_amd.md",
-        "kind": "internal",
-        "target": "docs_old/03_core_concepts/04_mock_amd.md",
-        "exists": true
-      },
-      {
-        "raw": "../04_development/04_testing_guide.md",
-        "kind": "internal",
-        "target": "docs_old/04_development/04_testing_guide.md",
-        "exists": true
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/03_core_concepts/03_message_contract.md",
-    "title": "消息契约与数据真值表",
-    "purpose": "消息契约与数据真值表",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "../06_reference/01_field_truth_table.md",
-        "kind": "internal",
-        "target": "docs_old/06_reference/01_field_truth_table.md",
-        "exists": false
-      },
-      {
-        "raw": "02_communication_protocol.md",
-        "kind": "internal",
-        "target": "docs_old/03_core_concepts/02_communication_protocol.md",
-        "exists": false
-      },
-      {
-        "raw": "01_coordinate_systems.md",
-        "kind": "internal",
-        "target": "docs_old/03_core_concepts/01_coordinate_systems.md",
-        "exists": false
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/03_core_concepts/04_mock_amd.md",
-    "title": "Mock AMD 技术详解",
-    "purpose": "Mock AMD 技术详解",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "#概述",
-        "kind": "anchor",
-        "target": "#概述",
-        "exists": true
-      },
-      {
-        "raw": "#设计目的",
-        "kind": "anchor",
-        "target": "#设计目的",
-        "exists": true
-      },
-      {
-        "raw": "#系统架构",
-        "kind": "anchor",
-        "target": "#系统架构",
-        "exists": true
-      },
-      {
-        "raw": "#核心组件",
-        "kind": "anchor",
-        "target": "#核心组件",
-        "exists": true
-      },
-      {
-        "raw": "#协议处理流程",
-        "kind": "anchor",
-        "target": "#协议处理流程",
-        "exists": true
-      },
-      {
-        "raw": "#坐标系统一",
-        "kind": "anchor",
-        "target": "#坐标系统一",
-        "exists": true
-      },
-      {
-        "raw": "#仿真集成",
-        "kind": "anchor",
-        "target": "#仿真集成",
-        "exists": true
-      },
-      {
-        "raw": "#日志与调试",
-        "kind": "anchor",
-        "target": "#日志与调试",
-        "exists": true
-      },
-      {
-        "raw": "#与真实-amd-的差异",
-        "kind": "anchor",
-        "target": "#与真实-amd-的差异",
-        "exists": true
-      },
-      {
-        "raw": "../05_operations/08_mock_amd_guide.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/08_mock_amd_guide.md",
-        "exists": true
-      },
-      {
-        "raw": "../05_operations/09_mock_amd_protocol.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/09_mock_amd_protocol.md",
-        "exists": true
-      },
-      {
-        "raw": "../05_operations/06_protocol_logging_examples.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/06_protocol_logging_examples.md",
-        "exists": true
-      },
-      {
-        "raw": "../03_core_concepts/02_coordinate_systems.md",
-        "kind": "internal",
-        "target": "docs_old/03_core_concepts/02_coordinate_systems.md",
-        "exists": false
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/04_development/03_modification_guide.md",
-    "title": "代码修改指南",
-    "purpose": "代码修改指南",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "02_coding_standards.md",
-        "kind": "internal",
-        "target": "docs_old/04_development/02_coding_standards.md",
-        "exists": false
-      },
-      {
-        "raw": "04_testing_guide.md",
-        "kind": "internal",
-        "target": "docs_old/04_development/04_testing_guide.md",
-        "exists": true
-      },
-      {
-        "raw": "../01_getting_started/04_faq.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/04_faq.md",
-        "exists": true
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/04_development/04_testing_guide.md",
-    "title": "测试指南",
-    "purpose": "测试指南",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "../02_architecture/02_pvs_architecture.md",
-        "kind": "internal",
-        "target": "docs_old/02_architecture/02_pvs_architecture.md",
-        "exists": true
-      },
-      {
-        "raw": "../05_operations/01_mode_switching.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/01_mode_switching.md",
-        "exists": true
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/05_operations/01_mode_switching.md",
-    "title": "运行模式切换指南",
-    "purpose": "运行模式切换指南",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "02_control_debugging.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/02_control_debugging.md",
-        "exists": true
-      },
-      {
-        "raw": "../02_architecture/02_pvs_architecture.md",
-        "kind": "internal",
-        "target": "docs_old/02_architecture/02_pvs_architecture.md",
-        "exists": true
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/05_operations/02_control_debugging.md",
-    "title": "控制调试指南",
-    "purpose": "控制调试指南",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "01_mode_switching.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/01_mode_switching.md",
-        "exists": true
-      },
-      {
-        "raw": "03_log_analysis.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/03_log_analysis.md",
-        "exists": false
-      },
-      {
-        "raw": "04_performance_monitoring.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/04_performance_monitoring.md",
-        "exists": false
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/05_operations/05_log_analysis.md",
-    "title": "日志解读指南",
-    "purpose": "日志解读指南",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "02_control_debugging.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/02_control_debugging.md",
-        "exists": true
-      },
-      {
-        "raw": "01_mode_switching.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/01_mode_switching.md",
-        "exists": true
-      },
-      {
-        "raw": "../06_reference/03_command_reference.md",
-        "kind": "internal",
-        "target": "docs_old/06_reference/03_command_reference.md",
-        "exists": true
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/05_operations/06_protocol_logging_examples.md",
-    "title": "协议日志使用示例",
-    "purpose": "协议日志使用示例",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "#快速开始",
-        "kind": "anchor",
-        "target": "#快速开始",
-        "exists": true
-      },
-      {
-        "raw": "#ascii-格式日志",
-        "kind": "anchor",
-        "target": "#ascii-格式日志",
-        "exists": true
-      },
-      {
-        "raw": "#sniffer-使用",
-        "kind": "anchor",
-        "target": "#sniffer-使用",
-        "exists": true
-      },
-      {
-        "raw": "#日志解读实战",
-        "kind": "anchor",
-        "target": "#日志解读实战",
-        "exists": true
-      },
-      {
-        "raw": "#常见场景",
-        "kind": "anchor",
-        "target": "#常见场景",
-        "exists": true
-      },
-      {
-        "raw": "05_log_analysis.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/05_log_analysis.md",
-        "exists": true
-      },
-      {
-        "raw": "02_control_debugging.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/02_control_debugging.md",
-        "exists": true
-      },
-      {
-        "raw": "../06_reference/03_command_reference.md",
-        "kind": "internal",
-        "target": "docs_old/06_reference/03_command_reference.md",
-        "exists": true
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/05_operations/07_raw_format_guide.md",
-    "title": "原始格式使用指南",
-    "purpose": "原始格式使用指南",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "05_log_analysis.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/05_log_analysis.md",
-        "exists": true
-      },
-      {
-        "raw": "06_protocol_logging_examples.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/06_protocol_logging_examples.md",
-        "exists": true
-      },
-      {
-        "raw": "02_control_debugging.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/02_control_debugging.md",
-        "exists": true
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/05_operations/08_mock_amd_guide.md",
-    "title": "Mock AMD 使用指南",
-    "purpose": "Mock AMD 使用指南",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "#快速开始",
-        "kind": "anchor",
-        "target": "#快速开始",
-        "exists": true
-      },
-      {
-        "raw": "#配置说明",
-        "kind": "anchor",
-        "target": "#配置说明",
-        "exists": true
-      },
-      {
-        "raw": "#启动方式",
-        "kind": "anchor",
-        "target": "#启动方式",
-        "exists": true
-      },
-      {
-        "raw": "#常用操作",
-        "kind": "anchor",
-        "target": "#常用操作",
-        "exists": true
-      },
-      {
-        "raw": "#使用场景",
-        "kind": "anchor",
-        "target": "#使用场景",
-        "exists": true
-      },
-      {
-        "raw": "#故障排查",
-        "kind": "anchor",
-        "target": "#故障排查",
-        "exists": true
-      },
-      {
-        "raw": "#最佳实践",
-        "kind": "anchor",
-        "target": "#最佳实践",
-        "exists": true
-      },
-      {
-        "raw": "../03_core_concepts/04_mock_amd.md",
-        "kind": "internal",
-        "target": "docs_old/03_core_concepts/04_mock_amd.md",
-        "exists": true
-      },
-      {
-        "raw": "09_mock_amd_protocol.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/09_mock_amd_protocol.md",
-        "exists": true
-      },
-      {
-        "raw": "06_protocol_logging_examples.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/06_protocol_logging_examples.md",
-        "exists": true
-      },
-      {
-        "raw": "02_control_debugging.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/02_control_debugging.md",
-        "exists": true
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/05_operations/09_mock_amd_protocol.md",
-    "title": "Mock AMD 协议通信详解",
-    "purpose": "Mock AMD 协议通信详解",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "#协议概述",
-        "kind": "anchor",
-        "target": "#协议概述",
-        "exists": true
-      },
-      {
-        "raw": "#ckth-下行协议",
-        "kind": "anchor",
-        "target": "#ckth-下行协议",
-        "exists": true
-      },
-      {
-        "raw": "#auv-上行协议",
-        "kind": "anchor",
-        "target": "#auv-上行协议",
-        "exists": true
-      },
-      {
-        "raw": "#数据流向",
-        "kind": "anchor",
-        "target": "#数据流向",
-        "exists": true
-      },
-      {
-        "raw": "#调试技巧",
-        "kind": "anchor",
-        "target": "#调试技巧",
-        "exists": true
-      },
-      {
-        "raw": "#协议扩展",
-        "kind": "anchor",
-        "target": "#协议扩展",
-        "exists": true
-      },
-      {
-        "raw": "../03_core_concepts/04_mock_amd.md",
-        "kind": "internal",
-        "target": "docs_old/03_core_concepts/04_mock_amd.md",
-        "exists": true
-      },
-      {
-        "raw": "08_mock_amd_guide.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/08_mock_amd_guide.md",
-        "exists": true
-      },
-      {
-        "raw": "06_protocol_logging_examples.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/06_protocol_logging_examples.md",
-        "exists": true
-      },
-      {
-        "raw": "02_control_debugging.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/02_control_debugging.md",
-        "exists": true
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/06_reference/02_configuration_reference.md",
-    "title": "配置文件参考",
-    "purpose": "配置文件参考",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "../02_architecture/02_pvs_architecture.md",
-        "kind": "internal",
-        "target": "docs_old/02_architecture/02_pvs_architecture.md",
-        "exists": true
-      },
-      {
-        "raw": "../05_operations/01_mode_switching.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/01_mode_switching.md",
-        "exists": true
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/06_reference/03_command_reference.md",
-    "title": "命令参考",
-    "purpose": "命令参考",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "#仿真命令",
-        "kind": "anchor",
-        "target": "#仿真命令",
-        "exists": true
-      },
-      {
-        "raw": "#决策端命令",
-        "kind": "anchor",
-        "target": "#决策端命令",
-        "exists": true
-      },
-      {
-        "raw": "#系统命令",
-        "kind": "anchor",
-        "target": "#系统命令",
-        "exists": true
-      },
-      {
-        "raw": "#ros2-命令",
-        "kind": "anchor",
-        "target": "#ros2-命令",
-        "exists": true
-      },
-      {
-        "raw": "#调试命令",
-        "kind": "anchor",
-        "target": "#调试命令",
-        "exists": true
-      },
-      {
-        "raw": "../01_getting_started/03_first_run.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/03_first_run.md",
-        "exists": true
-      },
-      {
-        "raw": "../05_operations/01_mode_switching.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/01_mode_switching.md",
-        "exists": true
-      },
-      {
-        "raw": "../05_operations/02_control_debugging.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/02_control_debugging.md",
-        "exists": true
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/06_reference/04_legacy_docs.md",
-    "title": "历史文档索引",
-    "purpose": "历史文档索引",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "../02_architecture/01_system_architecture.md",
-        "kind": "internal",
-        "target": "docs_old/02_architecture/01_system_architecture.md",
-        "exists": true
-      },
-      {
-        "raw": "../02_architecture/02_layered_design.md",
-        "kind": "internal",
-        "target": "docs_old/02_architecture/02_layered_design.md",
-        "exists": false
-      },
-      {
-        "raw": "../02_architecture/03_data_flow.md",
-        "kind": "internal",
-        "target": "docs_old/02_architecture/03_data_flow.md",
-        "exists": false
-      },
-      {
-        "raw": "../02_architecture/04_arbiter_architecture.md",
-        "kind": "internal",
-        "target": "docs_old/02_architecture/04_arbiter_architecture.md",
-        "exists": false
-      },
-      {
-        "raw": "../03_core_concepts/03_message_contract.md",
-        "kind": "internal",
-        "target": "docs_old/03_core_concepts/03_message_contract.md",
-        "exists": true
-      },
-      {
-        "raw": "01_field_truth_table.md",
-        "kind": "internal",
-        "target": "docs_old/06_reference/01_field_truth_table.md",
-        "exists": false
-      },
-      {
-        "raw": "../03_core_concepts/02_communication_protocol.md",
-        "kind": "internal",
-        "target": "docs_old/03_core_concepts/02_communication_protocol.md",
-        "exists": false
-      },
-      {
-        "raw": "../01_getting_started/01_project_intro.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/01_project_intro.md",
-        "exists": true
-      },
-      {
-        "raw": "../05_operations/02_control_debugging.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/02_control_debugging.md",
-        "exists": true
-      },
-      {
-        "raw": "../01_getting_started/03_first_run.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/03_first_run.md",
-        "exists": true
-      },
-      {
-        "raw": "02_configuration_reference.md",
-        "kind": "internal",
-        "target": "docs_old/06_reference/02_configuration_reference.md",
-        "exists": true
-      },
-      {
-        "raw": "../05_operations/03_log_analysis.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/03_log_analysis.md",
-        "exists": false
-      },
-      {
-        "raw": "../05_operations/01_mode_switching.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/01_mode_switching.md",
-        "exists": true
-      },
-      {
-        "raw": "../02_architecture/01_system_architecture.md",
-        "kind": "internal",
-        "target": "docs_old/02_architecture/01_system_architecture.md",
-        "exists": true
-      },
-      {
-        "raw": "../01_getting_started/03_first_run.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/03_first_run.md",
-        "exists": true
-      },
-      {
-        "raw": "03_command_reference.md",
-        "kind": "internal",
-        "target": "docs_old/06_reference/03_command_reference.md",
-        "exists": true
-      },
-      {
-        "raw": "../05_operations/02_control_debugging.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/02_control_debugging.md",
-        "exists": true
-      },
-      {
-        "raw": "../01_getting_started/01_project_intro.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/01_project_intro.md",
-        "exists": true
-      },
-      {
-        "raw": "../01_getting_started/01_project_intro.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/01_project_intro.md",
-        "exists": true
-      },
-      {
-        "raw": "../01_getting_started/02_quick_install.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/02_quick_install.md",
-        "exists": true
-      },
-      {
-        "raw": "../01_getting_started/03_first_run.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/03_first_run.md",
-        "exists": true
-      },
-      {
-        "raw": "../01_getting_started/04_faq.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/04_faq.md",
-        "exists": true
-      },
-      {
-        "raw": "../02_architecture/01_system_architecture.md",
-        "kind": "internal",
-        "target": "docs_old/02_architecture/01_system_architecture.md",
-        "exists": true
-      },
-      {
-        "raw": "../02_architecture/02_layered_design.md",
-        "kind": "internal",
-        "target": "docs_old/02_architecture/02_layered_design.md",
-        "exists": false
-      },
-      {
-        "raw": "../02_architecture/03_data_flow.md",
-        "kind": "internal",
-        "target": "docs_old/02_architecture/03_data_flow.md",
-        "exists": false
-      },
-      {
-        "raw": "../03_core_concepts/01_coordinate_systems.md",
-        "kind": "internal",
-        "target": "docs_old/03_core_concepts/01_coordinate_systems.md",
-        "exists": false
-      },
-      {
-        "raw": "../03_core_concepts/02_communication_protocol.md",
-        "kind": "internal",
-        "target": "docs_old/03_core_concepts/02_communication_protocol.md",
-        "exists": false
-      },
-      {
-        "raw": "../03_core_concepts/03_message_contract.md",
-        "kind": "internal",
-        "target": "docs_old/03_core_concepts/03_message_contract.md",
-        "exists": true
-      },
-      {
-        "raw": "../03_core_concepts/04_state_machines.md",
-        "kind": "internal",
-        "target": "docs_old/03_core_concepts/04_state_machines.md",
-        "exists": false
-      },
-      {
-        "raw": "../04_development/01_dev_environment.md",
-        "kind": "internal",
-        "target": "docs_old/04_development/01_dev_environment.md",
-        "exists": false
-      },
-      {
-        "raw": "../04_development/02_coding_standards.md",
-        "kind": "internal",
-        "target": "docs_old/04_development/02_coding_standards.md",
-        "exists": false
-      },
-      {
-        "raw": "../04_development/03_modification_guide.md",
-        "kind": "internal",
-        "target": "docs_old/04_development/03_modification_guide.md",
-        "exists": true
-      },
-      {
-        "raw": "../04_development/04_testing_guide.md",
-        "kind": "internal",
-        "target": "docs_old/04_development/04_testing_guide.md",
-        "exists": true
-      },
-      {
-        "raw": "../05_operations/01_mode_switching.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/01_mode_switching.md",
-        "exists": true
-      },
-      {
-        "raw": "../05_operations/02_control_debugging.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/02_control_debugging.md",
-        "exists": true
-      },
-      {
-        "raw": "../05_operations/03_log_analysis.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/03_log_analysis.md",
-        "exists": false
-      },
-      {
-        "raw": "../05_operations/04_performance_monitoring.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/04_performance_monitoring.md",
-        "exists": false
-      },
-      {
-        "raw": "01_field_truth_table.md",
-        "kind": "internal",
-        "target": "docs_old/06_reference/01_field_truth_table.md",
-        "exists": false
-      },
-      {
-        "raw": "02_configuration_reference.md",
-        "kind": "internal",
-        "target": "docs_old/06_reference/02_configuration_reference.md",
-        "exists": true
-      },
-      {
-        "raw": "03_command_reference.md",
-        "kind": "internal",
-        "target": "docs_old/06_reference/03_command_reference.md",
-        "exists": true
-      },
-      {
-        "raw": "04_legacy_docs.md",
-        "kind": "internal",
-        "target": "docs_old/06_reference/04_legacy_docs.md",
-        "exists": true
-      },
-      {
-        "raw": "../05_operations/02_control_debugging.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/02_control_debugging.md",
-        "exists": true
-      },
-      {
-        "raw": "../02_architecture/04_arbiter_architecture.md",
-        "kind": "internal",
-        "target": "docs_old/02_architecture/04_arbiter_architecture.md",
-        "exists": false
-      },
-      {
-        "raw": "../05_operations/01_mode_switching.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/01_mode_switching.md",
-        "exists": true
-      },
-      {
-        "raw": "../03_core_concepts/03_message_contract.md",
-        "kind": "internal",
-        "target": "docs_old/03_core_concepts/03_message_contract.md",
-        "exists": true
-      },
-      {
-        "raw": "../README.md",
-        "kind": "internal",
-        "target": "docs_old/README.md",
-        "exists": true
-      },
-      {
-        "raw": "../../README.md",
-        "kind": "internal",
-        "target": "README.md",
-        "exists": true
-      },
-      {
-        "raw": "../../CLAUDE.md",
-        "kind": "internal",
-        "target": "CLAUDE.md",
-        "exists": false
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/06_reference/05_protocol_parameters_usage.md",
-    "title": "`$CKTH` 下行协议参数字段占用规范",
-    "purpose": "`$CKTH` 下行协议参数字段占用规范",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/07_development/01_coordinate_polarity_truth_table.md",
-    "title": "01 - 物理坐标系与极性真值表 (Coordinate & Polarity Truth Table)",
-    "purpose": "01 - 物理坐标系与极性真值表 (Coordinate & Polarity Truth Table)",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/07_development/02_hal_calibration_sop.md",
-    "title": "02 - 硬件抽象层 (HAL) 关键参数审计与标定 SOP",
-    "purpose": "02 - 硬件抽象层 (HAL) 关键参数审计与标定 SOP",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/07_development/03_dynamics_and_trim.md",
-    "title": "03 - 动力学补偿与配平 (Dynamics & Trim)",
-    "purpose": "03 - 动力学补偿与配平 (Dynamics & Trim)",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/07_development/04_perception_integrity.md",
-    "title": "04 - 感知层噪声与\"暗病\"隔离 (Perception Integrity)",
-    "purpose": "04 - 感知层噪声与\"暗病\"隔离 (Perception Integrity)",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/07_development/05_arbiter_and_guard.md",
-    "title": "05 - 仲裁与安全状态机 (Arbiter & Guard)",
-    "purpose": "05 - 仲裁与安全状态机 (Arbiter & Guard)",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/07_development/06_field_debugging_toolkit.md",
-    "title": "06 - 现场调试命令行工具箱 (Field Debugging Toolkit)",
-    "purpose": "06 - 现场调试命令行工具箱 (Field Debugging Toolkit)",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/QUICK_REFERENCE.md",
-    "title": "快速参考卡",
-    "purpose": "快速参考卡",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "01_getting_started/04_faq.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/04_faq.md",
-        "exists": true
-      },
-      {
-        "raw": "05_operations/05_log_analysis.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/05_log_analysis.md",
-        "exists": true
-      },
-      {
-        "raw": "05_operations/07_raw_format_guide.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/07_raw_format_guide.md",
-        "exists": true
-      },
-      {
-        "raw": "05_operations/06_protocol_logging_examples.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/06_protocol_logging_examples.md",
-        "exists": true
-      },
-      {
-        "raw": "05_operations/02_control_debugging.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/02_control_debugging.md",
-        "exists": true
-      },
-      {
-        "raw": "06_reference/03_command_reference.md",
-        "kind": "internal",
-        "target": "docs_old/06_reference/03_command_reference.md",
-        "exists": true
-      },
-      {
-        "raw": "06_reference/04_legacy_docs.md",
-        "kind": "internal",
-        "target": "docs_old/06_reference/04_legacy_docs.md",
-        "exists": true
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/README.md",
-    "title": "AUV 联合开发平台文档",
-    "purpose": "AUV 联合开发平台文档",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "01_getting_started/01_project_intro.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/01_project_intro.md",
-        "exists": true
-      },
-      {
-        "raw": "01_getting_started/02_quick_install.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/02_quick_install.md",
-        "exists": true
-      },
-      {
-        "raw": "01_getting_started/03_first_run.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/03_first_run.md",
-        "exists": true
-      },
-      {
-        "raw": "01_getting_started/04_faq.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/04_faq.md",
-        "exists": true
-      },
-      {
-        "raw": "02_architecture/01_system_architecture.md",
-        "kind": "internal",
-        "target": "docs_old/02_architecture/01_system_architecture.md",
-        "exists": true
-      },
-      {
-        "raw": "02_architecture/02_layered_design.md",
-        "kind": "internal",
-        "target": "docs_old/02_architecture/02_layered_design.md",
-        "exists": false
-      },
-      {
-        "raw": "02_architecture/03_data_flow.md",
-        "kind": "internal",
-        "target": "docs_old/02_architecture/03_data_flow.md",
-        "exists": false
-      },
-      {
-        "raw": "02_architecture/04_arbiter_architecture.md",
-        "kind": "internal",
-        "target": "docs_old/02_architecture/04_arbiter_architecture.md",
-        "exists": false
-      },
-      {
-        "raw": "03_core_concepts/01_coordinate_systems.md",
-        "kind": "internal",
-        "target": "docs_old/03_core_concepts/01_coordinate_systems.md",
-        "exists": false
-      },
-      {
-        "raw": "03_core_concepts/02_communication_protocol.md",
-        "kind": "internal",
-        "target": "docs_old/03_core_concepts/02_communication_protocol.md",
-        "exists": false
-      },
-      {
-        "raw": "03_core_concepts/03_message_contract.md",
-        "kind": "internal",
-        "target": "docs_old/03_core_concepts/03_message_contract.md",
-        "exists": true
-      },
-      {
-        "raw": "03_core_concepts/04_state_machines.md",
-        "kind": "internal",
-        "target": "docs_old/03_core_concepts/04_state_machines.md",
-        "exists": false
-      },
-      {
-        "raw": "04_development/01_dev_environment.md",
-        "kind": "internal",
-        "target": "docs_old/04_development/01_dev_environment.md",
-        "exists": false
-      },
-      {
-        "raw": "04_development/02_coding_standards.md",
-        "kind": "internal",
-        "target": "docs_old/04_development/02_coding_standards.md",
-        "exists": false
-      },
-      {
-        "raw": "04_development/03_modification_guide.md",
-        "kind": "internal",
-        "target": "docs_old/04_development/03_modification_guide.md",
-        "exists": true
-      },
-      {
-        "raw": "04_development/04_testing_guide.md",
-        "kind": "internal",
-        "target": "docs_old/04_development/04_testing_guide.md",
-        "exists": true
-      },
-      {
-        "raw": "05_operations/01_mode_switching.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/01_mode_switching.md",
-        "exists": true
-      },
-      {
-        "raw": "05_operations/02_control_debugging.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/02_control_debugging.md",
-        "exists": true
-      },
-      {
-        "raw": "05_operations/03_log_analysis.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/03_log_analysis.md",
-        "exists": false
-      },
-      {
-        "raw": "05_operations/04_performance_monitoring.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/04_performance_monitoring.md",
-        "exists": false
-      },
-      {
-        "raw": "06_reference/01_field_truth_table.md",
-        "kind": "internal",
-        "target": "docs_old/06_reference/01_field_truth_table.md",
-        "exists": false
-      },
-      {
-        "raw": "06_reference/02_configuration_reference.md",
-        "kind": "internal",
-        "target": "docs_old/06_reference/02_configuration_reference.md",
-        "exists": true
-      },
-      {
-        "raw": "06_reference/03_command_reference.md",
-        "kind": "internal",
-        "target": "docs_old/06_reference/03_command_reference.md",
-        "exists": true
-      },
-      {
-        "raw": "06_reference/04_legacy_docs.md",
-        "kind": "internal",
-        "target": "docs_old/06_reference/04_legacy_docs.md",
-        "exists": true
-      },
-      {
-        "raw": "01_getting_started/04_faq.md",
-        "kind": "internal",
-        "target": "docs_old/01_getting_started/04_faq.md",
-        "exists": true
-      },
-      {
-        "raw": "05_operations/02_control_debugging.md",
-        "kind": "internal",
-        "target": "docs_old/05_operations/02_control_debugging.md",
-        "exists": true
-      },
-      {
-        "raw": "02_architecture/",
-        "kind": "internal",
-        "target": "docs_old/02_architecture",
-        "exists": true
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/casadi_install_guide.md",
-    "title": "CasADi 安装指引",
-    "purpose": "CasADi 安装指引",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/mpc_implementation_guide.md",
-    "title": "AUV 中级模型预测控制器 (MPC) 实施经验文档",
-    "purpose": "AUV 中级模型预测控制器 (MPC) 实施经验文档",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [
-      {
-        "raw": "#1-架构概述",
-        "kind": "anchor",
-        "target": "#1-架构概述",
-        "exists": true
-      },
-      {
-        "raw": "#2-核心文件清单",
-        "kind": "anchor",
-        "target": "#2-核心文件清单",
-        "exists": true
-      },
-      {
-        "raw": "#3-数学模型详解",
-        "kind": "anchor",
-        "target": "#3-数学模型详解",
-        "exists": true
-      },
-      {
-        "raw": "#4-实施过程踩坑记录",
-        "kind": "anchor",
-        "target": "#4-实施过程踩坑记录",
-        "exists": true
-      },
-      {
-        "raw": "#5-基准测试结果",
-        "kind": "anchor",
-        "target": "#5-基准测试结果",
-        "exists": true
-      },
-      {
-        "raw": "#6-调优指南",
-        "kind": "anchor",
-        "target": "#6-调优指南",
-        "exists": true
-      },
-      {
-        "raw": "#7-ros2-集成说明",
-        "kind": "anchor",
-        "target": "#7-ros2-集成说明",
-        "exists": true
-      },
-      {
-        "raw": "#8-后续工作计划",
-        "kind": "anchor",
-        "target": "#8-后续工作计划",
-        "exists": true
-      }
-    ],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
-  },
-  {
-    "path": "docs_old/pid_tuning_guide.md",
-    "title": "PID 控制器调优经验指南",
-    "purpose": "PID 控制器调优经验指南",
-    "owner_scope": "docs_old",
-    "last_commit": null,
-    "last_verified": null,
-    "references": [],
-    "canonical_target": "docs/INDEX.md",
-    "status": "HISTORICAL",
-    "action": "retain locally pending comparison",
-    "reason": "ignored prior documentation"
   },
   {
     "path": "foxglove_layout_project/README.md",
