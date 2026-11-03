@@ -1,5 +1,7 @@
 # 配置文件速查
 
+> 2026-11-03：本页数值为历史速查，不是目标设备的已验收参数。真实运行以前须按[安全验收](../handover/SAFETY_ACCEPTANCE.md)核对固件、配置哈希、传感器/执行器标定及现场批准；不得凭旧表调整安全超时。
+
 列出所有主线配置文件，说明每个文件的用途和关键参数。
 
 ---
@@ -55,11 +57,11 @@
 | protocol_udp.remote_host | 127.0.0.1 | AMD目标IP | 真机时改为实际IP |
 | protocol_udp.remote_port | 52364 | AMD监听端口 | 与AMD端配置一致 |
 | protocol_udp.bind_port | 52364 | Jetson监听端口 | 确保不冲突 |
-| controller.depth_kp | 0.30 | 真机深度Kp | 已针对实物调优 |
-| controller.heading_kp | 9.0 | 真机航向Kp | 已针对实物调优 |
-| controller.speed_kp | 28.0 | 真机速度Kp | 已针对实物调优 |
+| controller.depth_kp | 0.30 | 历史配置中的深度Kp | 当前目标需独立验证 |
+| controller.heading_kp | 9.0 | 历史配置中的航向Kp | 当前目标需独立验证 |
+| controller.speed_kp | 28.0 | 历史配置中的速度Kp | 当前目标需独立验证 |
 | controller.speed_feedforward | [2.497,27.730,0.547] | 速度前馈系数 | 水池标定获得 |
-| arbiter.estop_timeout_ms | 2000 | ESTOP超时 | 通信不稳定时可适当增大 |
+| arbiter.estop_timeout_ms | 2000 | 历史配置中的超时字段 | 不得为通过测试擅自放宽；需同固件和现场证据 |
 | guard.min_total_voltage_v | 22.0 | 最低电池电压 | 匹配电池组规格 |
 | ekf.imu_acc_is_linear | true | IMU输出是否已去重力 | 视具体IMU型号而定 |
 

@@ -2,14 +2,13 @@
 # kill_switch.sh — 一键急停
 #
 # 持续向目标 AMD 发送 ESTOP 帧 (Work_Cmd=0x02, Motor_Speed=0, ctrl_mode=0x01) 直到 Ctrl+C。
-# 这是“架构智慧 #2 急停重置”的最后一道保险，独立于 ROS2/Zenoh。
+# 这是独立于 ROS2/Zenoh 的 UDP 急停请求，不证明设备接纳或物理停稳。
 #
 # 用法:
 #   bash scripts/real_deployment/kill_switch.sh --target mock
 #   bash scripts/real_deployment/kill_switch.sh --target real --i-have-physical-auv
 #
-# 期望: AMD 在 ≤1s 内观测到 Motor_Speed=0、Ctrl_Mode=0x01。
-# 同时 VxWorks 失联安全机制会作为冗余保险（1s 内自发停机）。
+# 实际响应、超时保护及执行器停稳须按设备/固件和现场反馈独立验证。
 
 set -euo pipefail
 SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -17,7 +16,7 @@ SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SELF_DIR/_lib.sh"
 
 rd_require_target "$@"
-rd_require_real_confirm
+rd_require_real_confirm "KS_kill_switch"
 rd_init_run_dir "KS_kill_switch"
 rd_install_cleanup_trap
 rd_summary_banner "KS_kill_switch"

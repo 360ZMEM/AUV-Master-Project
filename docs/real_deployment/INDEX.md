@@ -1,6 +1,6 @@
 # 实物部署 — 五阶段路线图（详尽 SOP 体系）
 
-> 本目录是 **实物部署** 的"详尽路线图"，与 [user-guide/08_real_hardware_sop.md](../user-guide/08_real_hardware_sop.md)（"6 步速记表"）互补。当你**真正要把 Jetson 接入 AUV 内部网**时，从本 INDEX 开始照单执行。
+> 本目录是实物部署的设计路线与历史 SOP。当前 `field_release_authorized=false`；软件脚本、Mock/VxSim 与历史记录均不构成现场放行。实际接入必须先由现场负责人核实[安全验收与阻塞条件](../handover/SAFETY_ACCEPTANCE.md)。
 
 ---
 
@@ -49,7 +49,7 @@ S5 全自主巡检 (05_full_autonomy.sh)               ── 行为树释放
           ros2 bag record -a；DLT+1278 巡检剖面对接
 ```
 
-每阶段的 `passed.flag` 落于 `log/real_deployment/{ts}_{stage}_{target}/passed.flag`，下阶段会软警告检查。
+阶段脚本现在写入 `log/real_deployment/{ts}_{stage}_{target}/acceptance.json`，执行结束仅为 `COMPLETED_UNVERIFIED`。旧 `passed.flag` 不再参与准入；下阶段需要同目标、同 Git/子模块/配置/设备/固件身份的 `PASSED` 记录、原始证据哈希与双人复核。详见[安全验收](../handover/SAFETY_ACCEPTANCE.md)。
 
 ---
 
@@ -58,32 +58,28 @@ S5 全自主巡检 (05_full_autonomy.sh)               ── 行为树释放
 | target | 用途 | 所需硬件 | 额外开关 |
 |--------|------|----------|----------|
 | `mock` | 默认；本机回环 + sim_holoocean 假 AMD | 无 | — |
-| `vxsim` | VxWorks 仿真器（本机另一进程） | 无 | 需要先在另一终端拉起 [csd_vx6.8_vxsim](../../csd_vx6.8_vxsim/) 中的 vxsim |
-| `real` | 真实 AUV PC104 | 有 | **必须**追加 `--i-have-physical-auv` |
+| `vxsim` | VxWorks 仿真器（本机另一进程） | 无 | 仿真器未随当前仓库提供，需另行核实来源和版本 |
+| `real` | 真实 AUV PC104 | 有 | `--i-have-physical-auv`、现场授权记录及独立物理准入 |
 
-通用参数：`--target {mock,vxsim,real}` `--duration N` `--dry-run` `--i-have-physical-auv`。
+通用参数：`--target {mock,vxsim,real}` `--duration N` `--dry-run`。实物阶段还要求 `--i-have-physical-auv --authorization-file <JSON>` 及匹配的设备/固件环境身份；单个命令行开关不能代替现场批准。
 
 ---
 
 ## 最小启动命令（mock，零硬件）
 
 ```bash
-cd /home/auv_user/auv_ws/AUV-Master-Project
+cd /path/to/AUV-Master-Project
 
 # 0. 静态自检
 bash scripts/real_deployment/00_static_preflight.sh
 
-# 1..5. 走完完整五阶段（每阶段 mock + 30s）
-for stage in 01_link_audit 02_static_actuator 03_shadow_navigation \
-             04_closed_loop_single 05_full_autonomy; do
-  bash scripts/real_deployment/${stage}.sh --target mock --duration 30
+# 后续阶段仅做无网络 dry-run；真实运行必须先取得上一阶段独立验收
+for stage in 01_link_audit 02_static_actuator 03_shadow_navigation 04_closed_loop_single 05_full_autonomy; do
+  bash "scripts/real_deployment/${stage}.sh" --target mock --dry-run --duration 30
 done
-
-# 任何时候按 Ctrl+C 或并行启动急停
-bash scripts/real_deployment/kill_switch.sh --target mock
 ```
 
-干跑（不真起 mock AMD）：把 `--target mock` 换成 `--target mock --dry-run`。
+`--dry-run` 只检查命令路径，不产生通过记录。真实设备操作不能由此命令序列推导。
 
 ---
 
@@ -100,7 +96,7 @@ bash scripts/real_deployment/kill_switch.sh --target mock
 
 1. **完全向后兼容**：所有新 shell/工具/文档都不动主线 launch/yaml/start_*.sh，仅新增正交。
 2. **静态验证优先**：每个 shell 都支持 `--dry-run`；提交前先全 mock dry-run 一遍。
-3. **mock AMD 默认**：`--target` 默认 `mock`；`real` 必须加 `--i-have-physical-auv` 才能跑。
+3. **mock AMD 默认**：`--target` 默认 `mock`；`real` 需要匹配的现场授权记录，且仍须实体安全措施。
 
 ---
 

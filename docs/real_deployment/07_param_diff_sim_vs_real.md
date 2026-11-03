@@ -1,5 +1,7 @@
 # 07 — 参数差异速查（仿真 vs 真机）
 
+> **2026-11-03 治理提示：** 本页保留历史设计与操作示例；当前脚本的前序准入和真实目标授权以[安全验收](../handover/SAFETY_ACCEPTANCE.md)为准。示例中的 `--i-have-physical-auv`、发送零帧或进程退出均不构成现场许可或物理停稳证明。
+
 > 这一页是上电前的"五分钟体检表"。它**不是 yaml 全集**，只列出 **从 mock/HoloOcean 切到 vxsim/real 时容易出问题、且后果严重的参数**，每一行都标注**在哪个文件改、改成什么、谁来核对**。
 > 目标读者：从 S3 走到 S4 之前的操作员；以及任何不放心当前 yaml 的人。
 
@@ -103,9 +105,9 @@
 ## 6. 关键引用
 
 - 协议常量：[`common/protocol.py`](../../common/protocol.py)
-- EKF 配置：[`auv_decision_stack/localization/config/ekf.yaml`](../../auv_decision_stack/localization/config/ekf.yaml)
-- 控制器配置：[`auv_decision_stack/controller/config/cascade_pid.yaml`](../../auv_decision_stack/controller/config/cascade_pid.yaml)、`mpc.yaml`
-- 决策配置：[`auv_decision_stack/decision/config/decision.yaml`](../../auv_decision_stack/decision/config/decision.yaml)
+- ROS 2 参数入口：[`brain_linux/config/params.yaml`](../../brain_linux/config/params.yaml)；实际目标覆盖以当前 launch 传入的 `params_file` 为准。
+- 真实目标参数样例：[`brain_linux/config/params.protocol_udp_arbiter.real.yaml`](../../brain_linux/config/params.protocol_udp_arbiter.real.yaml)，仅作配置检查，不代表现场已标定。
+- 功能开关：[`brain_linux/config/feature_flags.yaml`](../../brain_linux/config/feature_flags.yaml)。
 - 上一文档：[`06_kill_switch.md`](06_kill_switch.md)
 - 总入口：[`INDEX.md`](INDEX.md)
 - 标准依据：`../../标准文档/AMD通讯协议.pdf` §字段缩放定义
@@ -145,14 +147,14 @@ ROS2 brain stack **不能再只依赖** `brain_linux/config/params.protocol_udp_
 - [`04_closed_loop_single.sh`](../../scripts/real_deployment/04_closed_loop_single.sh) — 闭环 stack + target 专属 params；
 - [`05_full_autonomy.sh`](../../scripts/real_deployment/05_full_autonomy.sh) — mock 经 `start_experiment.sh --brain-arg params_file:=...`，vxsim/real 直接传 `params_file:=...`。
 
-S1/S2/KS 不启动 ROS2 brain stack；它们只走协议工具或急停帧，因此不需要 brain params file。
+S1/S2/KS 不启动 ROS2 brain stack；阶段记录仍会哈希 target 对应的 brain params file，以便交叉验收。
 
-### 7.4 S0 dry-run 为什么会落 `passed.flag`
+### 7.4 dry-run 与阶段验收
 
-S0 是**静态自检**，不启动网络、推进器或 ROS2 brain stack。它的 dry-run 只把 build/pytest/protocol roundtrip 命令打印出来，随后仍然走到脚本尾部的 `rd_mark_stage_passed`。这和 S1-S5 不同：
+S0 是静态自检，不启动网络、推进器或 ROS2 brain stack。S0 dry-run 只打印命令；脚本结束可留下 `COMPLETED_UNVERIFIED` 记录，但该记录带 `dry_run=true`，不能作为下一阶段准入。S1–S5 的 dry-run 也不自动通过阶段。
 
-- S1-S5 的通过判据依赖真实运行产物（UDP 帧、CSV、bag、RMSE、ESTOP 日志）；
-- 因此 S1-S5 在 dry-run 下会执行 `[dry-run] skipping pass criteria`，**不会**写 `passed.flag`；
-- 这就是 `00_dryrun_log.md` 里 S2-S5 会看到上一阶段 soft-warning 的原因。
+- 旧 `passed.flag` 不再参与准入。
+- 非 dry-run 的下一阶段必须找到同目标、同版本/配置/设备/固件且经过双人复核的前序 `PASSED` 记录。
+- [`00_dryrun_log.md`](../experiment/real_deployment/00_dryrun_log.md) 的 soft-warning 是历史运行记录，不代表当前逻辑。
 
-该差异目前是**已知且不阻塞**：S0 dry-run 的 `passed.flag` 只代表静态骨架未崩，不代表任何硬件链路通过。若后续要严格统一语义，可把 S0 dry-run 也改为跳过 `rd_mark_stage_passed`。
+完整判据见[安全验收](../handover/SAFETY_ACCEPTANCE.md)。

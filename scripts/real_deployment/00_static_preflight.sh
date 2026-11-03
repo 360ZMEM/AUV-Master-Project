@@ -92,5 +92,5 @@ if [[ "$ANY_FAIL" -ne 0 ]]; then
   exit 1
 fi
 
-rd_mark_stage_passed
-rd_log "S0 static preflight PASSED"
+rd_mark_stage_completed
+rd_log "S0 static preflight completed; independent review required before stage admission"

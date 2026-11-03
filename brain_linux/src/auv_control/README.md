@@ -155,9 +155,9 @@ Ctrl+C 后残留进程，重新 `source install/setup.bash` 并重试。
 ## 进一步阅读
 
 - 核心决策逻辑：`auv_decision_core/auv_decision_core/bt_engine.py`
-- PVS 仿真联调：[docs/PVS全流程runbook.md](../../../docs/PVS全流程runbook.md)
-- 仲裁器与模式切换：[docs/protocol_udp联调复现与模式切换_2026-04-01.md](../../../docs/protocol_udp联调复现与模式切换_2026-04-01.md)
-- 仲裁器路线图：[docs/仲裁器长期路线图_2026-04-08.md](../../../docs/仲裁器长期路线图_2026-04-08.md)
+- PVS 仿真联调：[PVS 后端](../../../docs/internals/02_pvs_backend.md)
+- 协议帧与模式：[二进制协议](../../../docs/internals/05_binary_protocol.md)
+- 仲裁器现行说明：[仲裁器](../../../docs/internals/07_arbiter.md)
 - 日志回放实现：`auv_decision_ros/auv_decision_ros/mock_sensor_input.py`
 - 接口定义：`auv_interfaces/msg/SensorStatus.msg`、`auv_interfaces/msg/ControlGoal.msg`
 

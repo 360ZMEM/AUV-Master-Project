@@ -1,5 +1,7 @@
 # S3 — 影子导航（入水但 Jetson 不接管）
 
+> **2026-11-03 治理提示：** 本页保留历史设计与操作示例；当前脚本的前序准入和真实目标授权以[安全验收](../handover/SAFETY_ACCEPTANCE.md)为准。示例中的 `--i-have-physical-auv`、发送零帧或进程退出均不构成现场许可或物理停稳证明。
+
 > 入水后第一次"通电跑算法"的阶段。AUV 由人通过 PySide6 上位机驾驶，Jetson 决策栈以 `passive_mode:=true` 跑完整算法，但**只发布 shadow_cmd，不真发 UDP 下行**。
 
 ---
@@ -16,9 +18,9 @@
 
 | 项 | 要求 |
 |----|------|
-| S2 通过 | `log/real_deployment/*_S2_static_actuator_*/passed.flag` 存在 |
+| S2 通过 | 匹配的 `acceptance.json` 为 `PASSED`，具备证据哈希及独立复核 |
 | 物理 | AUV 入水；浮性配重已校准；水深 > 1.5 m |
-| 上位机 | PySide6 [auv_console_pyside6](file:///home/auv_user/auv_ws/AUV-Master-Project/console_soft/auv_console_pyside6/) 已启动；MANUAL 模式 |
+| 上位机 | PySide6 [auv_console_pyside6](../../console_soft/auv_console_pyside6) 已启动；MANUAL 模式 |
 | 网络 | Jetson、上位机、AMD 三方 ping 通 |
 | 安全 | 水面有人；急停按钮就位 |
 
@@ -43,7 +45,7 @@ bash scripts/real_deployment/03_shadow_navigation.sh --target mock --duration 5 
 shell 在内部做：
 1. 后台拉起 `log_receiver.py`（+ mock 时拉起假 AMD）；
 2. 通过 launch 参数显式覆盖：`bash scripts/start_lin_brain.sh stack --arbiter-profile passive_mode:=true`，**不修改任何 yaml 默认值**；
-3. 启动 [tools/shadow_diff_recorder.py](file:///home/auv_user/auv_ws/AUV-Master-Project/tools/shadow_diff_recorder.py) 订阅 `/auv/bridge/shadow_cmd` 与 `/auv/bridge/shadow_telemetry`；
+3. 启动 [tools/shadow_diff_recorder.py](../../tools/shadow_diff_recorder.py) 订阅 `/auv/bridge/shadow_cmd` 与 `/auv/bridge/shadow_telemetry`；
 4. 等待 duration 完成后停止，写 `report.md`。
 
 > 在这阶段，`/auv/manual/setpoint` **不是**由本 shell 注入；setpoint 来自上位机的人类操作。Jetson 的算法用 EKF 估计真实状态，自己也算了一份"应该的命令"，进 shadow_cmd。
@@ -56,7 +58,7 @@ shell 在内部做：
 - `shadow_diff.csv` 行数 ≥ duration × 1Hz；
 - 退出时打印的 RMSE 满足：航向 < 10°，深度 < 0.5 m。
 
-如果 RMSE 超阈值，本阶段也会写 `passed.flag`（因为只是观测期），但 **S4 应该回头先调 EKF，不应贸然开闭环**。
+如果 RMSE 超阈值，本阶段只能标记为证据不足或失败，不能凭脚本完成进入 S4；须先核查 EKF、参数及原始数据，再独立验收。
 
 ---
 
@@ -65,7 +67,7 @@ shell 在内部做：
 | Symptom | Likely Cause | Fix Step |
 |---------|--------------|----------|
 | `[shadow_diff] rclpy not available` | source ROS2 之前跑了 | `source /opt/ros/humble/setup.bash` 后再跑 |
-| `dheading_deg` 一直 ±180° | 上位机/Jetson 用了不同的 wrap 约定 | 看 [tools/shadow_diff_recorder.py](file:///home/auv_user/auv_ws/AUV-Master-Project/tools/shadow_diff_recorder.py) wrap 是 `[-180,180)`；上位机端如是 `[0,360)`，调上位机 |
+| `dheading_deg` 一直 ±180° | 上位机/Jetson 用了不同的 wrap 约定 | 看 [tools/shadow_diff_recorder.py](../../tools/shadow_diff_recorder.py) wrap 是 `[-180,180)`；上位机端如是 `[0,360)`，调上位机 |
 | `ddepth_m` 持续 1+ m | 深度传感器零点未校 | S2 阶段先做静态零点 |
 | stack 起 8s 后退出 | colcon build 在某包失败 | `tail -n 50 stack.log` |
 | RMSE 大但波形看起来跟手 | EKF Q/R 偏离真实噪声 | 见下面"实施修复" |
@@ -84,7 +86,7 @@ shell 在内部做：
 
 ## 7. 关键引用
 
-- [scripts/real_deployment/03_shadow_navigation.sh](file:///home/auv_user/auv_ws/AUV-Master-Project/scripts/real_deployment/03_shadow_navigation.sh)
-- [tools/shadow_diff_recorder.py](file:///home/auv_user/auv_ws/AUV-Master-Project/tools/shadow_diff_recorder.py)
-- [brain_linux/src/auv_bridge/auv_bridge/bridge_node.py](file:///home/auv_user/auv_ws/AUV-Master-Project/brain_linux/src/auv_bridge/auv_bridge/bridge_node.py) — `shadow_cmd_topic` / `shadow_telemetry_topic` 默认值
+- [scripts/real_deployment/03_shadow_navigation.sh](../../scripts/real_deployment/03_shadow_navigation.sh)
+- [tools/shadow_diff_recorder.py](../../tools/shadow_diff_recorder.py)
+- [brain_linux/src/auv_bridge/auv_bridge/bridge_node.py](../../brain_linux/src/auv_bridge/auv_bridge/bridge_node.py) — `shadow_cmd_topic` / `shadow_telemetry_topic` 默认值
 - [07_param_diff_sim_vs_real.md](07_param_diff_sim_vs_real.md) §7 — S3/S4/S5 当前 target 到 brain params yaml 的默认映射

@@ -1,0 +1,15 @@
+# 清理与保留清单
+
+本轮开始时 `docs_new/` 的 38 个跟踪条目已在工作区标记删除，属于并行修改；本治理任务没有执行这些删除、没有暂存或提交它们。`docs_old/` 被 `.gitignore` 排除，保留为本地历史。`docs_old/01_getting_started/02_quick_install.md` 与 HEAD 中已删除的 `docs_new/01_getting_started/02_quick_install.md` 的 SHA-256 同为 `8edc102e4bfec91404876bd3ea6ad92e8ba6234d2f296a3c20e25cbd129ab77a`。
+
+逐文件比对见 [DOCS_OLD_COMPARISON.json](DOCS_OLD_COMPARISON.json)：32 份 Markdown 均与 `docs_new` 的 HEAD 版本内容一致，其中 19 份字节一致、13 份只差换行编码；另外 6 个跟踪条目是 `.gitkeep`。这只证明两套旧文件之间的内容关系，不能证明其余 31 份内容已迁入 `docs/`，因此仍保留待核任务。
+
+| 路径 | 动作与原因 | 替代 / 引用检查 / 恢复 |
+| --- | --- | --- |
+| `README.md` | 重写入口，移除旧路径与失效 `prompt.md` 导航 | 当前 [README](../../README.md)；旧版 `git show db8cce2:README.md` |
+| `docs/INDEX.md`、`docs/user-guide/01_quick_start.md` | 替换失效导航与旧运行前提 | 当前[总入口](../INDEX.md)；旧版可从基线 commit 恢复 |
+| `docs_old/01_getting_started/02_quick_install.md` | 保留本地历史；提取有效依赖知识 | [安装页](../user-guide/00_install.md)；不删除原件 |
+| `docs_new/` | 本轮无删除动作；逐文件差分及引用检查尚未完成 | 保留其他会话工作区变更；可由 Git `db8cce2` 恢复，但本轮不得擅自执行 |
+| 原始实验数据、图源、论文 PDF、专利草稿 | 本轮不清理 | 由各自事实源及 Git/LFS 记录维护 |
+
+本轮没有证明可安全删除的辅助代码，因此实际删除数为 0。对 `docs_new` 或 `docs_old` 的其余内容继续按 [GOV-02](GOVERNANCE_PLAN.md) 比较；未证明冗余的文件保持历史或待核。

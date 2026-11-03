@@ -14,7 +14,7 @@
 #
 # 通过判据：
 #   - single_setpoint_driver 输出超调 < 30%, 稳态误差 < 阈值
-#   - cleanup 后 ESTOP 帧已发出（防止漂移）
+#   - cleanup 后 ESTOP 请求发送情况有日志；实际输出与停稳仍需独立反馈
 #
 # 失败回退：
 #   - Ctrl+C / 或并行运行 kill_switch.sh
@@ -31,7 +31,7 @@ if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
 fi
 
 rd_require_target "$@"
-rd_require_real_confirm
+rd_require_real_confirm "S4_closed_loop_single"
 rd_init_run_dir "S4_closed_loop_single"
 rd_install_cleanup_trap
 rd_summary_banner "S4_closed_loop_single"
@@ -89,9 +89,12 @@ else
   sleep "$DURATION_S" || true
 fi
 
-# 5) 主动发一次 ESTOP 帧（防止 stack 异常退出后执行器残留）
+# 5) 限时发送 ESTOP 请求；UDP 发送不证明下游接纳或物理停稳。
 if [[ "$RD_DRY_RUN" != "true" ]]; then
-  bash "$SELF_DIR/kill_switch.sh" --target "$RD_TARGET" --duration 1 \
+  KS_REAL_ARGS=()
+  [[ "$RD_TARGET" == "real" ]] && KS_REAL_ARGS+=(--i-have-physical-auv)
+  timeout --signal=INT --kill-after=1 1 \
+    bash "$SELF_DIR/kill_switch.sh" --target "$RD_TARGET" "${KS_REAL_ARGS[@]}" \
       > "${RD_RUN_DIR}/kill_switch.log" 2>&1 || true
 fi
 
@@ -119,7 +122,6 @@ REPORT="${RD_RUN_DIR}/report.md"
 
 if [[ "$RD_DRY_RUN" == "true" ]]; then
   rd_log "[dry-run] skipping pass criteria"
-else
-  rd_mark_stage_passed
 fi
+rd_mark_stage_completed
 rd_log "S4 done."

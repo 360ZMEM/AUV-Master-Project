@@ -2,12 +2,20 @@
 
 本仓库共享于 Linux、macOS 和 Windows；按当前机器实际具备的能力开展论文、文献、仿真、ROS2、上位机与答辩工作，不再按操作系统划分职责。先确认环境和任务所涉目录，再读该目录中的 `AGENTS.md`、README 和现行验收记录。历史平台指南已归档在 Git 历史中，不作为当前状态。
 
+最短接手路径是 `AGENTS.md → README.md → docs/INDEX.md → 当前模块文档 → 代码/测试`。ROS 主线的机器前提为 Ubuntu 22.04 LTS + ROS 2 Humble；项目依赖可以另行安装，不能把操作系统或 ROS 的存在当作 Agent 可自行保证的结果。
+
 ## 论文与证据
 
 - 主论文权威正文是 `thuthesis/data/auv-chap01.tex` 至 `auv-chap06.tex` 及同目录附录；`docs/thesis/paper/` 是历史写作材料，不可反向覆盖 TeX。共同书目是 `thuthesis/ref/auv-references.bib`。当前构建入口与产物见根 `Makefile`、`thuthesis/Makefile` 和 `docs/thesis/AUV_THESIS_BUILD_RELOCATION_20261017.md`。
 - 中期报告以 `thuthesis/middle/`、`docs/middle-defense/ACCEPTANCE.md`、`CONTEXT.md`、`OUTLINE.md` 为准；PPT 版本和图像来源见 `PPT制作/README.md`。图源、生成脚本、数据口径、PDF/PNG 发布变种应互相可追溯；论文引用的图像使用相对路径。
 - 区分离线模型、仿真、ROS2 联调、目标平台与真实水下任务的证据等级。不得把仿真成功写成实艇验收，或把未验证的指标写成已达到。现场放行保持 `field_release_authorized=false`，直到有相应真实证据和独立验收。运行边界先读 `docs/JETSON_DEPLOYMENT_CONTEXT.md` 和相关实验验收文档。
 - 文献记录必须区分可核来源、人工待核和历史缓存。修改 Bib/正文后检查引用键、构建结果及实际 PDF；不能以机器审计代替最终人工核对。
+
+## 代码与实物边界
+
+- 修改运行命令、依赖或阶段判据时同步更新 `docs/INDEX.md`、相应模块文档和验收记录；离线单元测试和 Mock smoke 是最低验证，不得代替 HIL 或现场验收。
+- 未经现场授权，不向真实 AUV 发送控制报文，不启动执行机构，不烧写或重启 PC104/STM32，不修改电池、电源或继电器，也不通过 Telnet 操作真实设备。
+- `scripts/real_deployment/` 的脚本完成、进程退出和 `passed.flag` 均不自动构成验收通过。真实阶段需要匹配设备、固件、配置、前序证据及独立人工复核；软件门禁不能替代实体急停和人员隔离。
 
 ## 每项任务的 Git 分流与收尾
 

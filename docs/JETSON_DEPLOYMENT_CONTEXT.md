@@ -1,5 +1,7 @@
 # Jetson Orin NX 部署主线上下文
 
+> **状态说明（2026-11-03）：** 本文保存 2026 年旧 Jetson 环境及当时实验的历史快照。文中的 `/home/auv_dev/...`、`/auv_data`、依赖缺失和待修问题不是当前 checkout 的环境事实；当前平台前提、安装方法和阶段安全门以[根 README](../README.md)、[安装说明](user-guide/00_install.md)和[安全验收](handover/SAFETY_ACCEPTANCE.md)为准。旧实验数值仅在原日期、commit、配置和证据范围内有效。
+
 > 2026-09-29 展示迁移：当前 PC 工作区增加 `inspection-v2` 布局与分层许可显示，见 [可视化审阅](experiment/workspace_visualization_review_20260929.md)。ROS 合成显示 smoke 与本机 Qt 检查不替代本文 Jetson 时序验收；旧历史图 61/62 与当前原生 PVS 图 71 分开引用，现场许可仍 false。
 
 

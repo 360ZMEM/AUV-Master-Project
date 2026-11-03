@@ -31,7 +31,7 @@ if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
 fi
 
 rd_require_target "$@"
-rd_require_real_confirm
+rd_require_real_confirm "S1_link_audit"
 rd_init_run_dir "S1_link_audit"
 rd_install_cleanup_trap
 rd_summary_banner "S1_link_audit"
@@ -97,8 +97,9 @@ rd_log "report: $REPORT"
 # 6) 通过判据
 if [[ "$RD_DRY_RUN" == "true" ]]; then
   rd_log "[dry-run] skipping pass criteria"
+  rd_mark_stage_completed
 elif [[ -f "$HIL_LOG" ]] && grep -q -E "(uplink|UPLINK|\\\$AUV)" "$HIL_LOG"; then
-  rd_mark_stage_passed
+  rd_mark_stage_completed
 else
   rd_warn "no uplink frames detected in HIL log; stage NOT marked passed"
   rd_warn "see $HIL_LOG and docs/real_deployment/01_stage1_link_audit.md"

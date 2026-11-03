@@ -1,0 +1,258 @@
+[
+  {
+    "tracked_source_at_head": "docs_new/01_getting_started/01_project_intro.md",
+    "local_old_path": "docs_old/01_getting_started/01_project_intro.md",
+    "source_sha256": "0af21c4778333e0f38dff1ee7e7584d1ee3c6a09e45c848fa8687c9b635b74b3",
+    "old_sha256": "64f231171bea101336718477c9b0613394b46db32ef8709886c4620e413e7514",
+    "classification": "LINE_ENDINGS_ONLY",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/01_getting_started/02_quick_install.md",
+    "local_old_path": "docs_old/01_getting_started/02_quick_install.md",
+    "source_sha256": "8edc102e4bfec91404876bd3ea6ad92e8ba6234d2f296a3c20e25cbd129ab77a",
+    "old_sha256": "8edc102e4bfec91404876bd3ea6ad92e8ba6234d2f296a3c20e25cbd129ab77a",
+    "classification": "BYTE_IDENTICAL",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/01_getting_started/03_first_run.md",
+    "local_old_path": "docs_old/01_getting_started/03_first_run.md",
+    "source_sha256": "c43208ffff34f5e6802813cd3b75219625d9794654ec15a2003603a1e6b0a872",
+    "old_sha256": "c43208ffff34f5e6802813cd3b75219625d9794654ec15a2003603a1e6b0a872",
+    "classification": "BYTE_IDENTICAL",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/01_getting_started/04_faq.md",
+    "local_old_path": "docs_old/01_getting_started/04_faq.md",
+    "source_sha256": "d53f580239783d73fd30e06929f2bba1e7432cad09adb89d7c645ed1f4e5572c",
+    "old_sha256": "dba569e9ba70931c3e60ee86c4137e92a2185067075abc259d90b1337743af64",
+    "classification": "LINE_ENDINGS_ONLY",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/02_architecture/01_system_architecture.md",
+    "local_old_path": "docs_old/02_architecture/01_system_architecture.md",
+    "source_sha256": "ec3bc0ca41765c94352e36158ae6e63f6c9d321a0d5364d3745046f70b26f4e3",
+    "old_sha256": "ea6ced14616897a85e99762d5b316ff6a66823c662c2939002cec81c68df2dc6",
+    "classification": "LINE_ENDINGS_ONLY",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/02_architecture/02_pvs_architecture.md",
+    "local_old_path": "docs_old/02_architecture/02_pvs_architecture.md",
+    "source_sha256": "81e25d5158db4445e6a6f6c4f13e201fb0dce9992c877e9d51937b60f262c4e1",
+    "old_sha256": "81e25d5158db4445e6a6f6c4f13e201fb0dce9992c877e9d51937b60f262c4e1",
+    "classification": "BYTE_IDENTICAL",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/03_core_concepts/03_message_contract.md",
+    "local_old_path": "docs_old/03_core_concepts/03_message_contract.md",
+    "source_sha256": "dd7667875e3e69b8da5e45587a0db0030ca157136a34496be35b2487f1ce103a",
+    "old_sha256": "9ef90c54301eba948a98cb0a9c438164b218c0a435f769ad836cc5f091be10f4",
+    "classification": "LINE_ENDINGS_ONLY",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/03_core_concepts/04_mock_amd.md",
+    "local_old_path": "docs_old/03_core_concepts/04_mock_amd.md",
+    "source_sha256": "08917cc02ae285fb3607d5810e44744c957b3295beb2c2e3796d85a3ebb64762",
+    "old_sha256": "08917cc02ae285fb3607d5810e44744c957b3295beb2c2e3796d85a3ebb64762",
+    "classification": "BYTE_IDENTICAL",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/04_development/03_modification_guide.md",
+    "local_old_path": "docs_old/04_development/03_modification_guide.md",
+    "source_sha256": "40082668c3472be4bca84eafecedcc49d6c94d818e4dd7fa7b35163bdc822600",
+    "old_sha256": "ec060f25bf54400171c513f70140fa2eea92d7e217eba5e9959772b825361011",
+    "classification": "LINE_ENDINGS_ONLY",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/04_development/04_testing_guide.md",
+    "local_old_path": "docs_old/04_development/04_testing_guide.md",
+    "source_sha256": "ba5241278572e6b7ed0765849af6fc2aaa0eb4d88b61af67c38f9baa6610b21c",
+    "old_sha256": "ba5241278572e6b7ed0765849af6fc2aaa0eb4d88b61af67c38f9baa6610b21c",
+    "classification": "BYTE_IDENTICAL",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/05_operations/01_mode_switching.md",
+    "local_old_path": "docs_old/05_operations/01_mode_switching.md",
+    "source_sha256": "387c0cbda791c89f4726a3c6ba3a0c0d4a5c2c264569fdf6130fb4b08e6d010e",
+    "old_sha256": "387c0cbda791c89f4726a3c6ba3a0c0d4a5c2c264569fdf6130fb4b08e6d010e",
+    "classification": "BYTE_IDENTICAL",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/05_operations/02_control_debugging.md",
+    "local_old_path": "docs_old/05_operations/02_control_debugging.md",
+    "source_sha256": "8977dbee16c9ce47275443108924851f371905c1feea77c92e12a8193172b1a9",
+    "old_sha256": "5dc4dd27b755f78c455ed4a58af1a1975461eb918b980c6b6b856eb24987d0ff",
+    "classification": "LINE_ENDINGS_ONLY",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/05_operations/05_log_analysis.md",
+    "local_old_path": "docs_old/05_operations/05_log_analysis.md",
+    "source_sha256": "36669fd4227ca641abea87b51e34b9f82671958243c9dcf116b1e903063f48d6",
+    "old_sha256": "24ccb77a950b02063efafc15ebdddf71ee64ebc6697f38c59ff50f470601fea0",
+    "classification": "LINE_ENDINGS_ONLY",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/05_operations/06_protocol_logging_examples.md",
+    "local_old_path": "docs_old/05_operations/06_protocol_logging_examples.md",
+    "source_sha256": "17c900d08f697f1751d67fe839897e0f075caceefc9f2a625934790b28f2c3b6",
+    "old_sha256": "f817310866f185b9a3b15c7521d5a92c9abf5ba73a52a3ef7168eca299149050",
+    "classification": "LINE_ENDINGS_ONLY",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/05_operations/07_raw_format_guide.md",
+    "local_old_path": "docs_old/05_operations/07_raw_format_guide.md",
+    "source_sha256": "0eaca6bdfedabfe9afc360cc77d1c7cb282b69c1e0017d5c770552a6a8983b6a",
+    "old_sha256": "3af287476790a6e08b83b4a5d8cfe0d52d6c3a9555212bd39ff0b15fbf411a36",
+    "classification": "LINE_ENDINGS_ONLY",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/05_operations/08_mock_amd_guide.md",
+    "local_old_path": "docs_old/05_operations/08_mock_amd_guide.md",
+    "source_sha256": "fbc4a10ff930553236db198bc64979b92bb46a30403ec289d29b126ed0351fe9",
+    "old_sha256": "fbc4a10ff930553236db198bc64979b92bb46a30403ec289d29b126ed0351fe9",
+    "classification": "BYTE_IDENTICAL",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/05_operations/09_mock_amd_protocol.md",
+    "local_old_path": "docs_old/05_operations/09_mock_amd_protocol.md",
+    "source_sha256": "9e228b02eb302df5de0a932f805e046d56250e952222864195db8e79969cafb7",
+    "old_sha256": "9e228b02eb302df5de0a932f805e046d56250e952222864195db8e79969cafb7",
+    "classification": "BYTE_IDENTICAL",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/06_reference/02_configuration_reference.md",
+    "local_old_path": "docs_old/06_reference/02_configuration_reference.md",
+    "source_sha256": "e8ddd401ca1207c57cc049671af549888b97ea5f3d6ef2171dc27a491de75407",
+    "old_sha256": "e8ddd401ca1207c57cc049671af549888b97ea5f3d6ef2171dc27a491de75407",
+    "classification": "BYTE_IDENTICAL",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/06_reference/03_command_reference.md",
+    "local_old_path": "docs_old/06_reference/03_command_reference.md",
+    "source_sha256": "548bdb4144f09d15525c853b5b6bc8b23c4303f89de32f8aa580c314a15a50fd",
+    "old_sha256": "7da971313886eabee604cb7346f19a1c9fb3ac64423cca8b8a9511f2ce15eb65",
+    "classification": "LINE_ENDINGS_ONLY",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/06_reference/04_legacy_docs.md",
+    "local_old_path": "docs_old/06_reference/04_legacy_docs.md",
+    "source_sha256": "b10ce44b736c1a45738ce811900bb672322d467922034213689432706428ff2c",
+    "old_sha256": "6f20efdc74560962a188c546c57a0eec60de4a76c003ee3655c784b91398972b",
+    "classification": "LINE_ENDINGS_ONLY",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/06_reference/05_protocol_parameters_usage.md",
+    "local_old_path": "docs_old/06_reference/05_protocol_parameters_usage.md",
+    "source_sha256": "d16793880b9a00e87c13f7b32b6cff283b87bcd05676686981044f231f37e2a6",
+    "old_sha256": "d16793880b9a00e87c13f7b32b6cff283b87bcd05676686981044f231f37e2a6",
+    "classification": "BYTE_IDENTICAL",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/07_development/01_coordinate_polarity_truth_table.md",
+    "local_old_path": "docs_old/07_development/01_coordinate_polarity_truth_table.md",
+    "source_sha256": "0971b8bf01449accc8fefd52b861307931d04a3a49b517bace84c64b4a38a024",
+    "old_sha256": "0971b8bf01449accc8fefd52b861307931d04a3a49b517bace84c64b4a38a024",
+    "classification": "BYTE_IDENTICAL",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/07_development/02_hal_calibration_sop.md",
+    "local_old_path": "docs_old/07_development/02_hal_calibration_sop.md",
+    "source_sha256": "120505b11a6252a9ce0d347fa9c56f9c7c49966529af5180a57097ace7486d71",
+    "old_sha256": "120505b11a6252a9ce0d347fa9c56f9c7c49966529af5180a57097ace7486d71",
+    "classification": "BYTE_IDENTICAL",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/07_development/03_dynamics_and_trim.md",
+    "local_old_path": "docs_old/07_development/03_dynamics_and_trim.md",
+    "source_sha256": "9f67c7600f79bb1cf48fb6a0672fc977cde2c9a9ece6bf37aeda587f4a760bbc",
+    "old_sha256": "9f67c7600f79bb1cf48fb6a0672fc977cde2c9a9ece6bf37aeda587f4a760bbc",
+    "classification": "BYTE_IDENTICAL",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/07_development/04_perception_integrity.md",
+    "local_old_path": "docs_old/07_development/04_perception_integrity.md",
+    "source_sha256": "17605c956d949a4a13a26989e85e4aa686047af92c040071b03b2343a5830c08",
+    "old_sha256": "17605c956d949a4a13a26989e85e4aa686047af92c040071b03b2343a5830c08",
+    "classification": "BYTE_IDENTICAL",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/07_development/05_arbiter_and_guard.md",
+    "local_old_path": "docs_old/07_development/05_arbiter_and_guard.md",
+    "source_sha256": "8175f928cbecb763a8549c50026116eec9e5cf754f1d12f0a53588ae6152708c",
+    "old_sha256": "8175f928cbecb763a8549c50026116eec9e5cf754f1d12f0a53588ae6152708c",
+    "classification": "BYTE_IDENTICAL",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/07_development/06_field_debugging_toolkit.md",
+    "local_old_path": "docs_old/07_development/06_field_debugging_toolkit.md",
+    "source_sha256": "f05828d225e70c8fdf98d096bf7d217e100aeb75cada9d126050ac80c4723904",
+    "old_sha256": "f05828d225e70c8fdf98d096bf7d217e100aeb75cada9d126050ac80c4723904",
+    "classification": "BYTE_IDENTICAL",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/QUICK_REFERENCE.md",
+    "local_old_path": "docs_old/QUICK_REFERENCE.md",
+    "source_sha256": "95776caf2e75afcc08a29af27f8e731f2dc402ef61fc96cb66aed1d77f1dc6a3",
+    "old_sha256": "58bd1088299371577369a1c1f9414544d81c33921dc151f6f02b74059e8dcfc7",
+    "classification": "LINE_ENDINGS_ONLY",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/README.md",
+    "local_old_path": "docs_old/README.md",
+    "source_sha256": "108da4654437b78db1edc55f86921fa8435b6033392c89bd29ca20a24f18152e",
+    "old_sha256": "8005e79a49120cce2ae9aec1607e029c60f5063d6c891072289d339c2f1b20b4",
+    "classification": "LINE_ENDINGS_ONLY",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/casadi_install_guide.md",
+    "local_old_path": "docs_old/casadi_install_guide.md",
+    "source_sha256": "958722161120d03e2a83a7ef6f22a3ea2e6530689597ad8f3b7fb6770574ab5a",
+    "old_sha256": "958722161120d03e2a83a7ef6f22a3ea2e6530689597ad8f3b7fb6770574ab5a",
+    "classification": "BYTE_IDENTICAL",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/mpc_implementation_guide.md",
+    "local_old_path": "docs_old/mpc_implementation_guide.md",
+    "source_sha256": "fa947eb92c4e2acf2c7a9d710a8cd93635e183d19351582bc96a88d6a3b70450",
+    "old_sha256": "fa947eb92c4e2acf2c7a9d710a8cd93635e183d19351582bc96a88d6a3b70450",
+    "classification": "BYTE_IDENTICAL",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  },
+  {
+    "tracked_source_at_head": "docs_new/pid_tuning_guide.md",
+    "local_old_path": "docs_old/pid_tuning_guide.md",
+    "source_sha256": "2a803601a2284a697f37437cfad2ddd18e815b916e39aa9d8080524e0f9a90b2",
+    "old_sha256": "2a803601a2284a697f37437cfad2ddd18e815b916e39aa9d8080524e0f9a90b2",
+    "classification": "BYTE_IDENTICAL",
+    "action": "inspect current docs before deletion; preserve source in Git history"
+  }
+]

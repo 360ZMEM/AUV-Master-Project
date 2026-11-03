@@ -1,5 +1,7 @@
 # S4 — 单回路闭环（恒定 setpoint，0xEE/0xEF 模式）
 
+> **2026-11-03 治理提示：** 本页保留历史设计与操作示例；当前脚本的前序准入和真实目标授权以[安全验收](../handover/SAFETY_ACCEPTANCE.md)为准。示例中的 `--i-have-physical-auv`、发送零帧或进程退出均不构成现场许可或物理停稳证明。
+
 > Jetson 第一次真正夺权。激活仲裁器，不走行为树，给一个**恒定**的深度+航向+速度，看真机跟踪表现。
 
 ---
@@ -7,7 +9,7 @@
 ## 1. 目的
 
 - 关闭 `passive_mode`，让 bridge 真的下发 `$CKTH`；
-- 用 [tools/single_setpoint_driver.py](file:///home/auv_user/auv_ws/AUV-Master-Project/tools/single_setpoint_driver.py) 注入一条 `/auv/manual/setpoint`（高优先级），由 [decision_node._on_manual_setpoint](file:///home/auv_user/auv_ws/AUV-Master-Project/brain_linux/src/auv_control/auv_decision_ros/decision_node.py) 接管为 ControlGoal；
+- 用 [tools/single_setpoint_driver.py](../../tools/single_setpoint_driver.py) 注入一条 `/auv/manual/setpoint`（高优先级），由 [decision_node._on_manual_setpoint](../../brain_linux/src/auv_control/auv_decision_ros/decision_node.py) 接管为 ControlGoal；
 - 量化 **超调 / 稳态误差 / 响应时间**。
 
 ---
@@ -16,9 +18,9 @@
 
 | 项 | 要求 |
 |----|------|
-| S3 通过 | `log/real_deployment/*_S3_shadow_navigation_*/passed.flag` 存在 |
+| S3 通过 | 匹配的 `acceptance.json` 为 `PASSED`，具备证据哈希及独立复核 |
 | EKF 已校 | S3 的 RMSE 满足阈值；如果未满足，本阶段超调会被放大 |
-| 安全 | 水面有人；并行终端常驻 [kill_switch.sh](file:///home/auv_user/auv_ws/AUV-Master-Project/scripts/real_deployment/kill_switch.sh) 待按 |
+| 安全 | 水面有人；并行终端常驻 [kill_switch.sh](../../scripts/real_deployment/kill_switch.sh) 待按 |
 | 围隔 | 至少 5 m × 5 m × 2 m（深度可达 1.5 m） |
 
 ---
@@ -40,7 +42,7 @@ bash scripts/real_deployment/04_closed_loop_single.sh \
 bash scripts/real_deployment/04_closed_loop_single.sh --target mock --duration 5 --dry-run
 ```
 
-`--` 之后的位置参数透传给 [single_setpoint_driver.py](file:///home/auv_user/auv_ws/AUV-Master-Project/tools/single_setpoint_driver.py)，支持 key=value：
+`--` 之后的位置参数透传给 [single_setpoint_driver.py](../../tools/single_setpoint_driver.py)，支持 key=value：
 
 | key | 含义 | 默认 |
 |-----|------|------|
@@ -50,9 +52,9 @@ bash scripts/real_deployment/04_closed_loop_single.sh --target mock --duration 5
 
 shell 在内部做：
 1. 启动 stack（不带 `passive_mode`，即默认 false）；
-2. 启动 [auto_activate_emu.py](file:///home/auv_user/auv_ws/AUV-Master-Project/scripts/auto_activate_emu.py) 提供 0xEE 心跳，绕过 AutonomyGuard 的"上位机失联"判据；
+2. 启动 [auto_activate_emu.py](../../scripts/auto_activate_emu.py) 提供 0xEE 心跳，绕过 AutonomyGuard 的"上位机失联"判据；
 3. 启动 single_setpoint_driver 周期发 Setpoint；
-4. 退出时**主动跑一次** [kill_switch.sh](file:///home/auv_user/auv_ws/AUV-Master-Project/scripts/real_deployment/kill_switch.sh) 防止执行器残留。
+4. 退出时**主动跑一次** [kill_switch.sh](../../scripts/real_deployment/kill_switch.sh) 防止执行器残留。
 
 ---
 
@@ -69,9 +71,9 @@ shell 在内部做：
 
 | Symptom | Likely Cause | Fix Step |
 |---------|--------------|----------|
-| AUV 不动 | AutonomyGuard 没解锁 | 看 `auto_activate.log`；确认 0xEE 心跳进入 [auv_bridge](file:///home/auv_user/auv_ws/AUV-Master-Project/brain_linux/src/auv_bridge) |
+| AUV 不动 | AutonomyGuard 没解锁 | 看 `auto_activate.log`；确认 0xEE 心跳进入 [auv_bridge](../../brain_linux/src/auv_bridge) |
 | 上下振荡 ±0.5 m | AMD 端本地 PID 太硬 | 在 Jetson 端降低 `Set_Course` 变化率；按 [07_param_diff_sim_vs_real.md](07_param_diff_sim_vs_real.md) §7 找到当前 target 的 brain params yaml 后修改 |
-| 响应慢半拍（>1s） | bridge 缓存太长 | 看 [bridge_node.py](file:///home/auv_user/auv_ws/AUV-Master-Project/brain_linux/src/auv_bridge/auv_bridge/bridge_node.py) 的 `qos history depth` |
+| 响应慢半拍（>1s） | bridge 缓存太长 | 看 [bridge_node.py](../../brain_linux/src/auv_bridge/auv_bridge/bridge_node.py) 的 `qos history depth` |
 | 直接漂走 | 极性错（S2 没做） | 立刻 Ctrl+C / kill_switch；回到 S2 |
 | stack 起来后立刻 ESTOP | guard_min_total_voltage_v 不匹配电池 | 看 `08_real_hardware_sop.md` Step 5 电压阈值 |
 
@@ -91,8 +93,8 @@ shell 在内部做：
 
 ## 7. 关键引用
 
-- [scripts/real_deployment/04_closed_loop_single.sh](file:///home/auv_user/auv_ws/AUV-Master-Project/scripts/real_deployment/04_closed_loop_single.sh)
-- [tools/single_setpoint_driver.py](file:///home/auv_user/auv_ws/AUV-Master-Project/tools/single_setpoint_driver.py)
-- [scripts/auto_activate_emu.py](file:///home/auv_user/auv_ws/AUV-Master-Project/scripts/auto_activate_emu.py)
-- [brain_linux/src/auv_interfaces/msg/Setpoint.msg](file:///home/auv_user/auv_ws/AUV-Master-Project/brain_linux/src/auv_interfaces/msg/Setpoint.msg)
-- [decision_node.py](file:///home/auv_user/auv_ws/AUV-Master-Project/brain_linux/src/auv_control/auv_decision_ros/decision_node.py) — `_on_manual_setpoint`
+- [scripts/real_deployment/04_closed_loop_single.sh](../../scripts/real_deployment/04_closed_loop_single.sh)
+- [tools/single_setpoint_driver.py](../../tools/single_setpoint_driver.py)
+- [scripts/auto_activate_emu.py](../../scripts/auto_activate_emu.py)
+- [brain_linux/src/auv_interfaces/msg/Setpoint.msg](../../brain_linux/src/auv_interfaces/msg/Setpoint.msg)
+- [decision_node.py](../../brain_linux/src/auv_control/auv_decision_ros/decision_node.py) — `_on_manual_setpoint`

@@ -4,15 +4,14 @@
 #
 # Provides:
 #   require_target            parse --target {mock,vxsim,real} & --dry-run
-#   require_real_confirm      enforce --i-have-physical-auv when target=real
+#   require_real_confirm      require real-stage authorization (KS emergency excepted)
 #   start_log_receiver_bg     bg log_receiver.py -> RD_RUN_DIR/vxworks.log
 #   start_mock_amd_bg         bg sim_holoocean main + protocol_udp (mock target)
 #   stop_bg_pids              cleanup any pid recorded via track_bg_pid
-#   assert_prev_stage_done    soft-warn if previous stage flag is missing
-#   mark_stage_passed         touch RD_RUN_DIR/passed.flag
+#   assert_prev_stage_done    require matching reviewed acceptance record
+#   mark_stage_completed      record completion, never auto-pass
 #
-# All functions are prefix-namespaced as `rd_*` for grep-ability;
-# legacy short names are wrappers for backward-friendly call sites.
+# All functions are prefix-namespaced as `rd_*` for grep-ability.
 
 set -euo pipefail
 
@@ -23,6 +22,7 @@ RD_ROOT_DIR="$(cd "$RD_SCRIPTS_DIR/.." && pwd)"
 RD_TARGET="${RD_TARGET:-mock}"
 RD_DRY_RUN="${RD_DRY_RUN:-false}"
 RD_HAVE_PHYSICAL="${RD_HAVE_PHYSICAL:-false}"
+RD_AUTHORIZATION_FILE="${RD_AUTHORIZATION_FILE:-}"
 RD_DURATION_S="${RD_DURATION_S:-}"
 RD_PASSTHROUGH=()
 RD_BG_PIDS=()
@@ -49,6 +49,8 @@ rd_require_target() {
         RD_DRY_RUN=true; shift ;;
       --i-have-physical-auv)
         RD_HAVE_PHYSICAL=true; shift ;;
+      --authorization-file)
+        RD_AUTHORIZATION_FILE="${2:?missing value for --authorization-file}"; shift 2 ;;
       --duration)
         RD_DURATION_S="${2:?missing value for --duration}"; shift 2 ;;
       --)
@@ -64,14 +66,24 @@ rd_require_target() {
 }
 
 rd_require_real_confirm() {
-  if [[ "$RD_TARGET" == "real" && "$RD_HAVE_PHYSICAL" != "true" ]]; then
-    rd_die "--target real requires explicit --i-have-physical-auv (safety guard)."
+  if [[ "$RD_TARGET" != "real" ]]; then
+    return 0
   fi
+  [[ "$RD_HAVE_PHYSICAL" == "true" ]] || rd_die "--target real requires --i-have-physical-auv."
+  # Emergency stop must remain available without an administrative paperwork gate.
+  [[ "${1:-}" == "KS_kill_switch" ]] && return 0
+  [[ -n "$RD_AUTHORIZATION_FILE" ]] || rd_die "real stage requires --authorization-file with independent reviews."
+  python3 "${RD_ROOT_DIR}/tools/rd_acceptance.py" authorize \
+    --root "$RD_ROOT_DIR" --params "$(rd_brain_params_file)" \
+    --target "$RD_TARGET" --stage "${1:?stage required}" \
+    --device-id "${RD_PHYSICAL_DEVICE_ID:-}" --firmware-id "${RD_FIRMWARE_ID:-}" \
+    --authorization-file "$RD_AUTHORIZATION_FILE" || rd_die "real authorization rejected."
 }
 
 rd_init_run_dir() {
   local stage_id="${1:-stage}"
-  local ts; ts="$(date +%Y%m%d_%H%M%S)"
+  RD_STAGE_ID="$stage_id"
+  local ts; ts="$(date +%Y%m%d_%H%M%S_%N)"
   local brain_params_file; brain_params_file="$(rd_brain_params_file)"
   RD_RUN_ID="${ts}_${stage_id}_${RD_TARGET}"
   RD_RUN_DIR="${RD_ROOT_DIR}/log/real_deployment/${RD_RUN_ID}"
@@ -87,6 +99,15 @@ rd_init_run_dir() {
     echo "git_head=$(cd "$RD_ROOT_DIR" && git rev-parse HEAD 2>/dev/null || echo unknown)"
     echo "passthrough=${RD_PASSTHROUGH[*]:-}"
   } > "$RD_RUN_DIR/metadata.txt"
+  if [[ "$stage_id" != "KS_kill_switch" ]]; then
+    local dry_arg=()
+    [[ "$RD_DRY_RUN" == "true" ]] && dry_arg+=(--dry-run)
+    python3 "${RD_ROOT_DIR}/tools/rd_acceptance.py" start \
+      --root "$RD_ROOT_DIR" --params "$brain_params_file" \
+      --target "$RD_TARGET" --stage "$stage_id" --run-dir "$RD_RUN_DIR" \
+      --device-id "${RD_PHYSICAL_DEVICE_ID:-}" --firmware-id "${RD_FIRMWARE_ID:-}" \
+      "${dry_arg[@]}" || rd_die "could not initialize acceptance record."
+  fi
   rd_log "run_dir: $RD_RUN_DIR"
   export RD_RUN_ID RD_RUN_DIR
 }
@@ -157,21 +178,46 @@ rd_start_mock_amd_bg() {
 
 rd_assert_prev_stage_done() {
   local prev="$1"
-  local glob_pattern="${RD_ROOT_DIR}/log/real_deployment/*_${prev}_*/passed.flag"
-  if compgen -G "$glob_pattern" > /dev/null; then
-    rd_log "found previous '$prev' passed flag (proceed)."
-  else
-    rd_warn "no previous '$prev' passed flag found under log/real_deployment/. Continuing (soft warning)."
+  if [[ "$RD_DRY_RUN" == "true" ]]; then
+    rd_log "[dry-run] previous-stage admission would be checked for $prev"
+    return 0
   fi
+  local auth_arg=()
+  [[ -n "$RD_AUTHORIZATION_FILE" ]] && auth_arg+=(--authorization-file "$RD_AUTHORIZATION_FILE")
+  python3 "${RD_ROOT_DIR}/tools/rd_acceptance.py" check-prev \
+    --root "$RD_ROOT_DIR" --params "$(rd_brain_params_file)" \
+    --target "$RD_TARGET" --stage "$prev" \
+    --runs-dir "${RD_ROOT_DIR}/log/real_deployment" \
+    "${auth_arg[@]}" \
+    --device-id "${RD_PHYSICAL_DEVICE_ID:-}" --firmware-id "${RD_FIRMWARE_ID:-}" \
+    || rd_die "previous stage $prev has no matching reviewed acceptance; refusing to continue."
 }
 
-rd_mark_stage_passed() {
-  date --iso-8601=seconds > "${RD_RUN_DIR}/passed.flag"
-  rd_log "marked stage passed: ${RD_RUN_DIR}/passed.flag"
+rd_mark_stage_completed() {
+  python3 "${RD_ROOT_DIR}/tools/rd_acceptance.py" complete \
+    --root "$RD_ROOT_DIR" --params "$(rd_brain_params_file)" \
+    --target "$RD_TARGET" --stage "$RD_STAGE_ID" --run-dir "$RD_RUN_DIR" \
+    --device-id "${RD_PHYSICAL_DEVICE_ID:-}" --firmware-id "${RD_FIRMWARE_ID:-}" \
+    || rd_die "could not complete acceptance record."
+  rd_log "run completed; independent review required: ${RD_RUN_DIR}/acceptance.json"
 }
 
 rd_install_cleanup_trap() {
-  trap 'rd_stop_bg_pids' EXIT INT TERM
+  trap 'rd_on_exit "$?"' EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+}
+
+rd_on_exit() {
+  local exit_code="$1"
+  rd_stop_bg_pids
+  if [[ -n "${RD_RUN_DIR:-}" && -f "${RD_RUN_DIR}/acceptance.json" ]]; then
+    python3 "${RD_ROOT_DIR}/tools/rd_acceptance.py" abort \
+      --root "$RD_ROOT_DIR" --params "$(rd_brain_params_file)" \
+      --target "$RD_TARGET" --stage "$RD_STAGE_ID" --run-dir "$RD_RUN_DIR" \
+      --device-id "${RD_PHYSICAL_DEVICE_ID:-}" --firmware-id "${RD_FIRMWARE_ID:-}" \
+      --exit-code "$exit_code" || true
+  fi
 }
 
 rd_summary_banner() {

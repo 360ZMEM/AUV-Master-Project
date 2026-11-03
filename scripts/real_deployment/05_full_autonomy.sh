@@ -29,7 +29,7 @@ if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
 fi
 
 rd_require_target "$@"
-rd_require_real_confirm
+rd_require_real_confirm "S5_full_autonomy"
 rd_init_run_dir "S5_full_autonomy"
 rd_install_cleanup_trap
 rd_summary_banner "S5_full_autonomy"
@@ -118,7 +118,6 @@ REPORT="${RD_RUN_DIR}/report.md"
 
 if [[ "$RD_DRY_RUN" == "true" ]]; then
   rd_log "[dry-run] skipping pass criteria"
-else
-  rd_mark_stage_passed
 fi
+rd_mark_stage_completed
 rd_log "S5 done."

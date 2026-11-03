@@ -225,7 +225,7 @@ ss -tlnp | grep -E "5000|7447|8765"   # 确认端口空闲
 
 **根因**：实验进程被 `SIGKILL` 而非 `SIGINT`，rosbag2 没机会写入 footer。
 
-**修复**：[`scripts/start_experiment.sh#L176`](../../scripts/start_experiment.sh) 已经改成 `kill -INT` + `sleep 2`，新录制不再损坏。如遇旧 bag 损坏，使用 [`log/experiments/benchmark_120s/rosbag_mcap/rosbag_mcap_0.mcap`](../../log/experiments/benchmark_120s/) 作为已知完好替代。
+**历史记录**：当时对录制收尾的修复见 [`scripts/start_experiment.sh`](../../scripts/start_experiment.sh)。旧示例 bag 位于 `log/experiments/benchmark_120s/`，当前 checkout 未提供该文件；应使用本次运行产生且经 `ros2 bag info` 检查的 bag，不把缺失的旧路径当作可用替代。
 
 ### 7.4 `feature_flags_terrain.yaml` 不生效
 

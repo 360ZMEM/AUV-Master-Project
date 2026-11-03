@@ -33,7 +33,7 @@ if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
 fi
 
 rd_require_target "$@"
-rd_require_real_confirm
+rd_require_real_confirm "S2_static_actuator"
 rd_init_run_dir "S2_static_actuator"
 rd_install_cleanup_trap
 rd_summary_banner "S2_static_actuator"
@@ -81,7 +81,7 @@ inject_one() {
     rudder_bottom) args+=("--rudder-bottom" "0.20") ;;
   esac
 
-  if [[ "$RD_TARGET" == "real" ]]; then
+  if [[ "$RD_TARGET" == "real" && "$RD_DRY_RUN" != "true" ]]; then
     rd_warn "[REAL] about to drive '$ch' at amplitude listed above for ${seconds}s"
     rd_warn "[REAL] press ENTER to start, Ctrl+C to abort, or run kill_switch.sh in another terminal"
     read -r _
@@ -102,7 +102,7 @@ inject_one() {
       > "${RD_RUN_DIR}/inject_${ch}.log" 2>&1
   set -e
 
-  # 收尾：发一帧全零防止保持
+  # 收尾：尝试发一帧全零；实际接纳和执行输出需独立反馈。
   python3 - "$TGT_IP" "$TGT_PORT" <<'PYEOF' >> "${RD_RUN_DIR}/inject_zero.log" 2>&1
 import socket, sys
 sys.path.insert(0, ".")
@@ -154,7 +154,6 @@ REPORT="${RD_RUN_DIR}/report.md"
 
 if [[ "$RD_DRY_RUN" == "true" ]]; then
   rd_log "[dry-run] skipping pass criteria"
-else
-  rd_mark_stage_passed
 fi
+rd_mark_stage_completed
 rd_log "S2 done."
