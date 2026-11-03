@@ -6,6 +6,21 @@
 
 \usetheme[thupurple]{thubeamer}
 
+% TeX Live 2022's PGF dvipdfmx driver caches a mask with an incomplete
+% \expandafter\let sequence, emitting its PDF object number in nullfont.
+% Match that exact implementation only; newer drivers are left untouched.
+\ifdefined\XeTeXversion
+  \makeatletter
+  \patchcmd{\pgf@sys@pdf@install@mask}
+    {\expandafter\let\csname pgfsmask@#1\endcsname\expandafter\csname pgfsmaskxform@#1\endcsname}
+    {\expandafter\xdef\csname pgfsmask@#1\endcsname{\csname pgfsmaskxform@#1\endcsname}}
+    {\PackageInfo{auv-defense}{Applied PGF dvipdfmx mask cache fix}}
+    {\PackageInfo{auv-defense}{PGF mask cache fix not applied}}
+  \makeatother
+\fi
+% Treat missing glyphs as build errors instead of accepting an incomplete PDF.
+\tracinglostchars=3
+
 \graphicspath{{figures/}{../docs/thesis/figures/}}
 \input{macros}
 

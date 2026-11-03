@@ -102,6 +102,12 @@
   `eclipse-zenoh` 的导入名是 `zenoh`。首次克隆完整仓库后还需执行
   `git lfs install` 和 `git lfs pull`，以取得论文与界面文档中的真实图片。
 
+  Python 3.10 的 Windows x64、macOS 12 Intel/Apple Silicon 目标依赖锁及
+  原生复跑步骤见[桌面 smoke](../../tools/desktop_smoke/README.md)。在仓库根目录
+  执行 `python tools/smoke_auxiliary_desktop.py --desktop` 可生成当前机器的离线测试、
+  GUI 截图及本机回环结果；当前[验证记录](../../docs/experiment/auxiliary_cross_platform_20261103.md)
+  只包含 Linux 实跑和目标依赖核验，不能当作 macOS/Windows 原生验收。
+
 ### 3.2 配置文件
 
 配置文件位于 `console_soft/auv_console_pyside6/console_config.yaml`：

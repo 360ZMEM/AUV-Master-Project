@@ -18,3 +18,5 @@
 文献真实性核对仍以[书目审计入口](thesis/bibliography/README.md)为准；机器审计和 PDF 构建不替代人工查核。中期报告以[验收记录](middle-defense/ACCEPTANCE.md)为准。
 
 文档资产索引与内部链接检查由 `python3 tools/docs_governance.py` 生成；已知冲突见[冲突台账](handover/CONFLICT_LEDGER.md)。
+
+桌面辅助工具的依赖锁、原生复跑入口、TeX/Beamer 构建及本次证据边界见[跨平台辅助验证](experiment/auxiliary_cross_platform_20261103.md)。

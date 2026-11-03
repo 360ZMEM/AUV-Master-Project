@@ -18,3 +18,5 @@
 ## 继续工作
 
 先看[治理计划](GOVERNANCE_PLAN.md)的编号和[实绩](GOVERNANCE_OUTPUT.md)，再查[冲突](CONFLICT_LEDGER.md)、[安全审计](SAFETY_AUDIT.md)与[安全验收](SAFETY_ACCEPTANCE.md)。资产与引用索引由 `python3 tools/docs_governance.py --write` 生成。不得把计划项视为已执行。
+
+2026-11-03 的[辅助工具与跨平台验证](../experiment/auxiliary_cross_platform_20261103.md)补充了 82 项本机测试、三类目标依赖锁及可移植 smoke 入口，并修复答辩 Beamer 的 PGF nullfont 告警。Windows/macOS 原生 GUI、DPI、串口与权限仍为 NOT_RUN；本机 TeX 成功不提升这些项目状态。

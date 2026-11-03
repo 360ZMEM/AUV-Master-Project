@@ -5,6 +5,10 @@
 
 # thubeamer：清华大学 Beamer 模板
 
+本仓库 AUV 答辩入口为 `auv-defense.tex`；当前[构建验证记录](../docs/experiment/auxiliary_cross_platform_20261103.md)
+说明 XeTeX/PGF 遮罩缓存的兼容补丁、缺字失败门和独立输出目录。此入口使用 XeLaTeX；下文
+`make beamer` 等命令仍为模板示例，不能代替 AUV 答辩构建。
+
 ![CTAN Version](https://img.shields.io/ctan/v/thubeamer.svg)
 ![GitHub Version](https://img.shields.io/github/release/YangLaTeX/thubeamer.svg)
 ![Repo Size](https://img.shields.io/github/repo-size/YangLaTeX/thubeamer.svg)
