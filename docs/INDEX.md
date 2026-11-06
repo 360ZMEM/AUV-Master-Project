@@ -4,6 +4,7 @@
 
 | 任务 | 入口 | 事实边界 |
 | --- | --- | --- |
+| 论文写作与图像制作 | [可复用规则](thesis/WRITING_AND_FIGURE_RULES.md) | 正文、公式、图源与论文结果放行均核对当前证据 |
 | 环境、依赖与首次运行 | [安装说明](user-guide/00_install.md)、[首次运行](user-guide/01_quick_start.md) | Ubuntu 22.04 + ROS 2 Humble 是 ROS 主线前提 |
 | 使用脚本、上位机和 bag | [使用者指南](user-guide/INDEX.md) | 命令须按当前代码复核 |
 | ROS 与系统架构 | [内部文档](internals/INDEX.md)、[brain_linux](../brain_linux/README.md) | 当前实现以代码和同版测试为准 |

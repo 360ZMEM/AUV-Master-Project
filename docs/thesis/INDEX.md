@@ -4,6 +4,7 @@
 
 | 主题 | 入口 | 证据边界 |
 | --- | --- | --- |
+| 写作与图像制作 | [可复用规则](WRITING_AND_FIGURE_RULES.md) | 正文、公式、图源与论文结果放行均核对当前证据 |
 | 论文构建 | [ThuThesis README](../../thuthesis/README.md)、[构建迁移](AUV_THESIS_BUILD_RELOCATION_20261017.md) | 以当前 TeX/PDF 和构建日志核验 |
 | 书目真实性 | [书目审计](bibliography/README.md) | 人工待核与机器审计分开 |
 | 磁探测与电缆巡检 | [全流程](12_cable_mag_dlt1278_fullflow.md)、[多 run](14_cable_acceptance_multirun.md)、[评分与运维产物](16_cable_dlt1278_scoring_and_operator_products.md) | 数字孪生 `ready/pass` 不等于真实海缆验收 |

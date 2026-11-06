@@ -6,6 +6,8 @@
 
 ## 论文与证据
 
+- 每次撰写或修改论文、中期报告、附录，补充实验图片，或将常规实验结果纳入论文结论前，先读[论文写作与图像制作规则](docs/thesis/WRITING_AND_FIGURE_RULES.md)的相应部分；用户后续给出的写作或图像修改原则随同任务补入该文件。该规则与当前 TeX、原始证据和现行验收记录一起使用。
+
 - 主论文权威正文是 `thuthesis/data/auv-chap01.tex` 至 `auv-chap06.tex` 及同目录附录；`docs/thesis/paper/` 是历史写作材料，不可反向覆盖 TeX。共同书目是 `thuthesis/ref/auv-references.bib`。当前构建入口与产物见根 `Makefile`、`thuthesis/Makefile` 和 `docs/thesis/AUV_THESIS_BUILD_RELOCATION_20261017.md`。
 - 中期报告以 `thuthesis/middle/`、`docs/middle-defense/ACCEPTANCE.md`、`CONTEXT.md`、`OUTLINE.md` 为准；PPT 版本和图像来源见 `PPT制作/README.md`。图源、生成脚本、数据口径、PDF/PNG 发布变种应互相可追溯；论文引用的图像使用相对路径。
 - 区分离线模型、仿真、ROS2 联调、目标平台与真实水下任务的证据等级。不得把仿真成功写成实艇验收，或把未验证的指标写成已达到。现场放行保持 `field_release_authorized=false`，直到有相应真实证据和独立验收。运行边界先读 `docs/JETSON_DEPLOYMENT_CONTEXT.md` 和相关实验验收文档。
