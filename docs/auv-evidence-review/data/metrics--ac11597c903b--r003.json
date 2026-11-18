@@ -1,0 +1,29 @@
+{
+  "AE-S6-05-M01": {
+    "value": 0.25,
+    "unit": "fraction",
+    "denominator": 4,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S6-05-M02": {
+    "value": 0.0,
+    "unit": "fraction",
+    "denominator": 4,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S6-05-M03": {
+    "value": null,
+    "unit": "m",
+    "denominator": 4,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_INDEPENDENT_BURIAL_REFERENCE",
+    "threshold": null,
+    "threshold_status": "UNSET"
+  }
+}

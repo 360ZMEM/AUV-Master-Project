@@ -1,0 +1,254 @@
+{
+  "figure_id": "AE-S1-04-F01",
+  "experiment_id": "AE-S1-04",
+  "run_id": "AE-S1-04__20261024T122738156256Z__0f06a90c5c33",
+  "session_id": "AES__20261024T122738156318Z__e90e824f6956",
+  "source_kind": "SYNTHETIC",
+  "processing_mode": "DIRECT",
+  "source_hashes": {
+    "raw/records.jsonl": "962e4cf2e521a3618c8176c1abda45d8c4a39a2c16a8815413bfe458f9d21ee8",
+    "derived/r001/normalized.jsonl": "7f542299c422036e3827241a3d140f9c57fcddad77427d4e5e58b7450fcd4899",
+    "derived/r001/metrics.json": "76a593456e2c29c97971271ae15c8c48ba2c294778fb8acaac228eead5de4473"
+  },
+  "columns": [
+    "time_s",
+    "voltage",
+    "current",
+    "load_active"
+  ],
+  "time_window_ns": [
+    "0",
+    "3000000000"
+  ],
+  "analysis_revision": "r001",
+  "script": "tools/auv_evidence/pipeline.py",
+  "script_sha256": "aa44232415065f3d2a1c2a8f85ea1463bc104409cc4046718f24a8f7999fdae3",
+  "parameters": {
+    "maximum_gap_s": 2.0,
+    "temperature_baseline_interval_s": [
+      0.0,
+      1.0
+    ],
+    "analysis_window_s": [
+      0.0,
+      3.0
+    ],
+    "rail": "fixture_actuator_input",
+    "electrical_point": "fixture_branch_input",
+    "temperature_point": "fixture_case_surface",
+    "voltage_min_V": null,
+    "temperature_max_degC": null,
+    "threshold_source": "fixture-only analytic example; field thresholds UNSET",
+    "sample_bandwidth_note": "Four low-rate fixture samples; no ripple or winding-temperature claim",
+    "scenario": "default",
+    "seed": 42,
+    "sample_rate_hz": null
+  },
+  "command": [
+    "tools/auv_evidence/ae.py",
+    "plot",
+    "--run",
+    "AE-S1-04__20261024T122738156256Z__0f06a90c5c33",
+    "--figure",
+    "AE-S1-04-F01"
+  ],
+  "units": {
+    "voltage": "V",
+    "current": "A",
+    "temperature": "degC",
+    "rail": "text",
+    "electrical_point": "text",
+    "temperature_point": "text",
+    "current_sign_convention": "enum",
+    "load_active": "bool",
+    "voltage_native": "explicit_native_numeric_or_null",
+    "voltage_native_unit": "enum",
+    "current_native": "explicit_native_numeric_or_null",
+    "current_native_unit": "enum",
+    "temperature_native": "explicit_native_numeric_or_null",
+    "temperature_native_unit": "enum"
+  },
+  "coordinate_frame": "per normalized records; UNVERIFIED otherwise",
+  "exclusion": "none; failed common validation prevents plotting",
+  "reference": "fixture-only; never independent real reference",
+  "allowed_claim": "software analytic fixture workflow only",
+  "missing": [
+    "real data",
+    "target platform",
+    "human safety review"
+  ],
+  "render_check": {
+    "text_outside_canvas": [],
+    "ignored_off_axis_tick_labels": [
+      "47.5",
+      "50.5",
+      "1.85",
+      "2.15",
+      "−0.5",
+      "3.5",
+      "−0.25",
+      "1.25"
+    ],
+    "size_px": [
+      1000,
+      600
+    ]
+  },
+  "environment": {
+    "captured_utc": "2026-10-24T15:04:36.037597+00:00",
+    "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.35",
+    "architecture": "x86_64",
+    "python": "3.10.19 (main, Oct 21 2025, 16:43:05) [GCC 11.2.0]",
+    "dependencies": {
+      "numpy": "1.24.4",
+      "scipy": "1.15.3",
+      "matplotlib": "3.10.9",
+      "pytest": "7.4.3",
+      "PyYAML": "6.0.3",
+      "Pillow": "9.5.0",
+      "mcap": "1.4.0",
+      "mcap-ros2-support": "0.5.7",
+      "rosbags": "0.10.11",
+      "lz4": "4.3.3"
+    },
+    "head": {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "db8cce257df2c73254fa41463d5afb26e1132639\n",
+      "stderr": ""
+    },
+    "status": {
+      "command": [
+        "git",
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "exit_code": 0,
+      "stdout": "## main...origin/main [ahead 2]\n M .gitignore\n M tools/README.md\n?? AUV-EVID-S0S6.md\n?? AUV-EVID-S0S6_CODEX_PROMPT.md\n?? AUV-EVID-S0S6_OUTPUT.md\n?? AUV-EVID-S0S6_PLAN.md\n?? \"Codex_auv_bib\\346\\255\\243\\346\\226\\207\\346\\224\\266\\345\\217\\243_20261023.md\"\n?? auv_cable_depth_validation_codex.md\n?? configs/\n?? tools/auv_evidence/\n?? \"\\344\\270\\223\\345\\210\\251\\350\\215\\211\\347\\250\\277\\347\\272\\270.md\"\n?? \"\\344\\270\\255\\346\\234\\237\\346\\212\\245\\345\\221\\212codex\\346\\214\\207\\345\\274\\225.md\"\n?? \"\\345\\274\\200\\345\\217\\221\\350\\277\\233\\345\\261\\225roadmap.md\"\n?? \"\\347\\273\\210\\344\\272\\216PPT\\350\\246\\201\\345\\274\\200\\345\\247\\213\\345\\244\\247\\346\\220\\236\\344\\272\\206.txt\"\n?? \"\\350\\215\\211\\347\\250\\277\\347\\272\\270.txt\"\n",
+      "stderr": ""
+    },
+    "diff_stat": {
+      "command": [
+        "git",
+        "diff",
+        "--stat"
+      ],
+      "exit_code": 0,
+      "stdout": " .gitignore      | 3 +++\n tools/README.md | 2 ++\n 2 files changed, 5 insertions(+)\n",
+      "stderr": ""
+    },
+    "task_diff": {
+      "command": [
+        "git",
+        "diff",
+        "--",
+        ".gitignore",
+        "tools/README.md"
+      ],
+      "exit_code": 0,
+      "stdout": "diff --git a/.gitignore b/.gitignore\nindex 2b1df0c..33fb196 100644\n--- a/.gitignore\n+++ b/.gitignore\n@@ -170,3 +170,6 @@ thuthesis/.audit_backup_20260811/\n \n # Stray image created by a command-line plot export.\n /-*.png\n+\n+# Regenerable AUV-EVID runs; immutable raw bundles are retained locally.\n+/artifacts/auv-evidence/\ndiff --git a/tools/README.md b/tools/README.md\nindex 5f14c45..eb77517 100644\n--- a/tools/README.md\n+++ b/tools/README.md\n@@ -1,5 +1,7 @@\n # tools/ 脚本索引\n \n+> AUV-EVID-S0S6 离线证据工具：按执行书显式要求新增独立包 [auv_evidence/ae.py](auv_evidence/ae.py)，未迁移既有顶层脚本。根目录 PLAN/OUTPUT 维护 31 个实验的字段、实际 run、图和缺口；目标端接手见 [HANDOFF](auv_evidence/HANDOFF.md)。本包不开真实网络、不操作执行器。\n+\n > 参考文献治理：[bib_audit.py](bib_audit.py) 收集/重放外部证据并逐字段核验；[bib_audit_sources.py](bib_audit_sources.py) 保留 HTTP、限速和原始响应；[check_bib_audit.py](check_bib_audit.py) 核对证据哈希、实际引用、GB/T 7714 输出。命令与边界见[说明](../docs/thesis/bibliography/README.md)。\n \n 本目录收录论文实验、数据分析、可视化、实机部署配套等一次性/半自动脚本。**文件一律保持在 `tools/` 顶层**（不按子目录物理拆分）——因为它们被 25 处 shell 脚本按 `tools/<name>.py` 路径调用、被 700+ 处文档链接引用，且每个脚本内以 `PROJECT_ROOT = Path(__file__).resolve().parents[1]` 定位仓库根，物理移动会一次性破坏所有引用。本文件即\"逻辑分组索引\"，用途分组仅在此文档维护，磁盘上不生成子目录。\n",
+      "stderr": ""
+    },
+    "submodule_gitlinks": {
+      "AUV-Master-Mag": {
+        "command": [
+          "git",
+          "rev-parse",
+          "HEAD:AUV-Master-Mag"
+        ],
+        "exit_code": 0,
+        "stdout": "c71ca94fcd93f5b665e63a35ac0b2049cc8ebd0b\n",
+        "stderr": ""
+      },
+      "hardware_wrappers/fangkong_adc": {
+        "command": [
+          "git",
+          "rev-parse",
+          "HEAD:hardware_wrappers/fangkong_adc"
+        ],
+        "exit_code": 0,
+        "stdout": "44397848bd11befb380da19af44b200088b3f2c5\n",
+        "stderr": ""
+      }
+    },
+    "source_hashes": {
+      "tools/auv_evidence/actuator_step.py": "681b5276a0ad5ebe806857c96b1509ccf83b139997c7691f94e6d10b62da7bf2",
+      "tools/auv_evidence/adapters.py": "694410040c5fcd480a075e45be3b0d9999ce6223a6d76d5304993ace27fe9626",
+      "tools/auv_evidence/ae.py": "1b897dad8aa6305a8207bae565f0893d720aeb30c619c069f5ecba2005582ac8",
+      "tools/auv_evidence/audit_freshness_scope.py": "edb7fd05e47bd39f93f3ea07f8db1a8ce8b6f7f89b19d6437c84384bea7cb657",
+      "tools/auv_evidence/bags.py": "75562566cd52d9d423828da2a4bc09d7cc7293f0890dda53dffbe0f3c8d9da50",
+      "tools/auv_evidence/bootstrap_registry.py": "9d1cad13109b3f8206af1472fc5295dd79adf54e50d9d3d12c187f2067cb948a",
+      "tools/auv_evidence/build_visual_review.py": "e966d0e2a32cd19fe9a5154df712acd1797764679480eb388ba221746e1af25d",
+      "tools/auv_evidence/clocks.py": "eb40773e31a0123fd8784a74dfe372becd073c7fb5a288b6d385b2421e21b308",
+      "tools/auv_evidence/core.py": "7e7ab282e6f6676a2c4bf85a4df8697253c45e257094ffed6a97b7562e432de0",
+      "tools/auv_evidence/csv_input.py": "2e1d961358050ce6f911a3f268736ea600b7c3ba92f51b6f0f07d686389a36df",
+      "tools/auv_evidence/extensions.py": "f24e581452c0edceadaabdccec410cb24bfff63a42a670ca3ba2055ce4df9d67",
+      "tools/auv_evidence/freeze_contracts.py": "c376d3ea9a4697b5e315a6ea876d9f8bfdadb134c4090a14ef80f60c44a2a8ac",
+      "tools/auv_evidence/health.py": "f395bc19c91aa401a1fbecc1bb7cf0f4b1a6937279154c639a65c4ae4d91235f",
+      "tools/auv_evidence/ledger.py": "ebad93d10efe6b883e6f8ad6f77f1afae0b9ef83d08c525bbcebafe39f6a34d7",
+      "tools/auv_evidence/media.py": "1ce07f00f3db84d301f49a2ebdfbdd567bac15682961eb87b18ee591984f4df7",
+      "tools/auv_evidence/metrics.py": "e50a46983e3be703e7fb9057822b8d0bf2df08be19ac172caeffea8ce134ad4a",
+      "tools/auv_evidence/pipeline.py": "aa44232415065f3d2a1c2a8f85ea1463bc104409cc4046718f24a8f7999fdae3",
+      "tools/auv_evidence/recorder.py": "d4ca0b913f8388abe3d87baa050992b8bf4a9be1794775d94fd25e4b4700fca4",
+      "tools/auv_evidence/rendering.py": "43013799d73a34b544482bbb459c49b16d19764623979e4414a5fdd06396829f",
+      "tools/auv_evidence/run_acceptance.py": "a06b3925e1e6a0b0ab62ebd8bbc3996500d40fce38363ae2b2a7b3e560bd5af1",
+      "tools/auv_evidence/run_bag_acceptance.py": "d809392883e71a925a7a77fe8227b934789ec5bdcb6befc372048197f7f9e3a1",
+      "tools/auv_evidence/run_csv_acceptance.py": "ea0adb302dc37c6bdd1f43f8fd93a863ed2df51742b41c1fb5cee2fbf56f8f5f",
+      "tools/auv_evidence/run_health_acceptance.py": "8a8c6c5b6b5182620a1efd60f7d39056584d62cb8242f0972000434af33d825a",
+      "tools/auv_evidence/run_media_acceptance.py": "815b2195b766cdce8030533aad0389530d83fb4ebdf7b42c0a86a9f97ff9240b",
+      "tools/auv_evidence/run_step_acceptance.py": "5e4e2f8065200d010e3b2842598b5941a9ade9d94c3dbc82cd0015277e4a51a3",
+      "tools/auv_evidence/run_video_acceptance.py": "f675dc35a97a6cc93a2eaafaea3b4eaa2a18a47922ed87b262323e11a8e84c32",
+      "tools/auv_evidence/safety.py": "5cd659f8ae0f1460e520023eef4407230a708dbce4819032a520222cfe70cb35",
+      "tools/auv_evidence/stages.py": "bdf723bfc102f84facdcedb67171ba33bbf96c978ac37d0ecff9a6ddbca8c39a",
+      "tools/auv_evidence/units.py": "f011b67cdad3389f854a22f51c98dd52a0457b756249f4f03d5a4705cd6bead2",
+      "tools/auv_evidence/video.py": "4ca1c8f5550dc76c144591ffcc512ed93cfe8477af5d216c69d3e3ec9fcb640d",
+      "tools/auv_evidence/write_checkpoint.py": "5e3f172feef0af4e73977de4cfcc3e9fc6efa7d32111fa48f2f1f76a0692b18a",
+      "tools/auv_evidence/__init__.py": "6f970f94d42e511f2efff616122c9bfc549bdd3093cc8a2e8d15d25bebc11d2f",
+      "tools/auv_evidence/tests/test_actuator_step.py": "26ebf2baf5b353764cdc00b9f50c511b02e97ed91a3275f0997a890fb2f715e0",
+      "tools/auv_evidence/tests/test_bags.py": "ea46902708b1a7eee4074f37d175f3d581de26464fd06c3ba1783d146593496a",
+      "tools/auv_evidence/tests/test_clocks.py": "57b2cdafb92a231b4434a64d39ee8e9c77e839c16d610bfaac9fee45a98e3a8c",
+      "tools/auv_evidence/tests/test_contract_edges.py": "5527884b83b343579042bf85a7e5ee873b5249fb7524e94a813be29e176081aa",
+      "tools/auv_evidence/tests/test_csv_input.py": "58afac700b4d17863076177d2e6e6f02fe8869b9d3228ce425be6323a11b816d",
+      "tools/auv_evidence/tests/test_extensions.py": "34549f7ae0412ee3a0d3131247218284d90504304147b5d2d62130cc5e22e0a0",
+      "tools/auv_evidence/tests/test_health.py": "b06049b4db3c6ea57f5978d1f2ad7d68ce1c37a5bfe207e7d442a4165b58c249",
+      "tools/auv_evidence/tests/test_ledger.py": "eafc87c66261e9a29ed5e75ed8e3adca018ac4edc513e86004ab200c71028b04",
+      "tools/auv_evidence/tests/test_media.py": "f43bb77d3bfdad8fe456160c038a694f0b2ce52562a5943f7038e7501c9eb760",
+      "tools/auv_evidence/tests/test_offline.py": "8531e75cea9f43cbfead6e8ed2f13b06baf74b0cfac36f4017278d5ab6b8b4ca",
+      "tools/auv_evidence/tests/test_recorder.py": "9814327a71205cdde71307c18cb594556aa7f6b71d32e7ebabc58b061bbd4f22",
+      "tools/auv_evidence/tests/test_rendering.py": "92887fada37b3840c91c21e0dc2e09070fd3ded07ba9f1e6e38fb55b427a2261",
+      "tools/auv_evidence/tests/test_stages.py": "5bffc46197a5afbbdf8583c0ee1513912ae96624ba7f4fc0eeec817274dcc93f",
+      "tools/auv_evidence/tests/test_video.py": "5f00149eb05ca9db9362fdcc9778a5176f7daa23241af14103735ff3b89b928d",
+      "configs/auv_evidence/devices.yaml": "e314fe7acac75614b9920bae93f574ba50d79eb5feb3f849f74fd9dd8440850e",
+      "configs/auv_evidence/registry.yaml": "1d8939d1cbe868927a04e7a2cc1e506b74b931ad6fac57dabd18e9bf0a10f067",
+      "configs/auv_evidence/stages.yaml": "0ce2b427c9252628102a3e4a61636dd718b3331c527fd2b0645444babd9b45d0",
+      "configs/auv_evidence/thresholds.yaml": "a0332db8f7ea7ba0548f6105b9b0adba04f286ff82404bc03ccdda14b8e841f5",
+      "configs/auv_evidence/topics.yaml": "84f8961be673e08a4c7896a38c8204c5e97563d39025a10c954130cb8111d49f",
+      "configs/auv_evidence/history/registry-0251453019acabd248476de76835520dbddd17e4b07eff98e1aa68168b251ca9.json": "0251453019acabd248476de76835520dbddd17e4b07eff98e1aa68168b251ca9",
+      "configs/auv_evidence/history/registry-0df2845e1dbd73425cc6ae5705b95c86402401a39ee7f9a88c8d48c15bb91441.json": "0df2845e1dbd73425cc6ae5705b95c86402401a39ee7f9a88c8d48c15bb91441",
+      "configs/auv_evidence/history/registry-205342f38672caca377cb543265884f30265e048b2fa058c76925195ddd90d62.json": "205342f38672caca377cb543265884f30265e048b2fa058c76925195ddd90d62",
+      "configs/auv_evidence/profiles/bag_observation.yaml": "d69b9e7baaf16f38a6b76d899fb2136923b62dda41eb2724d799f37965acfc1b",
+      "configs/auv_evidence/profiles/csv_health_fixture.yaml": "95fbc487379a7f457b0739d4d3cc473eb56e538eeacd3784e9449c2cf452ec10",
+      "configs/auv_evidence/profiles/offline.yaml": "545b5c03331bf551e1514dd451ae92f52f03c073b6b16738756429a35f545b6c",
+      "configs/auv_evidence/schemas/normalized_record.schema.json": "ebcb999a1fa3589c3b15202f52ffa2dc34315509fd998f345b3f97f4061e9be2",
+      "common/protocol.py": "6ee3fbdcfec6dd12042902c5d2dc8180bf261faacd016c312368096ba5e8001e",
+      "common/enums.py": "6b0ddb3e6a4a1363cfac7da6f63af7c93cbf17bdbee36b4ca71d922edbf31c63",
+      "brain_linux/src/auv_bridge/auv_bridge/arbiter.py": "aaed509c3e12f475eefff3e465fa080183358fb565e24758aec7cf907c898e41",
+      "brain_linux/src/auv_bridge/auv_bridge/autonomy_guard.py": "2fb4044d27d006e3fdfbccc03c9b3266db0c00ddbe450f802d16b992c85917be",
+      "brain_linux/src/auv_bridge/auv_bridge/bridge_node.py": "5fd7e677e9d805a8903d1f83690521dc72d1ce312a7237fd5cb3c50d4f61d77d",
+      "brain_linux/src/auv_interfaces/msg/ArbiterStatus.msg": "4764dc43815987d710484d8e1f4edea35ded44e0d467ebf7524234427a73f5f7",
+      "AUV-Master-Mag/src/auv_mag_tracking/v2/fwhm.py": "2a8abdddc102329bc76f326d36828de0be63eeab06d44179c09220af8641d14e",
+      "AUV-Master-Mag/src/auv_mag_tracking/v2/config.py": "c775d27ab4034a17571a55859fac24bbed3ed16fd49d4f1572428a6b15e91aa9",
+      "AUV-Master-Mag/src/auv_mag_tracking/v2/types.py": "2b07ccac5fc351da3cd5bd4dac7a91d11b0b3a31780b0b24363bc3e5df87fc59"
+    }
+  },
+  "artifact_status": "NEEDS_REVIEW",
+  "human_visual_review": "NOT_RUN",
+  "selection_and_exclusions": {
+    "selection": "all normalized records"
+  }
+}

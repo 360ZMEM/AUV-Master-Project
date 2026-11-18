@@ -1,0 +1,193 @@
+{
+  "figure_id": "AE-S1-04-F01",
+  "experiment_id": "AE-S1-04",
+  "run_id": "AE-S1-04__20261024T142655521430Z__cc6ca1c0d9a3",
+  "session_id": "AES__20261024T122738156318Z__e90e824f6956",
+  "source_kind": "SYNTHETIC",
+  "processing_mode": "REPLAY",
+  "source_hashes": {
+    "raw/records.jsonl": "91a4b57f4bb468c3938c984734f048b81c4845197e359769e19a55d0a467671a",
+    "derived/r001/normalized.jsonl": "1179873d931b9280ae1d1c549872e9c6c01bd74b0336fab66c8edd946370ca13",
+    "derived/r001/metrics.json": "093527f540671f4072b26dd5c2ecea357de579769ae8a44ab5bb20fdab2bf4de"
+  },
+  "columns": [
+    "time_s",
+    "voltage",
+    "current",
+    "load_active"
+  ],
+  "time_window_ns": [
+    "0",
+    "3000000000"
+  ],
+  "analysis_revision": "r001",
+  "script": "tools/auv_evidence/pipeline.py",
+  "script_sha256": "507d6019818305de1cc7605db720d9f148b5bb87f16c0f63eba482768b9a4586",
+  "parameters": {
+    "maximum_gap_s": 2.0,
+    "temperature_baseline_interval_s": [
+      0.0,
+      1.0
+    ],
+    "analysis_window_s": [
+      0.0,
+      3.0
+    ],
+    "rail": "test_branch",
+    "electrical_point": "test_input",
+    "temperature_point": "test_case_surface",
+    "voltage_min_V": null,
+    "temperature_max_degC": null,
+    "threshold_source": "SYNTHETIC example only; no approved field thresholds",
+    "sample_bandwidth_note": "CSV declared local coordinate; no source/receive clock equivalence, no ripple verification",
+    "adapter": "csv_mapped",
+    "profile": {
+      "schema_version": 1,
+      "experiment_id": "AE-S1-04",
+      "allowed_source_kinds": [
+        "SYNTHETIC"
+      ],
+      "source_id": "synthetic_instrument_csv",
+      "csv": {
+        "encoding": "utf-8-sig",
+        "delimiter": ",",
+        "quotechar": "\""
+      },
+      "clock": {
+        "column": "sample_ns",
+        "unit": "ns",
+        "role": "RELATIVE_COORDINATE",
+        "clock_id": "declared_csv_native_coordinate"
+      },
+      "fields": {
+        "voltage": {
+          "column": "voltage_mV",
+          "type": "number",
+          "native_unit": "mV",
+          "unit": "V"
+        },
+        "current": {
+          "column": "current_mA",
+          "type": "number",
+          "native_unit": "mA",
+          "unit": "A"
+        },
+        "temperature": {
+          "column": "temperature_mC",
+          "type": "number",
+          "native_unit": "mC",
+          "unit": "degC",
+          "nullable": true,
+          "missing_tokens": [
+            ""
+          ],
+          "missing_reason": "NOT_MEASURED_IN_CSV"
+        },
+        "rail": {
+          "constant": "test_branch",
+          "type": "string",
+          "unit": "text"
+        },
+        "electrical_point": {
+          "constant": "test_input",
+          "type": "string",
+          "unit": "text"
+        },
+        "temperature_point": {
+          "constant": "test_case_surface",
+          "type": "string",
+          "unit": "text"
+        },
+        "current_sign_convention": {
+          "constant": "POSITIVE_DRAW",
+          "type": "string",
+          "unit": "enum"
+        },
+        "load_active": {
+          "column": "load",
+          "type": "boolean",
+          "true_values": [
+            "on"
+          ],
+          "false_values": [
+            "off"
+          ],
+          "unit": "bool"
+        }
+      },
+      "parameters": {
+        "maximum_gap_s": 2.0,
+        "temperature_baseline_interval_s": [
+          0.0,
+          1.0
+        ],
+        "analysis_window_s": [
+          0.0,
+          3.0
+        ],
+        "rail": "test_branch",
+        "electrical_point": "test_input",
+        "temperature_point": "test_case_surface",
+        "voltage_min_V": null,
+        "temperature_max_degC": null,
+        "threshold_source": "SYNTHETIC example only; no approved field thresholds",
+        "sample_bandwidth_note": "CSV declared local coordinate; no source/receive clock equivalence, no ripple verification"
+      },
+      "scope": "Offline synthetic mapping example only. Real instrument profiles need actual point/unit/direction/calibration/origin evidence."
+    },
+    "clock_policy": "CSV_NATIVE_LOCAL_COORDINATE",
+    "original_run_id": "AE-S1-04__20261024T122738156256Z__0f06a90c5c33"
+  },
+  "command": [
+    "tools/auv_evidence/ae.py",
+    "plot",
+    "--run",
+    "AE-S1-04__20261024T142655521430Z__cc6ca1c0d9a3",
+    "--figure",
+    "AE-S1-04-F01"
+  ],
+  "units": {
+    "voltage": "V",
+    "current": "A",
+    "temperature": "degC",
+    "rail": "text",
+    "electrical_point": "text",
+    "temperature_point": "text",
+    "current_sign_convention": "enum",
+    "load_active": "bool",
+    "voltage_native": "explicit_native_numeric_or_null",
+    "voltage_native_unit": "enum",
+    "current_native": "explicit_native_numeric_or_null",
+    "current_native_unit": "enum",
+    "temperature_native": "explicit_native_numeric_or_null",
+    "temperature_native_unit": "enum"
+  },
+  "coordinate_frame": "per normalized records; UNVERIFIED otherwise",
+  "exclusion": "none; failed common validation prevents plotting",
+  "reference": "declared source/profile, reference not independently established by file import",
+  "allowed_claim": "file-only normalized-data analysis; origin and clock scope as frozen profile",
+  "missing": [
+    "independent reference verification",
+    "target platform",
+    "human safety review"
+  ],
+  "render_check": {
+    "text_outside_canvas": [],
+    "ignored_off_axis_tick_labels": [
+      "47.5",
+      "50.5",
+      "1.85",
+      "2.15",
+      "−0.5",
+      "3.5",
+      "−0.25",
+      "1.25"
+    ],
+    "size_px": [
+      1000,
+      600
+    ]
+  },
+  "artifact_status": "NEEDS_REVIEW",
+  "human_visual_review": "NOT_RUN"
+}

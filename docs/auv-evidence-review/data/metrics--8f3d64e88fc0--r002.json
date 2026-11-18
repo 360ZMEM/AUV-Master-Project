@@ -1,0 +1,110 @@
+{
+  "AE-S3-05-M01": {
+    "value": 1.7316454000000001,
+    "unit": "ms",
+    "denominator": 6,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_pairs": 6,
+    "definition": "median of candidate minus matched minimal arm; signed differences retained"
+  },
+  "AE-S3-05-M02": {
+    "value": 8.718058450000001,
+    "unit": "ms",
+    "denominator": 6,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_pairs": 6,
+    "definition": "median of candidate minus matched minimal arm; signed differences retained"
+  },
+  "AE-S3-05-M03": {
+    "value": 0.07500000000000001,
+    "unit": "fraction",
+    "denominator": 6,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_pairs": 6,
+    "definition": "median of candidate minus matched minimal arm; signed differences retained"
+  },
+  "AE-S3-05-M04": {
+    "value": 0.475,
+    "unit": "fraction",
+    "denominator": 6,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_pairs": 6,
+    "definition": "median of candidate minus matched minimal arm; signed differences retained"
+  },
+  "AE-S3-05-M05": {
+    "value": 3.8997005000000002,
+    "unit": "ms",
+    "denominator": 6,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_pairs": 6,
+    "definition": "median of candidate minus matched minimal arm; signed differences retained"
+  },
+  "AE-S3-05-M06": {
+    "value": 82.1024895,
+    "unit": "ms",
+    "denominator": 6,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_pairs": 6,
+    "definition": "median of candidate minus matched minimal arm; signed differences retained"
+  },
+  "AE-S3-05-M07": {
+    "value": 0.0,
+    "unit": "MiB",
+    "denominator": 6,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_pairs": 6,
+    "definition": "median of candidate minus matched minimal arm; signed differences retained"
+  },
+  "AE-S3-05-M08": {
+    "value": 0.0,
+    "unit": "MiB",
+    "denominator": 6,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_pairs": 6,
+    "definition": "median of candidate minus matched minimal arm; signed differences retained"
+  },
+  "AE-S3-05-M09": {
+    "value": 0.0,
+    "unit": "fraction",
+    "denominator": 240,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "lost_records": 0
+  },
+  "AE-S3-05-M10": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 12,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "definition": "eligible baseline/candidate comparisons / ALL declared comparisons"
+  }
+}

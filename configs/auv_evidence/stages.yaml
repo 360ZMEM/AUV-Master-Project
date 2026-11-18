@@ -1,0 +1,14 @@
+{
+  "namespace": "AUV-EVID-S0S6",
+  "stages": {"S0": "baseline and recording", "S1": "single actuator", "S2": "integrated actuators and vehicle", "S3": "Jetson-PC104 association", "S4": "controlled water motion", "S5": "navigation and mission", "S6": "magnetic sensing and inspection"},
+  "legacy_namespace_map": {
+    "scripts/real_deployment:S0": "static preflight; overlaps AE-S0 but is not an alias of an experiment",
+    "scripts/real_deployment:S1": "link audit; relates to AE-S0-02 / AE-S3-01, NOT AE-S1 single actuator",
+    "scripts/real_deployment:S2": "static actuator; relates to AE-S1, not an automatic equivalence",
+    "scripts/real_deployment:S3": "shadow navigation; relates to AE-S3, not a completed same-session chain",
+    "scripts/real_deployment:S4": "single closed loop; independent release gates",
+    "scripts/real_deployment:S5": "autonomy; not proof of AE-S5/AE-S6 completion"
+  },
+  "source": "README.md real deployment section, scripts/real_deployment/",
+  "physical_stage_release": "HUMAN_ONLY; false in all current evidence runs"
+}

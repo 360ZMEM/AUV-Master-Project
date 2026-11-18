@@ -1,0 +1,30 @@
+{
+  "AE-S4-04-M01": {
+    "value": 3.0,
+    "unit": "m",
+    "denominator": 7,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "scope": "synthetic inertial motion"
+  },
+  "AE-S4-04-M02": {
+    "value": 0.6000000000000001,
+    "unit": "m",
+    "denominator": 7,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S4-04-M03": {
+    "value": null,
+    "unit": "ms",
+    "denominator": 9,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_REAL_INDEPENDENT_MOTION_FEEDBACK",
+    "threshold": null,
+    "threshold_status": "UNSET"
+  }
+}

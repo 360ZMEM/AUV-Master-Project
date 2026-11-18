@@ -1,0 +1,50 @@
+{
+  "AE-S2-03-M01": {
+    "value": 1.4142135623730951,
+    "unit": "nT",
+    "denominator": 128,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "spectral_unit": "nT^2/Hz",
+    "window": "boxcar",
+    "nperseg": 128,
+    "noverlap": 0,
+    "bandwidth_hz": 64.0
+  },
+  "AE-S2-03-M03": {
+    "value": 2.0,
+    "unit": "nT^2",
+    "denominator": 128,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "definition": "one-sided density integral over observed Nyquist band"
+  },
+  "AE-S2-03-M02": {
+    "value": 1.5811388300841898,
+    "unit": "nT",
+    "denominator": 128,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "spectral_unit": "nT^2/Hz",
+    "window": "boxcar",
+    "nperseg": 128,
+    "noverlap": 0,
+    "bandwidth_hz": 64.0
+  },
+  "AE-S2-03-M04": {
+    "value": 2.5,
+    "unit": "nT^2",
+    "denominator": 128,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "definition": "one-sided density integral over observed Nyquist band"
+  }
+}

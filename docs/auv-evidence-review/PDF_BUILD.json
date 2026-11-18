@@ -1,0 +1,114 @@
+{
+  "created_utc": "2026-11-11T16:34:32.050788+00:00",
+  "status": "PDF_COMPILE_AND_TEXT_READBACK_PASS",
+  "markdown_sha256": "b204a8c6b26b47ae7024b95a991a1cc09794b200e13e82758549ddd69fdd79d9",
+  "pdf_sha256": "5d95a8674a04b4bf81543297f36fdfac680dec9ac01286d6f74e4e06ed23fd7a",
+  "pdf_bytes": 11506139,
+  "pdfinfo": "Title:           AUV S0–S6 软件证据与资产评审汇编\nCreator:         LaTeX via pandoc\nProducer:        xdvipdfmx (20210609)\nCreationDate:    Thu Nov 12 00:32:35 2026 CST\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           85\nEncrypted:       no\nPage size:       595.28 x 841.89 pts (A4)\nPage rot:        0\nFile size:       11506139 bytes\nOptimized:       no\nPDF version:     1.5\n",
+  "commands": [
+    {
+      "argv": [
+        "pandoc",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/delivery/ASSET_REVIEW.md",
+        "--from=markdown+raw_html+implicit_figures",
+        "--standalone",
+        "--toc",
+        "--toc-depth=2",
+        "--lua-filter=/home/zmem063/auv_console_python/AUV-Master-Project/tools/auv_review/review.lua",
+        "--include-in-header=/home/zmem063/auv_console_python/AUV-Master-Project/tools/auv_review/header.tex",
+        "--resource-path=/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/delivery",
+        "-V",
+        "documentclass=ctexart",
+        "-V",
+        "classoption=fontset=none",
+        "-V",
+        "papersize=a4",
+        "-V",
+        "geometry:margin=16mm",
+        "-V",
+        "fontsize=10pt",
+        "-V",
+        "mainfont=TeX Gyre Pagella",
+        "-V",
+        "CJKmainfont=Noto Serif CJK SC",
+        "-V",
+        "CJKsansfont=Noto Sans CJK SC",
+        "-V",
+        "linestretch=1.1",
+        "--output=/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/pdf-build/ASSET_REVIEW.tex"
+      ],
+      "cwd": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/pdf-build",
+      "started_utc": "2026-11-11T16:32:35.881351+00:00",
+      "exit_code": 0,
+      "finished_utc": "2026-11-11T16:32:39.306287+00:00"
+    },
+    {
+      "argv": [
+        "xelatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "ASSET_REVIEW.tex"
+      ],
+      "cwd": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/pdf-build",
+      "started_utc": "2026-11-11T16:32:39.314851+00:00",
+      "exit_code": 0,
+      "finished_utc": "2026-11-11T16:33:17.901448+00:00"
+    },
+    {
+      "argv": [
+        "xelatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "ASSET_REVIEW.tex"
+      ],
+      "cwd": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/pdf-build",
+      "started_utc": "2026-11-11T16:33:17.905306+00:00",
+      "exit_code": 0,
+      "finished_utc": "2026-11-11T16:33:53.948907+00:00"
+    },
+    {
+      "argv": [
+        "xelatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "ASSET_REVIEW.tex"
+      ],
+      "cwd": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/pdf-build",
+      "started_utc": "2026-11-11T16:33:53.953036+00:00",
+      "exit_code": 0,
+      "finished_utc": "2026-11-11T16:34:31.302751+00:00"
+    },
+    {
+      "argv": [
+        "pdfinfo",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/pdf-build/ASSET_REVIEW.pdf"
+      ],
+      "cwd": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/pdf-build",
+      "started_utc": "2026-11-11T16:34:31.307790+00:00",
+      "exit_code": 0,
+      "finished_utc": "2026-11-11T16:34:31.336715+00:00"
+    },
+    {
+      "argv": [
+        "pdftotext",
+        "-layout",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/pdf-build/ASSET_REVIEW.pdf",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/pdf-build/text.txt"
+      ],
+      "cwd": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/pdf-build",
+      "started_utc": "2026-11-11T16:34:31.338629+00:00",
+      "exit_code": 0,
+      "finished_utc": "2026-11-11T16:34:32.011934+00:00"
+    }
+  ],
+  "missing_glyphs": [],
+  "overfull_lines": [],
+  "visual_review": "NOT_RUN",
+  "pandoc_zh_cn_compatibility_applied": true,
+  "cross_references_stable": true,
+  "physical_trials": 0,
+  "field_release_authorized": false
+}

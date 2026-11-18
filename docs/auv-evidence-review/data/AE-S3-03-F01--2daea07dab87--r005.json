@@ -1,0 +1,72 @@
+{
+  "figure_id": "AE-S3-03-F01",
+  "experiment_id": "AE-S3-03",
+  "run_id": "AE-S3-03__20261024T073405018023Z__2daea07dab87",
+  "session_id": "AES__20261024T073405018091Z__b4f5fed25bb3",
+  "source_kind": "SYNTHETIC",
+  "processing_mode": "DIRECT",
+  "source_hashes": {
+    "raw/records.jsonl": "39401ca68a8b25c79ef959e0a36e2b9a6ffc19fcb29fdb1b4388e85e8cb66a00",
+    "derived/r002/normalized.jsonl": "51043484ee383c8fc4e093ca4b378911a8ec737c5da6547f8ef3613c372aa3a5",
+    "derived/r002/metrics.json": "c53472bbaf9b695e2b3c961c0b6983521c9c9aac9a905d14a24ba315daf8cefc"
+  },
+  "columns": [
+    "cycle_id",
+    "elapsed_ms",
+    "deadline_ms",
+    "fallback"
+  ],
+  "time_window_ns": [
+    "0",
+    "4000000000"
+  ],
+  "analysis_revision": "r002",
+  "script": "tools/auv_evidence/pipeline.py",
+  "script_sha256": "c47905786b3ec6a2eca2fa940ed5c6916b42643ddaf045adeab218fbef9d2657",
+  "parameters": {
+    "scenario": "default",
+    "seed": 42,
+    "sample_rate_hz": 1,
+    "threshold_source": "fixture-only analytic example; field thresholds UNSET"
+  },
+  "command": [
+    "tools/auv_evidence/ae.py",
+    "plot",
+    "--run",
+    "AE-S3-03__20261024T073405018023Z__2daea07dab87",
+    "--figure",
+    "AE-S3-03-F01"
+  ],
+  "units": {
+    "cycle_id": "count",
+    "elapsed_ms": "ms",
+    "deadline_ms": "ms",
+    "status": "enum",
+    "fallback": "bool"
+  },
+  "coordinate_frame": "per normalized records; UNVERIFIED otherwise",
+  "exclusion": "none; failed common validation prevents plotting",
+  "reference": "fixture-only; never independent real reference",
+  "allowed_claim": "software analytic fixture workflow only",
+  "missing": [
+    "real data",
+    "target platform",
+    "human safety review"
+  ],
+  "render_check": {
+    "text_outside_canvas": [
+      "−0.2",
+      "1.2",
+      "−0.5",
+      "4.5",
+      "−0.5",
+      "4.5"
+    ],
+    "size_px": [
+      1000,
+      600
+    ]
+  },
+  "artifact_status": "NEEDS_REVIEW",
+  "human_visual_review": "NOT_RUN"
+}

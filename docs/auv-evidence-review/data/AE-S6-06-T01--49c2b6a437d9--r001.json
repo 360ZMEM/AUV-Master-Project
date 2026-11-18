@@ -1,0 +1,28 @@
+{
+  "asset_id": "AE-S6-06-T01",
+  "source_kind": "SYNTHETIC",
+  "title": "收益、代价、失效边界与证据等级",
+  "run_id": "AE-S6-06__20261105T093308258852Z__49c2b6a437d9",
+  "session_id": "AES__20261105T093308258971Z__4a0d3fd5135f",
+  "raw_sha256": "a4a2fe612d42f3670065a31fb23e35e99475a3fc649d17b743f6056629bca6db",
+  "columns": [
+    "group_id",
+    "planned_test_scans",
+    "recorded_test_scans",
+    "paired_eligible_test_scans",
+    "primary_mae_delta_m",
+    "constant_valid",
+    "affine_valid",
+    "constant_fit_accepted",
+    "affine_fit_accepted",
+    "constant_parameters",
+    "affine_parameters",
+    "latency_delta_ms",
+    "evidence_grade",
+    "physical_trials",
+    "limitation"
+  ],
+  "artifact_status": "GENERATED",
+  "limitation": "all three groups and nine TEST plans retained; native fit/release results, parameter count and unmeasured timing separated; no independent physical method benefit",
+  "table_evidence_kind": "EXISTING_METHOD_PAIRED_SYNTHETIC_FINAL_TEST"
+}

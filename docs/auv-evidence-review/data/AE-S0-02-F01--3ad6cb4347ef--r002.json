@@ -1,0 +1,111 @@
+{
+  "figure_id": "AE-S0-02-F01",
+  "experiment_id": "AE-S0-02",
+  "run_id": "AE-S0-02__20261024T082142534593Z__3ad6cb4347ef",
+  "session_id": "AES__20261024T082141964451Z__021391d8b65d",
+  "source_kind": "SIMULATION",
+  "processing_mode": "REPLAY",
+  "analysis_revision": "r001",
+  "source_hashes": {
+    "raw/bag_messages.jsonl": "cd5a2618dc4a12ed246221930e86bf230e6d721dbc5cff63314d3a9e7e032f52",
+    "derived/r001/normalized.jsonl": "cd5a2618dc4a12ed246221930e86bf230e6d721dbc5cff63314d3a9e7e032f52",
+    "derived/r001/metrics.json": "d1d2b69858e345494c04fd99b90afaaf594f1b7e7c01d302555efacd042ab60e"
+  },
+  "external_source_hashes": [
+    {
+      "path": "/home/zmem063/auv_console_python/AUV-Master-Project/.auv_data/bags/20260917_172857/rosbag/rosbag_0.mcap",
+      "sha256": "4b9d4e25d72e4efddc54fbdd916707ecea6fffb74b6d6fba8da8daa6921f02f5"
+    }
+  ],
+  "columns": [
+    "bag_log_time_ns",
+    "topic",
+    "decoded",
+    "decode_status"
+  ],
+  "time_window_ns": [
+    "1789637415782213648",
+    "1789637435147207629"
+  ],
+  "parameters": {
+    "profile_id": "AE-BAG-OBSERVATION-1",
+    "scope": "offline observation only; native bag time is not a verified source or host monotonic clock",
+    "topics": {
+      "arbiter": {
+        "topic": "/auv/arbiter/status",
+        "type": "auv_interfaces/msg/ArbiterStatus",
+        "permission_path": [
+          "autonomy_allowed"
+        ],
+        "age_path": [
+          "telemetry_freshness_ms"
+        ],
+        "age_unit": "ms",
+        "age_semantics": "guard-reported uplink freshness; not sensor sample age"
+      },
+      "selected_command": {
+        "topic": "/auv/bridge/shadow_cmd",
+        "type": "std_msgs/msg/String",
+        "payload_format": "json_string",
+        "command_path": [
+          "json_payload",
+          "payload",
+          "thrust"
+        ],
+        "command_unit": "percent",
+        "scope": "bridge snapshot only, neither PC104 acceptance nor measured force"
+      },
+      "telemetry": {
+        "topic": "/auv/bridge/shadow_telemetry",
+        "type": "std_msgs/msg/String",
+        "payload_format": "json_string",
+        "physical_feedback_verified": false
+      },
+      "tracking": {
+        "topic": "/auv/cable/tracking",
+        "type": "std_msgs/msg/String",
+        "payload_format": "json_string",
+        "scope": "raw payload retained; no absolute-depth or closed-loop claim"
+      }
+    },
+    "sqlite_schema_overrides": {
+      "auv_interfaces/msg/ArbiterStatus": {
+        "path": "brain_linux/src/auv_interfaces/msg/ArbiterStatus.msg",
+        "sha256": "4764dc43815987d710484d8e1f4edea35ded44e0d467ebf7524234427a73f5f7",
+        "version_source": "same bytes in repository commit 6e4632a296feef6c706588b06dc57bfe0899e967; no arbitrary current-workspace schema substitution"
+      }
+    },
+    "field_release_authorized": false
+  },
+  "units": {
+    "record_time": "s relative native record time",
+    "reported_uplink_age": "ms",
+    "snapshot_thrust": "percent"
+  },
+  "reference": "NONE; record-time comparison is not a cross-host synchronization proof",
+  "coordinate_frame": "NOT_APPLICABLE",
+  "exclusion": "decode failures retained raw; unavailable values not plotted, never zero-filled",
+  "command": [
+    "tools/auv_evidence/ae.py",
+    "plot",
+    "--run",
+    "AE-S0-02__20261024T082142534593Z__3ad6cb4347ef",
+    "--figure",
+    "AE-S0-02-F01"
+  ],
+  "script": "tools/auv_evidence/bags.py",
+  "script_sha256": "be8cb8e797b2f457e86ddf4b650bed1cb33b28aa2e6e31aa82672da53e8240b6",
+  "allowed_claim": "offline historical container/schema/selected observation inspection only",
+  "missing": [
+    "annotated fault trigger",
+    "validated sensor sample clock",
+    "independent measured action feedback"
+  ],
+  "render_check": {
+    "text_outside_canvas": [],
+    "native_record_span_s": 19.364993981,
+    "shared_x_axis": true
+  },
+  "artifact_status": "NEEDS_REVIEW",
+  "human_visual_review": "NOT_RUN"
+}

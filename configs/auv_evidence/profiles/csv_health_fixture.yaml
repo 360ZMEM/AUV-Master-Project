@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "experiment_id": "AE-S1-04",
+  "allowed_source_kinds": ["SYNTHETIC"],
+  "source_id": "synthetic_instrument_csv",
+  "csv": {"encoding": "utf-8-sig", "delimiter": ",", "quotechar": "\""},
+  "clock": {"column": "sample_ns", "unit": "ns", "role": "RELATIVE_COORDINATE", "clock_id": "declared_csv_native_coordinate"},
+  "fields": {
+    "voltage": {"column": "voltage_mV", "type": "number", "native_unit": "mV", "unit": "V"},
+    "current": {"column": "current_mA", "type": "number", "native_unit": "mA", "unit": "A"},
+    "temperature": {"column": "temperature_mC", "type": "number", "native_unit": "mC", "unit": "degC", "nullable": true, "missing_tokens": [""], "missing_reason": "NOT_MEASURED_IN_CSV"},
+    "rail": {"constant": "test_branch", "type": "string", "unit": "text"},
+    "electrical_point": {"constant": "test_input", "type": "string", "unit": "text"},
+    "temperature_point": {"constant": "test_case_surface", "type": "string", "unit": "text"},
+    "current_sign_convention": {"constant": "POSITIVE_DRAW", "type": "string", "unit": "enum"},
+    "load_active": {"column": "load", "type": "boolean", "true_values": ["on"], "false_values": ["off"], "unit": "bool"}
+  },
+  "parameters": {
+    "maximum_gap_s": 2.0,
+    "temperature_baseline_interval_s": [0.0, 1.0],
+    "analysis_window_s": [0.0, 3.0],
+    "rail": "test_branch", "electrical_point": "test_input", "temperature_point": "test_case_surface",
+    "voltage_min_V": null, "temperature_max_degC": null,
+    "threshold_source": "SYNTHETIC example only; no approved field thresholds",
+    "sample_bandwidth_note": "CSV declared local coordinate; no source/receive clock equivalence, no ripple verification"
+  },
+  "scope": "Offline synthetic mapping example only. Real instrument profiles need actual point/unit/direction/calibration/origin evidence."
+}

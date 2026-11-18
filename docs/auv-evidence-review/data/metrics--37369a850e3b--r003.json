@@ -1,0 +1,27 @@
+{
+  "AE-S5-04-M01": {
+    "value": 0.4,
+    "unit": "fraction",
+    "denominator": 5,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "all_outcomes": {
+      "success": 2,
+      "failure": 1,
+      "aborted": 1,
+      "invalid": 1
+    },
+    "duplicate_records": 1
+  },
+  "AE-S5-04-M02": {
+    "value": 1,
+    "unit": "configuration_count",
+    "denominator": 6,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  }
+}

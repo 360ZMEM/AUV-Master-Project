@@ -1,0 +1,135 @@
+{
+  "AE-S5-01-M01": {
+    "value": null,
+    "unit": "m",
+    "denominator": 93,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "LEGACY_NORTH_AXIS_METRIC_NOT_APPLICABLE_TO_POLYLINE",
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S5-01-M02": {
+    "value": 0,
+    "unit": "count",
+    "denominator": 93,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S5-01-M03": {
+    "value": null,
+    "unit": "bool",
+    "denominator": 1,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "INCOMPLETE_PLANNED_OBSERVATION_OR_ASSOCIATION",
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S5-01-M04": {
+    "value": null,
+    "unit": "m",
+    "denominator": 93,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "INCOMPLETE_ROUTE_ASSOCIATION",
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "reference": "Declared directed finite route; not independent position truth"
+  },
+  "AE-S5-01-M05": {
+    "value": null,
+    "unit": "rad",
+    "denominator": 93,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "MISSING_OR_CORNER_AMBIGUOUS_HEADING",
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S5-01-M06": {
+    "value": 0.17204301075268819,
+    "unit": "fraction",
+    "denominator": 93,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "qualified": 16
+  },
+  "AE-S5-01-M07": {
+    "value": 0.17391304347826086,
+    "unit": "fraction",
+    "denominator": 46,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "occupied_cells": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "coverage_kind": "Observed sample occupancy only; no continuous route traversal inferred"
+  },
+  "AE-S5-01-M08": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 93,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "recorded": 93
+  },
+  "AE-S5-01-M09": {
+    "value": 1.3896076988614,
+    "unit": "rad/s",
+    "denominator": 92,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S5-01-M10": {
+    "value": 23.0,
+    "unit": "s",
+    "denominator": 1,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "meaning": "Observed termination duration, including failure; not successful completion time"
+  },
+  "AE-S5-01-M11": {
+    "value": null,
+    "unit": "bool",
+    "denominator": 1,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "INDEPENDENT_PHYSICAL_AUTONOMOUS_TASK_NOT_RUN",
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S5-01-M12": {
+    "value": 0.17204301075268819,
+    "unit": "fraction",
+    "denominator": 93,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S5-01-M13": {
+    "value": null,
+    "unit": "fraction",
+    "denominator": 93,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "INCOMPLETE_ASSOCIATION",
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "meaning": "Algorithm disagreement, not branch error versus physical truth"
+  }
+}

@@ -14,7 +14,7 @@
 | 02 | [pvs_backend.md](02_pvs_backend.md) | PVS轻量仿真后端：REMUS 100 6-DOF动力学 |
 | 03 | [mock_amd.md](03_mock_amd.md) | Mock AMD子系统：延迟/混沌/多速率传感器仿真 |
 | 04 | [zenoh_bridge.md](04_zenoh_bridge.md) | Zenoh实时通信桥接：JSON发布/订阅 |
-| 05 | binary_protocol.md | $CKTH/$AUV二进制协议：字节级编解码 |
+| 05 | [binary_protocol.md](05_binary_protocol.md) | 当前Python的BE/5字节帧头/校验/别名与时钟条件；固件匹配未验证 |
 | 06 | ros2_stack.md | ROS2决策栈：节点拓扑与Topic通信 |
 | 07 | arbiter.md | 仲裁器：控制权分配与安全守卫 |
 | 08 | controllers.md | 级联PID与MPC控制器原理 |

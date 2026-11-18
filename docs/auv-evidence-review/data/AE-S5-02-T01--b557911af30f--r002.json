@@ -1,0 +1,24 @@
+{
+  "asset_id": "AE-S5-02-T01",
+  "source_kind": "SIMULATION",
+  "title": "原系统—新增系统能力与责任对照",
+  "run_id": "AE-S5-02__20261030T045509994861Z__b557911af30f",
+  "session_id": "AES__20261030T045509994921Z__dd43f731238e",
+  "raw_sha256": "6a155c28d2e56ceeb147ced26e981d614db5133de8e4fdc4c5e160b5e6662ddc",
+  "columns": [
+    "capability",
+    "original_system_status",
+    "new_system_status",
+    "responsibility",
+    "description",
+    "evidence_kind",
+    "source_path",
+    "frozen_path",
+    "sha256",
+    "hardware_verification",
+    "algorithm_innovation_claim"
+  ],
+  "artifact_status": "GENERATED",
+  "limitation": "repository source capability/responsibility evidence only; no hardware/firmware capability or algorithm innovation inferred; performance separate in comparison_summary",
+  "table_evidence_kind": "REPOSITORY_SOURCE_AUDIT_NOT_HARDWARE"
+}

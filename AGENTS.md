@@ -15,6 +15,8 @@
 
 ## 代码与实物边界
 
+S0–S6 的精简记录、实施说明和资产 PDF 见[阅读入口](docs/auv-evidence-review/README.md)，实物续接使用[交接单与会话模板](docs/auv-evidence-review/HARDWARE_HANDOFF.md)。沿用原实验编号和原始 PLAN/OUTPUT；当前仍为 `field_release_authorized=false`。
+
 - 修改运行命令、依赖或阶段判据时同步更新 `docs/INDEX.md`、相应模块文档和验收记录；离线单元测试和 Mock smoke 是最低验证，不得代替 HIL 或现场验收。
 - 未经现场授权，不向真实 AUV 发送控制报文，不启动执行机构，不烧写或重启 PC104/STM32，不修改电池、电源或继电器，也不通过 Telnet 操作真实设备。
 - `scripts/real_deployment/` 的脚本完成、进程退出和 `passed.flag` 均不自动构成验收通过。真实阶段需要匹配设备、固件、配置、前序证据及独立人工复核；软件门禁不能替代实体急停和人员隔离。

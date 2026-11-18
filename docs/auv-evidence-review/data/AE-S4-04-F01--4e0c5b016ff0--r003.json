@@ -1,0 +1,76 @@
+{
+  "figure_id": "AE-S4-04-F01",
+  "experiment_id": "AE-S4-04",
+  "run_id": "AE-S4-04__20261024T073421963827Z__4e0c5b016ff0",
+  "session_id": "AES__20261024T073421963929Z__ef6c7ef4081a",
+  "source_kind": "SYNTHETIC",
+  "processing_mode": "DIRECT",
+  "source_hashes": {
+    "raw/records.jsonl": "13ec97954f8c30b33216e9b59ef687dc640d708d2e3307916dc6bca4eb47c2e6",
+    "derived/r002/normalized.jsonl": "4ae3eba66fec78ddf73ecf70441d114f3c98526b5e46e2aafe9d33b90bbc469b",
+    "derived/r002/metrics.json": "bb5699ec4bbbc4bb5cd479f6caf75efad828ebb797caf9ad39d1b66c873f7034"
+  },
+  "columns": [
+    "time_s",
+    "takeover",
+    "command",
+    "velocity",
+    "depth"
+  ],
+  "time_window_ns": [
+    "0",
+    "8000000000"
+  ],
+  "analysis_revision": "r002",
+  "script": "tools/auv_evidence/pipeline.py",
+  "script_sha256": "c47905786b3ec6a2eca2fa940ed5c6916b42643ddaf045adeab218fbef9d2657",
+  "parameters": {
+    "scenario": "default",
+    "seed": 42,
+    "sample_rate_hz": 1,
+    "threshold_source": "fixture-only analytic example; field thresholds UNSET"
+  },
+  "command": [
+    "tools/auv_evidence/ae.py",
+    "plot",
+    "--run",
+    "AE-S4-04__20261024T073421963827Z__4e0c5b016ff0",
+    "--figure",
+    "AE-S4-04-F01"
+  ],
+  "units": {
+    "takeover": "bool",
+    "command": "percent",
+    "velocity": "m/s",
+    "east": "m",
+    "depth": "m",
+    "feedback_kind": "enum"
+  },
+  "coordinate_frame": "per normalized records; UNVERIFIED otherwise",
+  "exclusion": "none; failed common validation prevents plotting",
+  "reference": "fixture-only; never independent real reference",
+  "allowed_claim": "software analytic fixture workflow only",
+  "missing": [
+    "real data",
+    "target platform",
+    "human safety review"
+  ],
+  "render_check": {
+    "text_outside_canvas": [
+      "−1",
+      "9",
+      "−1",
+      "9",
+      "−1",
+      "9",
+      "−1",
+      "9"
+    ],
+    "size_px": [
+      1000,
+      800
+    ]
+  },
+  "artifact_status": "NEEDS_REVIEW",
+  "human_visual_review": "NOT_RUN"
+}

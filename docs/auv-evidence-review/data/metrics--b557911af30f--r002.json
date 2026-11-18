@@ -1,0 +1,101 @@
+{
+  "AE-S5-02-M01": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 4,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "matched_pairs": 4
+  },
+  "AE-S5-02-M02": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 4,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "documented_unassisted_success": 4,
+    "outcome_counts": {
+      "success": 4
+    },
+    "scope": "declared run scope only; not vehicle mission success"
+  },
+  "AE-S5-02-M03": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 4,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "documented_unassisted_success": 4,
+    "outcome_counts": {
+      "success": 4
+    },
+    "scope": "declared run scope only; not vehicle mission success"
+  },
+  "AE-S5-02-M04": {
+    "value": 0.0,
+    "unit": "fraction",
+    "denominator": 4,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S5-02-M05": {
+    "value": 0.5094762589164243,
+    "unit": "m",
+    "denominator": 4,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "all_matched_pairs": 4,
+    "scope": "conditional complete-window signed paired delta; failures retained when traces complete; no aggregate causal/field claim"
+  },
+  "AE-S5-02-M06": {
+    "value": 0.001019715817479186,
+    "unit": "rad/s",
+    "denominator": 4,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "all_matched_pairs": 4,
+    "scope": "conditional complete-window signed paired delta; failures retained when traces complete; no aggregate causal/field claim"
+  },
+  "AE-S5-02-M07": {
+    "value": 0.09285257083333334,
+    "unit": "ms",
+    "denominator": 4,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "all_matched_pairs": 4,
+    "scope": "conditional complete-window signed paired delta; failures retained when traces complete; no aggregate causal/field claim"
+  },
+  "AE-S5-02-M08": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 4,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "all_planned_pairs": 4
+  },
+  "AE-S5-02-M09": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 8,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  }
+}

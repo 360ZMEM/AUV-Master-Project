@@ -1,0 +1,38 @@
+{
+  "AE-S6-02-M01": {
+    "value": 0.0,
+    "unit": "m",
+    "denominator": 201,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S6-02-M02": {
+    "value": 2.0,
+    "unit": "m",
+    "denominator": 201,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S6-02-M03": {
+    "value": 1.0,
+    "unit": "m",
+    "denominator": 201,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S6-02-M04": {
+    "value": null,
+    "unit": "m",
+    "denominator": 201,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_SAME_LOCATION_SEABED_REFERENCE",
+    "threshold": null,
+    "threshold_status": "UNSET"
+  }
+}

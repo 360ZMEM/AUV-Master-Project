@@ -1,0 +1,28 @@
+{
+  "created_utc": "2026-11-11T16:35:26.374327+00:00",
+  "status": "REVIEW_COPIES_LINKS_AND_PDF_VERIFIED",
+  "delivery": "/home/zmem063/auv_console_python/AUV-Master-Project/docs/auv-evidence-review",
+  "pdf_sha256": "5d95a8674a04b4bf81543297f36fdfac680dec9ac01286d6f74e4e06ed23fd7a",
+  "original_documents_unchanged": {
+    "/home/zmem063/auv_console_python/AUV-Master-Project/AUV-EVID-S0S6_PLAN.md": "f4489fb2bc3388fc4613672c9ffb4522d76af604bdb4d20b737629b78d5586b5",
+    "/home/zmem063/auv_console_python/AUV-Master-Project/AUV-EVID-S0S6_OUTPUT.md": "5d25bbcddf63a3e880049996118ae17c84ca81b7e95af5a065c6618ecb4c4746"
+  },
+  "runtime_sources_unchanged": 140,
+  "copied_files_freshly_verified": 254,
+  "selected": 74,
+  "registered_figures": 43,
+  "registered_tables": 16,
+  "partial_selections": 4,
+  "local_links_checked": 1239,
+  "external_links": [],
+  "pdf_pages": 85,
+  "pdf_words_checked": 10055,
+  "text_outside_paper": [],
+  "orphan_review_pages": [],
+  "overfull_lines": [],
+  "missing_glyphs": [],
+  "visual_review": "Separate actual PDF-page observation required; this check does not inspect raster labels or approve science/publication",
+  "validator_sha256": "46854f983c73df078a369a3c9312b1162980575332720589d20e43eeb2b78115",
+  "physical_trials": 0,
+  "field_release_authorized": false
+}

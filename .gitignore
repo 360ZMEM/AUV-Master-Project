@@ -170,3 +170,6 @@ thuthesis/.audit_backup_20260811/
 
 # Stray image created by a command-line plot export.
 /-*.png
+
+# Regenerable AUV-EVID runs; immutable raw bundles are retained locally.
+/artifacts/auv-evidence/

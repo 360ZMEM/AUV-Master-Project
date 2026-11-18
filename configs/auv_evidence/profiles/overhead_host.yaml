@@ -1,0 +1,8 @@
+{
+  "pairs": 6,
+  "cycles": 20,
+  "period_ms": 10,
+  "work_iterations": 64,
+  "payload_bytes": 256,
+  "preview_every": 5
+}

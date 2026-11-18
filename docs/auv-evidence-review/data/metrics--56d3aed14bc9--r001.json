@@ -1,0 +1,109 @@
+{
+  "AE-S6-04-M01": {
+    "value": null,
+    "unit": "fraction",
+    "denominator": 0,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_PLANNED_LABELLED_POINTS",
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "observed_events": 0,
+    "unobserved": 0,
+    "unknown_output": 0,
+    "lower_bound": null,
+    "upper_bound": null
+  },
+  "AE-S6-04-M02": {
+    "value": 0.35,
+    "unit": "fraction",
+    "denominator": 20,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "observed_events": 7,
+    "unobserved": 0,
+    "unknown_output": 0,
+    "lower_bound": 0.35,
+    "upper_bound": 0.35
+  },
+  "AE-S6-04-M03": {
+    "value": 0.0,
+    "unit": "fraction",
+    "denominator": 20,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "observed_events": 0,
+    "unobserved": 0,
+    "unknown_output": 0,
+    "lower_bound": 0.0,
+    "upper_bound": 0.0
+  },
+  "AE-S6-04-M04": {
+    "value": 32.800000000000004,
+    "unit": "s",
+    "denominator": 1,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "recovery_window_s": [
+      41.4,
+      74.4
+    ]
+  },
+  "AE-S6-04-M05": {
+    "value": 1,
+    "unit": "fraction",
+    "denominator": 1,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_attempts": 1,
+    "eligible_attempts": 1
+  },
+  "AE-S6-04-M06": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 382,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S6-04-M07": {
+    "value": null,
+    "unit": "s",
+    "denominator": 0,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "INDEPENDENT_PHYSICAL_RECOVERY_NOT_RUN",
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S6-04-M08": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 40,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S6-04-M09": {
+    "value": 0.65,
+    "unit": "fraction",
+    "denominator": 20,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "observed_events": 13,
+    "unobserved": 0,
+    "unknown_output": 0,
+    "lower_bound": 0.65,
+    "upper_bound": 0.65
+  }
+}

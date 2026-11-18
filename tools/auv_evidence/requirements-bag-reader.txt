@@ -1,0 +1,9 @@
+# Optional offline bag reader, versions actually exercised on Python 3.10.
+# Core numeric/plot dependencies remain those captured in each run environment.
+mcap==1.4.0
+mcap-ros2-support==0.5.7
+rosbags==0.10.11
+lz4==4.3.3
+zstandard==0.25.0
+ruamel.yaml==0.19.1
+typing_extensions==4.15.0

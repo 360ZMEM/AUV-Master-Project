@@ -1,0 +1,4 @@
+mode,planned_arms,eligible_arms,planned_cycles,observed_cycles,median_response_ms,median_cpu_ms,median_rss_growth_mb,median_os_write_bytes,lost_log_records,selected_for_target,policy,median_frozen_log_file_bytes
+minimal,6,6,120,120,2.2680971999999997,9.0048095,0.0,0.0,0,NOT_SELECTED; target workload/thresholds NOT_RUN,RAM minimum observer only,0.0
+durable,6,6,120,120,3.8733098999999998,13.970029,0.0,0.0,0,NOT_SELECTED; target workload/thresholds NOT_RUN,record_jsonl flush+fsync each row,8440.0
+preview,6,6,120,120,10.6646137,90.16216,0.0,0.0,0,NOT_SELECTED; target workload/thresholds NOT_RUN,record_jsonl flush+fsync each row; warmed offscreen Agg preview,8440.0

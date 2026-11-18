@@ -1,0 +1,6 @@
+window_id,start_s,end_s,planned,recorded,missing,label_scope,known_trackable,known_untrackable,geometric_track_accepts,accepts_when_untrackable,locked_zero_guidance,modes,reasons,physical_actions,independent_physical_trials
+prepare,0.0,35.400000000000006,177,177,0,INDEPENDENT_SYNTHETIC_SCENARIO,177,0,1,0,0,"{'search': 13, 'confirm': 163, 'track': 1}","['initial_search', 'lateral_observation_confirmed']",NOT_OBSERVED,0
+baseline,35.4,37.400000000000006,10,10,0,INDEPENDENT_SYNTHETIC_SCENARIO,10,0,10,0,0,{'track': 10},['lateral_observation_confirmed'],NOT_OBSERVED,0
+degradation,37.4,41.400000000000006,20,20,0,INDEPENDENT_SYNTHETIC_SCENARIO,0,20,7,7,13,"{'track': 7, 'hold': 13}","['lateral_observation_confirmed', 'magnetic_stale_or_future']",NOT_OBSERVED,0
+restoration,41.4,74.4,165,165,0,INDEPENDENT_SYNTHETIC_SCENARIO,165,0,1,0,0,"{'confirm': 164, 'track': 1}","['lateral_observation_confirmed', 'lateral_observation_expired']",NOT_OBSERVED,0
+post_recovery,74.4,76.4,10,10,0,INDEPENDENT_SYNTHETIC_SCENARIO,10,0,10,0,0,{'track': 10},['lateral_observation_confirmed'],NOT_OBSERVED,0

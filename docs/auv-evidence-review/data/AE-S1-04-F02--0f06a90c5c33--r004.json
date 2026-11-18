@@ -1,0 +1,92 @@
+{
+  "figure_id": "AE-S1-04-F02",
+  "experiment_id": "AE-S1-04",
+  "run_id": "AE-S1-04__20261024T122738156256Z__0f06a90c5c33",
+  "session_id": "AES__20261024T122738156318Z__e90e824f6956",
+  "source_kind": "SYNTHETIC",
+  "processing_mode": "DIRECT",
+  "source_hashes": {
+    "raw/records.jsonl": "962e4cf2e521a3618c8176c1abda45d8c4a39a2c16a8815413bfe458f9d21ee8",
+    "derived/r001/normalized.jsonl": "7f542299c422036e3827241a3d140f9c57fcddad77427d4e5e58b7450fcd4899",
+    "derived/r001/metrics.json": "76a593456e2c29c97971271ae15c8c48ba2c294778fb8acaac228eead5de4473"
+  },
+  "columns": [
+    "time_s",
+    "temperature",
+    "temperature_rise",
+    "load_active"
+  ],
+  "time_window_ns": [
+    "0",
+    "3000000000"
+  ],
+  "analysis_revision": "r001",
+  "script": "tools/auv_evidence/pipeline.py",
+  "script_sha256": "a8aa0134ffed3312601702184a37fe4fd83c07a4f3b2b166dcc79e754513d77b",
+  "parameters": {
+    "maximum_gap_s": 2.0,
+    "temperature_baseline_interval_s": [
+      0.0,
+      1.0
+    ],
+    "analysis_window_s": [
+      0.0,
+      3.0
+    ],
+    "rail": "fixture_actuator_input",
+    "electrical_point": "fixture_branch_input",
+    "temperature_point": "fixture_case_surface",
+    "voltage_min_V": null,
+    "temperature_max_degC": null,
+    "threshold_source": "fixture-only analytic example; field thresholds UNSET",
+    "sample_bandwidth_note": "Four low-rate fixture samples; no ripple or winding-temperature claim",
+    "scenario": "default",
+    "seed": 42,
+    "sample_rate_hz": null
+  },
+  "command": [
+    "tools/auv_evidence/ae.py",
+    "plot",
+    "--run",
+    "AE-S1-04__20261024T122738156256Z__0f06a90c5c33",
+    "--figure",
+    "AE-S1-04-F02"
+  ],
+  "units": {
+    "voltage": "V",
+    "current": "A",
+    "temperature": "degC",
+    "rail": "text",
+    "electrical_point": "text",
+    "temperature_point": "text",
+    "current_sign_convention": "enum",
+    "load_active": "bool",
+    "voltage_native": "explicit_native_numeric_or_null",
+    "voltage_native_unit": "enum",
+    "current_native": "explicit_native_numeric_or_null",
+    "current_native_unit": "enum",
+    "temperature_native": "explicit_native_numeric_or_null",
+    "temperature_native_unit": "enum"
+  },
+  "coordinate_frame": "per normalized records; UNVERIFIED otherwise",
+  "exclusion": "none; failed common validation prevents plotting",
+  "reference": "fixture-only; never independent real reference",
+  "allowed_claim": "software analytic fixture workflow only",
+  "missing": [
+    "real data",
+    "target platform",
+    "human safety review"
+  ],
+  "render_check": {
+    "text_outside_canvas": [
+      "−0.5",
+      "3.5"
+    ],
+    "size_px": [
+      1000,
+      600
+    ]
+  },
+  "artifact_status": "NEEDS_REVIEW",
+  "human_visual_review": "NOT_RUN"
+}

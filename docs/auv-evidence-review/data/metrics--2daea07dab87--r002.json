@@ -1,0 +1,21 @@
+{
+  "AE-S3-03-M01": {
+    "value": 0.8,
+    "unit": "fraction",
+    "denominator": 5,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "missed": 4
+  },
+  "AE-S3-03-M02": {
+    "value": 4,
+    "unit": "count",
+    "denominator": 5,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  }
+}

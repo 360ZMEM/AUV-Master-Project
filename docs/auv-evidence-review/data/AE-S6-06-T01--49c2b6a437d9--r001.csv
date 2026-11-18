@@ -1,0 +1,4 @@
+group_id,planned_test_scans,recorded_test_scans,paired_eligible_test_scans,primary_mae_delta_m,constant_valid,affine_valid,constant_fit_accepted,affine_fit_accepted,constant_parameters,affine_parameters,latency_delta_ms,evidence_grade,physical_trials,limitation
+g0,3,3,3,-0.006094779575384439,3,3,True,True,1,2,,SYNTHETIC_PAIRED_REPLAY_NOT_PHYSICAL,0,"conditional original API outputs; missing/rejected cases retained, no controller or field benefit"
+g1,3,3,3,-0.10548012142174083,3,3,True,True,1,2,,SYNTHETIC_PAIRED_REPLAY_NOT_PHYSICAL,0,"conditional original API outputs; missing/rejected cases retained, no controller or field benefit"
+g2,3,3,3,-0.07308082534904885,3,3,True,True,1,2,,SYNTHETIC_PAIRED_REPLAY_NOT_PHYSICAL,0,"conditional original API outputs; missing/rejected cases retained, no controller or field benefit"

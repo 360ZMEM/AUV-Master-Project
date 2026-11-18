@@ -1,0 +1,175 @@
+{
+  "AE-S4-03-M01": {
+    "value": 0.0,
+    "unit": "fraction",
+    "denominator": 7,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "eligible_samples": 0
+  },
+  "AE-S4-03-M02": {
+    "value": 0.0,
+    "unit": "fraction",
+    "denominator": 6.0,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "valid_duration_s": 0,
+    "valid_intervals": []
+  },
+  "AE-S4-03-M13": {
+    "value": 0.0,
+    "unit": "fraction",
+    "denominator": 7,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "eligible_samples": 0
+  },
+  "AE-S4-03-M14": {
+    "value": 0.0,
+    "unit": "fraction",
+    "denominator": 7,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "eligible_samples": 0
+  },
+  "AE-S4-03-M15": {
+    "value": 0.0,
+    "unit": "fraction",
+    "denominator": 6.0,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "valid_duration_s": 0,
+    "valid_intervals": []
+  },
+  "AE-S4-03-M16": {
+    "value": 0.0,
+    "unit": "fraction",
+    "denominator": 6.0,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "valid_duration_s": 0,
+    "valid_intervals": []
+  },
+  "AE-S4-03-M03": {
+    "value": null,
+    "unit": "m",
+    "denominator": 0,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_VALID_INDEPENDENT_REFERENCE_FOR_QUANTITY",
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_samples": 7,
+    "claim_scope": "conditional spatial comparison; no field acceptance or estimator confidence interval"
+  },
+  "AE-S4-03-M04": {
+    "value": null,
+    "unit": "rad",
+    "denominator": 0,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_VALID_INDEPENDENT_REFERENCE_FOR_QUANTITY",
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_samples": 7,
+    "claim_scope": "conditional spatial comparison; no field acceptance or estimator confidence interval"
+  },
+  "AE-S4-03-M05": {
+    "value": null,
+    "unit": "m",
+    "denominator": 0,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_VALID_INDEPENDENT_REFERENCE_FOR_QUANTITY",
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_samples": 7,
+    "claim_scope": "conditional spatial comparison; no field acceptance or estimator confidence interval"
+  },
+  "AE-S4-03-M06": {
+    "value": null,
+    "unit": "m",
+    "denominator": 0,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_VALID_INDEPENDENT_REFERENCE_FOR_QUANTITY",
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_samples": 7,
+    "claim_scope": "conditional spatial comparison; no field acceptance or estimator confidence interval"
+  },
+  "AE-S4-03-M07": {
+    "value": null,
+    "unit": "rad",
+    "denominator": 0,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_VALID_INDEPENDENT_REFERENCE_FOR_QUANTITY",
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_samples": 7,
+    "claim_scope": "conditional spatial comparison; no field acceptance or estimator confidence interval"
+  },
+  "AE-S4-03-M08": {
+    "value": null,
+    "unit": "m",
+    "denominator": 0,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_VALID_INDEPENDENT_REFERENCE_FOR_QUANTITY",
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_samples": 7,
+    "claim_scope": "conditional spatial comparison; no field acceptance or estimator confidence interval"
+  },
+  "AE-S4-03-M09": {
+    "value": null,
+    "unit": "m",
+    "denominator": 0,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_VALID_INDEPENDENT_REFERENCE_FOR_QUANTITY",
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_samples": 7,
+    "claim_scope": "conditional spatial comparison; no field acceptance or estimator confidence interval"
+  },
+  "AE-S4-03-M10": {
+    "value": null,
+    "unit": "m",
+    "denominator": 0,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_VALID_INDEPENDENT_REFERENCE_FOR_QUANTITY",
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_samples": 7,
+    "claim_scope": "conditional spatial comparison; no field acceptance or estimator confidence interval"
+  },
+  "AE-S4-03-M11": {
+    "value": null,
+    "unit": "rad",
+    "denominator": 0,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_VALID_INDEPENDENT_REFERENCE_FOR_QUANTITY",
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_samples": 7,
+    "claim_scope": "conditional spatial comparison; no field acceptance or estimator confidence interval"
+  },
+  "AE-S4-03-M12": {
+    "value": null,
+    "unit": "rad",
+    "denominator": 0,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_VALID_INDEPENDENT_REFERENCE_FOR_QUANTITY",
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_samples": 7,
+    "claim_scope": "conditional spatial comparison; no field acceptance or estimator confidence interval"
+  }
+}

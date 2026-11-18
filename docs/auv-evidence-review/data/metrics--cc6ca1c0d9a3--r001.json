@@ -1,0 +1,122 @@
+{
+  "AE-S1-04-M01": {
+    "value": 49.25,
+    "unit": "V",
+    "denominator": 4,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "weighting": "per valid sample, not time weighted",
+    "measurement_scope": {
+      "rail": "test_branch",
+      "electrical_point": "test_input",
+      "temperature_point": "test_case_surface"
+    }
+  },
+  "AE-S1-04-M02": {
+    "value": 2.0,
+    "unit": "A",
+    "denominator": 4,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "definition": "peak observed current magnitude; signed raw/SI values retained",
+    "measurement_scope": {
+      "rail": "test_branch",
+      "electrical_point": "test_input",
+      "temperature_point": "test_case_surface"
+    }
+  },
+  "AE-S1-04-M03": {
+    "value": 0.08166666666666667,
+    "unit": "Wh",
+    "denominator": 4,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "coverage_s": 3.0,
+    "excluded_intervals": 0,
+    "definition": "signed trapezoid V*I in positive-draw convention, same rail only; no bridging long/missing intervals",
+    "current_sign_convention": "POSITIVE_DRAW",
+    "measured_window_s": [
+      0.0,
+      3.0
+    ],
+    "time_axis": "same-source local relative seconds; not cross-host subtraction",
+    "measurement_scope": {
+      "rail": "test_branch",
+      "electrical_point": "test_input",
+      "temperature_point": "test_case_surface"
+    }
+  },
+  "AE-S1-04-M04": {
+    "value": 23.0,
+    "unit": "degC",
+    "denominator": 4,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "field_missing_reason_counts": {},
+    "measurement_scope": {
+      "rail": "test_branch",
+      "electrical_point": "test_input",
+      "temperature_point": "test_case_surface"
+    }
+  },
+  "AE-S1-04-M05": {
+    "value": 3.0,
+    "unit": "degC",
+    "denominator": 4,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "baseline_samples": 2,
+    "baseline_mean_degC": 20.0,
+    "baseline_interval_s": [
+      0.0,
+      1.0
+    ],
+    "definition": "max observed case-sensor temperature minus predeclared unloaded baseline mean",
+    "measurement_scope": {
+      "rail": "test_branch",
+      "electrical_point": "test_input",
+      "temperature_point": "test_case_surface"
+    }
+  },
+  "AE-S1-04-M06": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 3.0,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "covered_seconds": 3.0,
+    "excluded_intervals": 0,
+    "definition": "valid V/I integration seconds / entire predeclared window seconds",
+    "measurement_scope": {
+      "rail": "test_branch",
+      "electrical_point": "test_input",
+      "temperature_point": "test_case_surface"
+    }
+  },
+  "AE-S1-04-M07": {
+    "value": null,
+    "unit": "assessment",
+    "denominator": 4,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_REVIEWED_FIELD_THRESHOLDS_OR_INDEPENDENT_ACCEPTANCE",
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "measurement_scope": {
+      "rail": "test_branch",
+      "electrical_point": "test_input",
+      "temperature_point": "test_case_surface"
+    }
+  }
+}

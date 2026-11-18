@@ -1,0 +1,47 @@
+{
+  "diagnostic_id": "g003-all-conditions",
+  "registered_asset_id": null,
+  "experiment_id": "AE-S3-02",
+  "gap_id": "AE-S3-02-G003",
+  "source_kind": "SYNTHETIC",
+  "scenarios": [
+    "fresh",
+    "frozen_magnetic",
+    "frozen_navigation",
+    "frozen_candidate",
+    "source_gates_absent",
+    "controller_source_gate",
+    "supervisor_stops",
+    "controller_stops",
+    "fresh_pid_ignores_hold",
+    "future_magnetic",
+    "zero_magnetic_stamp",
+    "covariance_invalid",
+    "budget_latched",
+    "receipt_restamped_old_measurements",
+    "native_sample_time_unknown"
+  ],
+  "analysis_revision": "r001",
+  "script": "tools/auv_evidence/audit_freshness_chain.py",
+  "script_sha256": "49a9772c60d5d62f26f031591012e57223df3da02a9325f3dc80215fa1c3122e",
+  "style_sha256": "c9e1cdd68c5bd000924e4dda3f41051741cfadb8a329aaf0fe62558ef700c64c",
+  "files": {
+    "g003-all-conditions.pdf": "f9d8eeae2195d9cdebb27dc84f4c061987dd8f5ae256e2d71366caf694f0c70e",
+    "g003-all-conditions.png": "a44879dc9df0b4635c61be8b5a3ab5473fccff7cb8b0a03c301c18880545d7c6"
+  },
+  "render_check": {
+    "text_outside_canvas": [],
+    "ignored_off_axis_tick_labels": [
+      "-100",
+      "800"
+    ],
+    "size_px": [
+      4080,
+      3360
+    ]
+  },
+  "status": "DIAGNOSTIC_NEEDS_REVIEW",
+  "human_publication_review": "NOT_RUN",
+  "thesis_page_review": "NOT_RUN",
+  "field_release_authorized": false
+}

@@ -1,0 +1,126 @@
+{
+  "AE-S1-02-M01": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 3146,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S1-02-M02": {
+    "value": 0.3000000000000045,
+    "unit": "s",
+    "denominator": 16,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_trials": 26,
+    "per_trial": "trial_results.json; sampled threshold brackets, mapping bounds and missing attempts retained"
+  },
+  "AE-S1-02-M03": {
+    "value": 1.0999999999999994,
+    "unit": "s",
+    "denominator": 16,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_trials": 26,
+    "per_trial": "trial_results.json; sampled threshold brackets, mapping bounds and missing attempts retained"
+  },
+  "AE-S1-02-M04": {
+    "value": 2.1124999999999976,
+    "unit": "s",
+    "denominator": 16,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_trials": 26,
+    "per_trial": "trial_results.json; sampled threshold brackets, mapping bounds and missing attempts retained"
+  },
+  "AE-S1-02-M05": {
+    "value": 6,
+    "unit": "percent",
+    "denominator": 6,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "lower_exclusive_percent": 4,
+    "upper_inclusive_percent": 6,
+    "definition": "sampled onset bracket only; not an exact deadzone calibration",
+    "planned_trials": 26
+  },
+  "AE-S1-02-M06": {
+    "value": 6,
+    "unit": "percent",
+    "denominator": 6,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "lower_exclusive_percent": 4,
+    "upper_inclusive_percent": 6,
+    "definition": "sampled onset bracket only; not an exact deadzone calibration",
+    "planned_trials": 26
+  },
+  "AE-S1-02-M07": {
+    "value": 0.18390804597701144,
+    "unit": "fraction",
+    "denominator": 4,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "pairs": [
+      {
+        "amplitude_percent": 6,
+        "positive_mean": 29.993407253605604,
+        "negative_mean": 23.994725802884485,
+        "positive_trials": 2,
+        "negative_trials": 2,
+        "relative_asymmetry": 0.22222222222222215
+      },
+      {
+        "amplitude_percent": 10,
+        "positive_mean": 149.967036268028,
+        "negative_mean": 119.97362901442241,
+        "positive_trials": 2,
+        "negative_trials": 2,
+        "relative_asymmetry": 0.22222222222222218
+      },
+      {
+        "amplitude_percent": 20,
+        "positive_mean": 449.90110880408406,
+        "negative_mean": 359.92088704326727,
+        "positive_trials": 2,
+        "negative_trials": 2,
+        "relative_asymmetry": 0.22222222222222215
+      },
+      {
+        "amplitude_percent": 40,
+        "positive_mean": 899.8022176081681,
+        "negative_mean": 839.8154031009569,
+        "positive_trials": 2,
+        "negative_trials": 2,
+        "relative_asymmetry": 0.0689655172413793
+      }
+    ],
+    "excluded_pairs": [],
+    "definition": "all planned replicas eligible on both signs; equal-weight amplitude pairs, positive-minus-negative over their mean"
+  },
+  "AE-S1-02-M08": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 26,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "eligible_trials": 26,
+    "definition": "eligible stable independent-feedback trials / ALL declared trials"
+  }
+}

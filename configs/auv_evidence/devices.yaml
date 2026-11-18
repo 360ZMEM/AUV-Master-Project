@@ -1,0 +1,7 @@
+{
+  "pc104": {"status": "SOURCE_VERIFIED_TARGET_UNVERIFIED", "source": "common/protocol.py", "downlink_bytes": 72, "uplink_bytes": 145, "downlink_checksum_index": 69, "uplink_checksum_index": 142, "byte_order": "big", "io_permission": "NONE", "raw_file_parser_only": true},
+  "stm32": {"role": "thrust allocation per user; exact firmware/config UNVERIFIED", "rpm_feedback": "UNVERIFIED", "force_feedback": "UNVERIFIED", "io_permission": "NONE"},
+  "jetson": {"status": "HANDOFF", "live_collection": "NOT_RUN", "sysfs_label_mapping": "UNVERIFIED_TARGET", "power_modes_frequencies_fans": "NO_CHANGES"},
+  "bms": {"status": "UNVERIFIED", "io_permission": "NONE"},
+  "sonar": {"status": "UNVERIFIED_REAL_INPUT", "same_origin_reference": "UNVERIFIED", "io_permission": "NONE"}
+}

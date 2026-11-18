@@ -1,0 +1,30 @@
+{
+  "AE-S1-03-M01": {
+    "value": 0.0,
+    "unit": "ms",
+    "denominator": 1,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S1-03-M02": {
+    "value": 0.0,
+    "unit": "ms",
+    "denominator": 1,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S1-03-M03": {
+    "value": 4000.0,
+    "unit": "ms",
+    "denominator": 1,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "scope": "synthetic RPM decay only, never real actuator stopping"
+  }
+}

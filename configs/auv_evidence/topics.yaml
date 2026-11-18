@@ -1,0 +1,13 @@
+{
+  "verification_scope": "SOURCE_ONLY; actual runtime types, QoS and coverage NOT_RUN",
+  "source": "brain_linux/src/auv_bridge/auv_bridge/bridge_node.py",
+  "topics": [
+    {"logical_name": "arbiter", "topic": "/auv/arbiter/status", "type": "auv_interfaces/msg/ArbiterStatus", "fields": ["autonomy_allowed", "deny_reason", "telemetry_freshness_ms", "pc104_sys_abnorm_info"], "qos": "UNVERIFIED_RUNTIME", "role": "read_only_recording_candidate"},
+    {"logical_name": "selected_command", "topic": "/auv/bridge/shadow_cmd", "type": "std_msgs/msg/String", "fields": "JSON schema in bridge_node; not physical feedback", "qos": "UNVERIFIED_RUNTIME", "role": "read_only_recording_candidate"},
+    {"logical_name": "telemetry", "topic": "/auv/bridge/shadow_telemetry", "type": "std_msgs/msg/String", "fields": "JSON decoded by common/protocol.py; echo != measurement", "qos": "UNVERIFIED_RUNTIME", "role": "read_only_recording_candidate"},
+    {"logical_name": "magnetic", "topic": "/auv/sensors/magnetic", "type": "sensor_msgs/msg/MagneticField", "qos": "UNVERIFIED_RUNTIME", "unit": "T per ROS message; conversion to nT must be explicit"},
+    {"logical_name": "tracking", "topic": "/auv/cable/tracking", "type": "std_msgs/msg/String", "qos": "UNVERIFIED_RUNTIME"},
+    {"logical_name": "setpoint", "topic": "/auv/control/setpoint", "type": "auv_interfaces/msg/Setpoint", "role": "CONTROL_TOPIC_NEVER_REPLAY_ON_NETWORK", "qos": "UNVERIFIED_RUNTIME"}
+  ],
+  "record_or_replay_started": false
+}

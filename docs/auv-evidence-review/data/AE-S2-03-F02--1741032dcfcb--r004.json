@@ -1,0 +1,78 @@
+{
+  "figure_id": "AE-S2-03-F02",
+  "experiment_id": "AE-S2-03",
+  "run_id": "AE-S2-03__20261024T074313827489Z__1741032dcfcb",
+  "session_id": "AES__20261024T074313827551Z__2c34c6e057cf",
+  "source_kind": "SYNTHETIC",
+  "processing_mode": "DIRECT",
+  "source_hashes": {
+    "raw/records.jsonl": "240354ff800eaa1c07f43a4924a0c96557bc1311425f19056a526a007ec4f66a",
+    "derived/r001/normalized.jsonl": "207465fc9cbde0f245cfac3bd06541115830ba2e3b121cc959f81f1f86a1e876",
+    "derived/r001/metrics.json": "f1029d67e474263476af76402ec6d7594f8933f1f5cabbebddaf154d2b45f847"
+  },
+  "columns": [
+    "frequency",
+    "psd_off",
+    "psd_on"
+  ],
+  "time_window_ns": [
+    "0",
+    "992187500"
+  ],
+  "analysis_revision": "r001",
+  "script": "tools/auv_evidence/pipeline.py",
+  "script_sha256": "c47905786b3ec6a2eca2fa940ed5c6916b42643ddaf045adeab218fbef9d2657",
+  "parameters": {
+    "scenario": "default",
+    "seed": 42,
+    "sample_rate_hz": 128,
+    "threshold_source": "fixture-only analytic example; field thresholds UNSET",
+    "window": "boxcar",
+    "nperseg": 128,
+    "noverlap": 0,
+    "band_hz": [
+      7,
+      9
+    ],
+    "detrend": false
+  },
+  "command": [
+    "tools/auv_evidence/ae.py",
+    "plot",
+    "--run",
+    "AE-S2-03__20261024T074313827489Z__1741032dcfcb",
+    "--figure",
+    "AE-S2-03-F02"
+  ],
+  "units": {
+    "magnetic_off": "nT",
+    "magnetic_on": "nT",
+    "sample_rate": "Hz",
+    "saturated": "bool"
+  },
+  "coordinate_frame": "per normalized records; UNVERIFIED otherwise",
+  "exclusion": "none; failed common validation prevents plotting",
+  "reference": "fixture-only; never independent real reference",
+  "allowed_claim": "software analytic fixture workflow only",
+  "missing": [
+    "real data",
+    "target platform",
+    "human safety review"
+  ],
+  "render_check": {
+    "text_outside_canvas": [
+      "−10",
+      "70",
+      "3",
+      "−10",
+      "70",
+      "−1"
+    ],
+    "size_px": [
+      1000,
+      400
+    ]
+  },
+  "artifact_status": "NEEDS_REVIEW",
+  "human_visual_review": "NOT_RUN"
+}

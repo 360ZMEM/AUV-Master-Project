@@ -1,0 +1,46 @@
+{
+  "asset_id": "AE-S0-02-T01",
+  "title": "协议字段与时钟能力映射",
+  "run_id": "AE-S0-02__20261024T073307494804Z__8c74a03f3d02",
+  "session_id": "AES__20261024T073307494862Z__64ac902406bb",
+  "source_kind": "SYNTHETIC",
+  "contract": "legacy_wire_field_clock_table_v1",
+  "source_hashes": {
+    "common/protocol.py": "6ee3fbdcfec6dd12042902c5d2dc8180bf261faacd016c312368096ba5e8001e",
+    "common/enums.py": "6b0ddb3e6a4a1363cfac7da6f63af7c93cbf17bdbee36b4ca71d922edbf31c63",
+    "common/physics.py": "0035f86786afe2d735d5a04db64a54bbfa67252ac4561d963ea14f8601b3ed48"
+  },
+  "columns": [
+    "record_kind",
+    "frame_kind",
+    "field",
+    "codec_declared_unit",
+    "decode_expression",
+    "dependency_expressions",
+    "wire_accesses",
+    "source_line",
+    "validity_guard",
+    "semantic_note",
+    "dependency_overlap_fields",
+    "source_path",
+    "source_sha256",
+    "evidence_kind",
+    "firmware_match",
+    "physical_unit_verified",
+    "observed_records",
+    "decoded_records",
+    "all_observation_records",
+    "recorded_value_records",
+    "guarded_value_records",
+    "effective_decoder_kwargs",
+    "observation_scope",
+    "declared_value"
+  ],
+  "table_evidence_kind": "LEGACY_WIRE_SOURCE_FIELDS_AND_CLOCK_ROLES",
+  "artifact_status": "GENERATED",
+  "raw_hashes": {
+    "raw/records.jsonl": "aaf4f3d63883b03be87662cc1960377ed966cb69ce06d65508d794603515ea81"
+  },
+  "limitation": "Reviewed source/retained file observations only. No inferred physical units, firmware match, boot, sample clock, exact loss or independent actuator feedback.",
+  "field_release_authorized": false
+}

@@ -1,0 +1,2605 @@
+{
+  "project_id": "AUV-EVID-S0S6",
+  "schema_version": 1,
+  "experiments": [
+    {
+      "id": "AE-S0-01",
+      "stage": "S0",
+      "title": "原系统/新增系统与版本快照",
+      "priority": "P0",
+      "question": "哪些功能原艇已有，哪些由本人新增，哪些尚未核实？",
+      "input_contract": "设备型号、接口与固件版本/哈希；Git commit 与 dirty patch；实际 PID 所在单元；STM32 推力分配配置；软件依赖；接口文件证据；照片索引。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "必需信息覆盖数/应有数；已确认、未确认、冲突项数。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "设备铭牌、舱内布局、实际接线与人员确认。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“完成版本盘点、功能归属与未知项登记。”；不能写“凭拓扑图宣称原 PC104 已有全部实时控制/安全功能。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S0-01-T01",
+          "title": "原有/新增/待核实功能与责任矩阵",
+          "kind": "T"
+        },
+        {
+          "id": "AE-S0-01-P01",
+          "title": "原艇与新增设备原始照片索引",
+          "kind": "P"
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "feature": "text",
+        "attribution": "enum",
+        "evidence_path": "path",
+        "confirmed": "bool"
+      },
+      "metric_definition": "M01=confirmed count / registered information items; M02=unconfirmed count. No firmware inferred.",
+      "metric_ids": [
+        "AE-S0-01-M01",
+        "AE-S0-01-M02"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S0-02",
+      "stage": "S0",
+      "title": "协议、时间基与数据质量基线",
+      "priority": "P0",
+      "question": "在不改变旧协议的前提下，原始包能否被准确解析并定位到时间域？",
+      "input_contract": "原始包/pcap、捕获时间、方向、地址、长度、校验、现有序号、boot_id、clock_id；源采样时间和到达时间分开。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "解析覆盖率、有效/非法包计数、可验证的丢包率或仅到达间隔；时钟映射残差；错误单位与时间戳数。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "已有协议/源码；只读分流或抓包权限。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“对已核实协议实现解析及数据完整性评估。”；不能写“没序号仍声称精确丢包率；接收时间冒充采样时间。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S0-02-F01",
+          "title": "包到达间隔与异常事件",
+          "kind": "F",
+          "recipe_columns": [
+            "arrival_s",
+            [
+              [
+                "interval_ms",
+                "Arrival interval (ms)"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S0-02-T01",
+          "title": "协议字段与时钟能力映射",
+          "kind": "T"
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "packet_hex": "hex_bytes",
+        "direction": "enum",
+        "arrival_s": "s"
+      },
+      "metric_definition": "M01=valid packet count / all packets; M02=invalid count; M03=null without verified sender sequence/count. Delta arrival uses local fixture clock only.",
+      "metric_ids": [
+        "AE-S0-02-M01",
+        "AE-S0-02-M02",
+        "AE-S0-02-M03"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S0-03",
+      "stage": "S0",
+      "title": "原艇模式、人工操作与权限基线",
+      "priority": "P0",
+      "question": "原艇的指令来源、模式和接管边界是什么？",
+      "input_contract": "指令来源/模式、人工事件、原始故障字与已核实语义、授权状态；反馈类型。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "合法/非法转移计数；可测切换延迟；未定义转移与状态缺失数量。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "原上位机操作说明和现场确认。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“复原已有模式与操作链，为新增自主能力提供基线。”；不能写“把人工遥控路线等同于自主算法性能对照。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S0-03-F01",
+          "title": "原艇模式与指令来源时间线",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "mode_code",
+                "Mode code"
+              ],
+              [
+                "source_code",
+                "Source code"
+              ],
+              [
+                "transition_allowed",
+                "Declared transition legal"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S0-03-T01",
+          "title": "原有权限及需补充的能力清单",
+          "kind": "T"
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "mode": "enum",
+        "source": "enum",
+        "transition_allowed": "bool"
+      },
+      "metric_definition": "M01=count of explicitly declared disallowed transitions. Codes are fixture labels, not new production modes.",
+      "metric_ids": [
+        "AE-S0-03-M01"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S0-04",
+      "stage": "S0",
+      "title": "记录器完整性与归档恢复",
+      "priority": "P0",
+      "question": "记录能否开始、停止、异常中断后保留可检查证据？",
+      "input_contract": "run/session 元数据、记录器 PID、队列/丢弃计数、磁盘余量、分片、日志、启动终止与异常事件。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "必需流覆盖率、内部丢弃量、文件可读率、缺失窗口、恢复结果、哈希一致性。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "本地存储可先完成；不依赖艇体。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“记录基础设施在已测试异常下保持可追溯。”；不能写“文件生成等于采集完整；元数据存在等于实验通过。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S0-04-F01",
+          "title": "数据流覆盖与缺失时间窗",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "sample_received",
+                "Stream received"
+              ],
+              [
+                "queue_dropped",
+                "Recorder dropped (count)"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S0-04-T01",
+          "title": "归档完整性及恢复检查表",
+          "kind": "T"
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "stream": "text",
+        "sample_received": "bool",
+        "queue_dropped": "count",
+        "free_bytes": "byte"
+      },
+      "metric_definition": "M01=received scheduled samples / all scheduled samples; M02=maximum cumulative recorder drop count.",
+      "metric_ids": [
+        "AE-S0-04-M01",
+        "AE-S0-04-M02"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S1-01",
+      "stage": "S1",
+      "title": "单执行器映射与方向",
+      "priority": "P0",
+      "question": "通道、物理推进器和方向是否对应？",
+      "input_contract": "channel_id、指令值/单位、现有接纳/回显、独立 rpm/位置或视频观察、手工事件。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "映射核对结果；方向一致次数/有效动作次数；可观测反馈级别。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "安全介质、物理隔离、现场急停和批准的动作方案。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“在已测试通道和介质条件下核验映射与可观察动作。”；不能写“回显值等于实际转速或推力。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S1-01-T01",
+          "title": "执行器编号与正反方向核对表",
+          "kind": "T"
+        },
+        {
+          "id": "AE-S1-01-F01",
+          "title": "指令与可用反馈时序",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "command",
+                "Command (%)"
+              ],
+              [
+                "feedback",
+                "Synthetic RPM"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S1-01-V01",
+          "title": "通道标识与同步动作视频",
+          "kind": "V"
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "channel": "text",
+        "expected_actuator": "text",
+        "observed_actuator": "text",
+        "command": "percent",
+        "feedback": "rpm",
+        "feedback_kind": "enum"
+      },
+      "metric_definition": "M01=matched observed/expected actuator count; M02=command and independent synthetic RPM sign agree count. Echo-only denominator is 0 and result null.",
+      "metric_ids": [
+        "AE-S1-01-M01",
+        "AE-S1-01-M02"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S1-02",
+      "stage": "S1",
+      "title": "阶跃、死区与幅值响应",
+      "priority": "P1",
+      "question": "已知输入下的实际响应是否具有可测特征？",
+      "input_contract": "指令、独立 rpm/位置/推力测量（实际有其一才用）、V/I、事件窗、负载介质。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "实际反馈的延迟、上升/稳定时间、死区、正反不对称；没有反馈时仅命令覆盖。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "安全阶跃幅值由现场/厂家确定；测力装置为条件项。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“表征特定负载下可实测的执行器响应。”；不能写“PWM—电流曲线冒充推力标定；干转结果外推水中负载。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S1-02-F01",
+          "title": "单通道阶跃输入与响应",
+          "kind": "F",
+          "recipe_columns": [
+            "trial_elapsed_s",
+            [
+              [
+                "command",
+                "Recorded command (%)"
+              ],
+              [
+                "feedback_for_analysis",
+                "Independent feedback (declared unit)"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S1-02-F02",
+          "title": "幅值—独立反馈特性及重复性",
+          "kind": "F",
+          "recipe_columns": [
+            "command",
+            [
+              [
+                "steady_feedback",
+                "Stable independent feedback (declared unit)"
+              ]
+            ]
+          ]
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "trial_id": "text",
+        "repeat_id": "text",
+        "channel": "text",
+        "command": "percent",
+        "feedback": "explicit_feedback_unit",
+        "feedback_unit": "enum",
+        "feedback_kind": "enum",
+        "feedback_independent": "bool",
+        "command_source_id": "text",
+        "feedback_source_id": "text",
+        "command_clock_id": "text",
+        "feedback_clock_id": "text",
+        "mapping_verified": "bool",
+        "mapping_id": "text_or_null",
+        "mapping_error_s": "s",
+        "calibration_id": "text_or_null",
+        "voltage": "V",
+        "current": "A",
+        "load_medium": "enum"
+      },
+      "metric_definition": "M01=finite recorded command samples/all recorded samples; M02=mean first observed 10% response time after declared step; M03=mean observed 10–90% rise; M04=mean first 2%-or-noise band entry remaining inside through full window with declared dwell. M05/M06=positive/negative sampled onset upper bracket with quiet lower bracket, not exact deadzone. M07=equal-weight signed asymmetry across fully eligible matched +/- amplitudes; M08=stable independent-feedback trials/ALL declared trials. Per-trial threshold brackets, clock bounds, missing/failed trials and baseline/plateau windows retained; current/echo/unknown clock cannot become motion, force or timings.",
+      "metric_ids": [
+        "AE-S1-02-M01",
+        "AE-S1-02-M02",
+        "AE-S1-02-M03",
+        "AE-S1-02-M04",
+        "AE-S1-02-M05",
+        "AE-S1-02-M06",
+        "AE-S1-02-M07",
+        "AE-S1-02-M08"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S1-03",
+      "stage": "S1",
+      "title": "单执行器停止与撤权响应",
+      "priority": "P0",
+      "question": "撤销请求后，命令、驱动和真实动作分别何时变化？",
+      "input_contract": "请求停止/急停事件、授权、输出命令、驱动状态、rpm/位置或带同步标记视频。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "撤权/命令归零延迟、实测转动衰减时间；视频估计附时间不确定度。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "低风险工况，现场操作，不自动发停止/急停指令。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“分别报告软件撤权和已观测到的实际动作变化。”；不能写“零命令等于立即停转；单机停转等于整艇停稳。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S1-03-F01",
+          "title": "停止请求—输出—实测动作时间线",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "stop_requested",
+                "Stop request"
+              ],
+              [
+                "command",
+                "Command (%)"
+              ],
+              [
+                "feedback",
+                "Synthetic RPM"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S1-03-T01",
+          "title": "停止证据与缺失环节",
+          "kind": "T"
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "stop_requested": "bool",
+        "permission": "bool",
+        "command": "percent",
+        "feedback": "rpm",
+        "feedback_kind": "enum"
+      },
+      "metric_definition": "M01=first permission false minus stop request; M02=first zero command minus request; M03=first zero synthetic measured RPM minus request. No measured RPM yields null.",
+      "metric_ids": [
+        "AE-S1-03-M01",
+        "AE-S1-03-M02",
+        "AE-S1-03-M03"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S1-04",
+      "stage": "S1",
+      "title": "单执行器供电与热健康",
+      "priority": "P1",
+      "question": "在已批准运行范围内有无可记录的供电/温度异常？",
+      "input_contract": "已有电压/电流/温度、传感器位置/量程/采样率、负载状态、保护事件。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "均值/峰值/温升/能耗；缺采样区间；阈值来源与状态。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "现有传感器；不默认购买/改装或拆高功率电路。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“描述已有测点和采样带宽内的健康数据。”；不能写“低速BMS遥测证明高频纹波合格；没测温仍生成温升曲线。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S1-04-F01",
+          "title": "单执行器电压、电流与负载事件",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "voltage",
+                "Observed branch voltage (V)"
+              ],
+              [
+                "current",
+                "Signed branch current (A)"
+              ],
+              [
+                "load_active",
+                "Declared load event"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S1-04-F02",
+          "title": "实际温度测点与运行时序",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "temperature",
+                "Case-sensor temperature (degC)"
+              ],
+              [
+                "temperature_rise",
+                "Rise above unloaded baseline (degC)"
+              ],
+              [
+                "load_active",
+                "Declared load event"
+              ]
+            ]
+          ]
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "voltage": "V",
+        "current": "A",
+        "temperature": "degC",
+        "rail": "text",
+        "electrical_point": "text",
+        "temperature_point": "text",
+        "current_sign_convention": "enum",
+        "load_active": "bool",
+        "voltage_native": "explicit_native_numeric_or_null",
+        "voltage_native_unit": "enum",
+        "current_native": "explicit_native_numeric_or_null",
+        "current_native_unit": "enum",
+        "temperature_native": "explicit_native_numeric_or_null",
+        "temperature_native_unit": "enum"
+      },
+      "metric_definition": "M01=per-sample mean V; M02=peak abs I with signed samples preserved; M03=signed same-rail trapezoid V*I Wh with explicit direction and maximum-gap exclusion; M04=max observed case temperature; M05=max temperature minus predeclared unloaded baseline mean; M06=valid integration seconds / entire declared window seconds; M07=null without reviewed field thresholds/independent acceptance. Native mV/mA/mC and conversion retained; no waveform ripple/force or winding-temperature inference.",
+      "metric_ids": [
+        "AE-S1-04-M01",
+        "AE-S1-04-M02",
+        "AE-S1-04-M03",
+        "AE-S1-04-M04",
+        "AE-S1-04-M05",
+        "AE-S1-04-M06",
+        "AE-S1-04-M07"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S2-01",
+      "stage": "S2",
+      "title": "推力分配与多通道约束",
+      "priority": "P0",
+      "question": "既有 STM32 分配输出是否符合配置及限幅规则？",
+      "input_contract": "目标广义力或控制量、现有分配矩阵/配置、各通道命令、饱和标志、实际反馈（如有）。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "配置一致性、归一化/符号错误、指令饱和率；实际推力残差仅有标定测力时算。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "原 STM32 配置/协议与低风险多通道试验。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“核查既有分配配置和软件约束在已测试输入下的行为。”；不能写“无推力传感器仍声称分配后的实际合力精度。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S2-01-F01",
+          "title": "自由度请求与各执行通道输出",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "request",
+                "DOF request (normalized)"
+              ],
+              [
+                "command",
+                "Channel command (normalized)"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S2-01-F02",
+          "title": "指令限幅与饱和时间分布",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "saturated",
+                "Command saturation"
+              ],
+              [
+                "residual",
+                "Command configuration residual"
+              ]
+            ]
+          ]
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "request": "normalized",
+        "expected": "normalized",
+        "command": "normalized",
+        "saturated": "bool",
+        "channel": "text"
+      },
+      "metric_definition": "M01=max absolute observed command minus clipped frozen matrix result; M02=saturated channel-samples / all channel-samples; M03=null without calibrated force.",
+      "metric_ids": [
+        "AE-S2-01-M01",
+        "AE-S2-01-M02",
+        "AE-S2-01-M03"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S2-02",
+      "stage": "S2",
+      "title": "并发负载与电源裕量观测",
+      "priority": "P0",
+      "question": "多个设备/执行器并发时已有供电测点表现如何？",
+      "input_contract": "分路/总线V/I、设备运行状态、BMS已有故障、各传感器带宽、开启/关闭事件。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "测得电压跌落、采样可见峰值、分段能耗、报警；不重复累计包含关系电源轨。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "现场批准负载顺序与供电保护；仪器读数只读。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“报告已测范围内的并发供电表现及缺口。”；不能写“证明未测线路/瞬态都安全；绕过BMS或自动设电流阈值。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S2-02-F01",
+          "title": "并发负载事件与电压电流",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "voltage",
+                "Rail voltage (V)"
+              ],
+              [
+                "current",
+                "Rail current (A)"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S2-02-T01",
+          "title": "供电测量范围和阈值检查",
+          "kind": "T"
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "rail": "text",
+        "voltage": "V",
+        "current": "A",
+        "power": "W",
+        "temperature": "degC"
+      },
+      "metric_definition": "M01=sum((Pi+Pi-1)*dt/2)/3600 Wh, only intervals <= maximum_gap_s; M02=sampled max(V)-min(V); M03=null without temperature sensor. Inclusive rails never summed.",
+      "metric_ids": [
+        "AE-S2-02-M01",
+        "AE-S2-02-M02",
+        "AE-S2-02-M03"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S2-03",
+      "stage": "S2",
+      "title": "艇载磁卫生与设备干扰",
+      "priority": "P1",
+      "question": "推进器及电子设备状态会怎样改变弱磁记录？",
+      "input_contract": "磁三轴原始值/电压、标定、源频率/源状态、设备开关与负载事件、几何固定条件。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "时域RMS、PSD/ASD、目标频带噪声和SNR；窗长/频分辨率/带宽明确。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "TMR/ADC可用、状态可同步；真实电机动作必须人工授权。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“在固定几何和声明采样/处理条件下量化干扰变化。”；不能写“单次频谱证明整艇绝对定位精度；ADC等效噪声当传感器实际精度。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S2-03-F01",
+          "title": "设备工况配对磁场时间序列",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "magnetic_off",
+                "Equipment-off magnetic (nT)"
+              ],
+              [
+                "magnetic_on",
+                "Equipment-on magnetic (nT)"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S2-03-F02",
+          "title": "同处理参数下的噪声频谱/目标频带对照",
+          "kind": "F",
+          "recipe_columns": [
+            "frequency",
+            [
+              [
+                "psd_off",
+                "Off PSD (nT^2/Hz)"
+              ],
+              [
+                "psd_on",
+                "On PSD (nT^2/Hz)"
+              ]
+            ]
+          ]
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "magnetic_off": "nT",
+        "magnetic_on": "nT",
+        "sample_rate": "Hz",
+        "saturated": "bool"
+      },
+      "metric_definition": "M01/M02=sqrt(mean(B^2)) for off/on nT; M03/M04=sum(one-sided PSD)*df nT². Frozen boxcar window, 128 samples, fs=128Hz, no overlap, no detrend, observed bandwidth 0–64Hz. Reject gaps, saturation and changing sample rate. Target-band/SNR field analysis still pending.",
+      "metric_ids": [
+        "AE-S2-03-M01",
+        "AE-S2-03-M03",
+        "AE-S2-03-M02",
+        "AE-S2-03-M04"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S2-04",
+      "stage": "S2",
+      "title": "整机持续运行与资源健康",
+      "priority": "P0",
+      "question": "整机联合运行能否持续产出完整数据，异常发生在哪里？",
+      "input_contract": "已有设备健康/重启计数、CPU/RAM/磁盘/网络、队列、温度、电源、启动与关停事件。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "有效运行时长、断流窗口、重启/错误数、资源峰值/趋势；记录器开销独立评估。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "台架联合运行；温度阈值有来源，禁止自动压力升档。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“在实际持续时间和负载范围内描述运行稳定性。”；不能写“30分钟零故障证明长期可靠或水下可用。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S2-04-F01",
+          "title": "整机健康与断流时间线",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "cpu",
+                "CPU (%)"
+              ],
+              [
+                "ram",
+                "RAM (MB)"
+              ],
+              [
+                "stream_received",
+                "Stream received"
+              ],
+              [
+                "restart_count",
+                "Restarts"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S2-04-T01",
+          "title": "设备稳定运行和数据完整性汇总",
+          "kind": "T"
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "cpu": "percent",
+        "ram": "MB",
+        "queue_dropped": "count",
+        "stream_received": "bool",
+        "restart_count": "count"
+      },
+      "metric_definition": "M01=received scheduled samples / all; M02=max CPU utilization; M03=max cumulative restart count. Duration and load remain fixture-only.",
+      "metric_ids": [
+        "AE-S2-04-M01",
+        "AE-S2-04-M02",
+        "AE-S2-04-M03"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S3-01",
+      "stage": "S3",
+      "title": "同会话输入—接纳—反馈链路",
+      "priority": "P0",
+      "question": "同一条任务输入如何经过自主层、PC104及执行反馈？",
+      "input_contract": "input_id/关联依据、采样/接收、估计、决策、求解、发送、PC104接纳、可用STM32/运动反馈、时钟映射。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "可证明各段时延、完整链覆盖率、p50/p95/p99、未关联/时钟不确定样本数。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "同次记录、原协议可读分流、有效关联及同步条件。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“仅在关联和时钟有效的环节报告端到端或分段延迟。”；不能写“把独立磁测/求解/PC104测试拼成同次整艇闭环。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S3-01-F01",
+          "title": "同次跨层瀑布/事件时序",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "latency_ms",
+                "Input to acceptance (ms)"
+              ],
+              [
+                "mapping_uncertainty_ms",
+                "Clock-map error bound (ms)"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S3-01-F02",
+          "title": "各可测链路延迟分布与不确定度",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "latency_ms",
+                "Associated latency (ms)"
+              ],
+              [
+                "association_valid",
+                "Valid association"
+              ]
+            ]
+          ]
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "input_id": "text",
+        "start_ns": "ns_string",
+        "accepted_ns": "ns_string",
+        "start_clock": "text",
+        "accepted_clock": "text",
+        "map_valid": "bool",
+        "map_offset_ns": "ns_string",
+        "map_error_ns": "ns_string"
+      },
+      "metric_definition": "M01=clock-valid unique associated requests / all planned inputs; M02=mean((accepted-offset)-start)/1e6 ms over valid requests. Negative results rejected; clock-map error retained.",
+      "metric_ids": [
+        "AE-S3-01-M01",
+        "AE-S3-01-M02"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S3-02",
+      "stage": "S3",
+      "title": "失鲜、断链与安全撤权",
+      "priority": "P0",
+      "question": "失鲜或通信故障如何触发权限变化，影响哪些实际输出？",
+      "input_contract": "故障触发、最后有效包、接收age、任务状态、授权、撤权原因、原故障字、命令与独立执行反馈。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "检测/撤权/命令更新/实测动作延迟；错误持续授权次数；恢复条件与状态抖动。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "现场批准的故障场景和独立保护；先在无执行器/仿真验证。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“分别证明已观测的安全状态链和动作变化；未观测环节列缺口。”；不能写“零输出冒充艇体停稳；模型故障注入冒充真实断链；恢复后默认自动重授权。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S3-02-F01",
+          "title": "失鲜/断链—撤权—命令—实际反馈同步时间线",
+          "kind": "F",
+          "recipe_columns": [
+            "t_ns",
+            "sample_age_ms",
+            "receive_age_ms",
+            "autonomy_allowed",
+            "command_percent",
+            "feedback_value"
+          ]
+        },
+        {
+          "id": "AE-S3-02-F02",
+          "title": "各故障条件的分层响应延迟统计",
+          "kind": "F",
+          "recipe_columns": [
+            "t_ns",
+            "sample_age_ms",
+            "receive_age_ms",
+            "autonomy_allowed",
+            "command_percent",
+            "feedback_value"
+          ]
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "sample_age_ms": "ms; synthetic exact clock mapping",
+        "receive_age_ms": "ms; local monotonic age",
+        "autonomy_allowed": "bool; observed pure-core result",
+        "command_percent": "percent",
+        "feedback_value": "null without independent measurement",
+        "feedback_kind": "explicit enum"
+      },
+      "metric_definition": "M01/M02/M03=first detected / revoked / zero command event minus injected fault start (ms), window ends at fresh-data recovery. M04=null without independently measured feedback. M05=count(permission and synthetic sample age>=200ms)/all samples. M06=count(permission after recovery and before explicit fixture confirmation)/all samples in that window. Fixture thresholds, no field acceptance.",
+      "metric_ids": [
+        "AE-S3-02-M01",
+        "AE-S3-02-M02",
+        "AE-S3-02-M03",
+        "AE-S3-02-M04",
+        "AE-S3-02-M05",
+        "AE-S3-02-M06"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S3-03",
+      "stage": "S3",
+      "title": "控制期限与回退有效性",
+      "priority": "P0",
+      "question": "超时、不可解和状态过期时记录是否能解释控制实际采用了什么？",
+      "input_contract": "每个计划周期、求解start/end/status、deadline、采用/丢弃的解、fallback原因、发送结果、输入age。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "求解与全周期延迟分开；deadline miss率含超时/无解周期；回退次数、采用旧解age。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "目标端同会话计时；控制频率和安全期限须从配置核实。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“当前硬件和配置下的时序与回退行为。”；不能写“一次p95小于50ms等于全栈硬实时保证。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S3-03-F01",
+          "title": "每周期计算耗时、期限与回退标志",
+          "kind": "F",
+          "recipe_columns": [
+            "cycle_id",
+            [
+              [
+                "elapsed_ms",
+                "Compute latency (ms)"
+              ],
+              [
+                "deadline_ms",
+                "Deadline (ms)"
+              ],
+              [
+                "fallback",
+                "Fallback"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S3-03-F02",
+          "title": "正常/压力条件延迟分布和失败分母",
+          "kind": "F",
+          "recipe_columns": [
+            "cycle_id",
+            [
+              [
+                "elapsed_ms",
+                "Successful/late compute time (ms)"
+              ],
+              [
+                "miss",
+                "All planned cycles: miss flag"
+              ]
+            ]
+          ]
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "cycle_id": "count",
+        "elapsed_ms": "ms",
+        "deadline_ms": "ms",
+        "status": "enum",
+        "fallback": "bool"
+      },
+      "metric_definition": "M01=late+timeout+empty+not-scheduled cycles / ALL planned cycles; M02=fallback count. Configured 50ms is a fixture deadline, not a hard-real-time certification.",
+      "metric_ids": [
+        "AE-S3-03-M01",
+        "AE-S3-03-M02"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S3-04",
+      "stage": "S3",
+      "title": "Jetson温度—功耗—计算时序关联",
+      "priority": "P1",
+      "question": "目标Jetson负载与温度、频率、求解时序怎样共同变化？",
+      "input_contract": "tegrastats原文、动态thermal/hwmon映射、CPU/GPU频率/负载、实际功耗轨、nvpmodel查询、风扇(若有)、求解与记录器事件。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "温度/频率/功率统计、带覆盖率的能耗、延迟分布；有关联不作热因果结论；节流仅有依据时判定。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "Jetson实测与载板/BSP识别；只读，不锁频、不改风扇/电源模式。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“已测芯片/模块指标与当前任务负载的关联及运行边界。”；不能写“芯片温度当舱温；VDD_IN当整艇电池功耗；频率降低必然热降频。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S3-04-F01",
+          "title": "实际温度测点、频率与运行事件",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "cpu_temperature",
+                "CPU labelled temperature (degC)"
+              ],
+              [
+                "gpu_frequency",
+                "GPU frequency (MHz; if scalar)"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S3-04-F02",
+          "title": "功耗/温度区间与求解延迟关联",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "input_power",
+                "VDD_IN module power (W)"
+              ],
+              [
+                "cpu_temperature",
+                "CPU temperature (degC)"
+              ],
+              [
+                "solver_ms",
+                "Synthetic same-session compute (ms)"
+              ]
+            ]
+          ]
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "tegrastats_raw": "text",
+        "solver_ms": "ms",
+        "same_session_timing": "bool"
+      },
+      "metric_definition": "M01=max CPU-labelled chip temperature in degC; M02=trapezoid integral of VDD_IN W to Wh with coverage and gap limit; M03=max solver ms only with declared same-session fixture timing. Never sum inclusive rails or claim thermal causation; target live monitor NOT_RUN/HANDOFF.",
+      "metric_ids": [
+        "AE-S3-04-M01",
+        "AE-S3-04-M02",
+        "AE-S3-04-M03"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S3-05",
+      "stage": "S3",
+      "title": "记录与可视化的扰动评估",
+      "priority": "P1",
+      "question": "加入完整记录/可视化后，是否改变时延和数据丢失？",
+      "input_contract": "相同负载的最小记录/完整记录配置、每周期时延、队列/丢样、CPU/RAM/IO、视频/GUI开关事件。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "配对时延差、miss率差、资源开销、记录损失；保持独立最低计时器。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "目标机负载与最低独立计时；非侵入式被动采集。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“在测试平台与负载下选择可承受的记录方案。”；不能写“在PC上的开销结论直接外推Jetson。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S3-05-F01",
+          "title": "记录配置之间的时延与资源对照",
+          "kind": "F",
+          "recipe_columns": [
+            "cycle_id",
+            [
+              [
+                "response_ms",
+                "Native observer response (ms)"
+              ],
+              [
+                "arm_cpu_ms",
+                "Process CPU per arm (ms)"
+              ],
+              [
+                "arm_rss_peak_mb",
+                "Sampled process RSS (MiB)"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S3-05-T01",
+          "title": "记录器影响与所采用配置",
+          "kind": "T"
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "pair_id": "text",
+        "mode": "enum",
+        "cycle_id": "count",
+        "status": "enum",
+        "scheduled_ns": "ns_string",
+        "start_ns": "ns_string",
+        "end_ns": "ns_string",
+        "period_ns": "ns_string",
+        "observer_verified": "bool",
+        "profile_fingerprint": "text",
+        "workload_sha256": "text",
+        "measurement_kind": "enum",
+        "log_present": "bool",
+        "arm_cpu_ms": "ms",
+        "arm_wall_ms": "ms",
+        "arm_rss_start_mb": "MiB",
+        "arm_rss_peak_mb": "MiB",
+        "arm_write_bytes": "byte"
+      },
+      "metric_definition": "M01/M02=median paired durable/preview minus minimal mean response ms (completion minus planned schedule); M03/M04=paired miss-or-unobserved fraction deltas over ALL declared cycles; M05/M06=paired process CPU ms deltas; M07/M08=paired sampled RSS growth MiB deltas (shared warmed process, not exclusive allocation); M09=lost optional-log records/all expected durable+preview records; M10=eligible paired comparisons/ALL planned comparisons. Startup separated, signed results retained, no target config selected or Jetson timing inference.",
+      "metric_ids": [
+        "AE-S3-05-M01",
+        "AE-S3-05-M02",
+        "AE-S3-05-M03",
+        "AE-S3-05-M04",
+        "AE-S3-05-M05",
+        "AE-S3-05-M06",
+        "AE-S3-05-M07",
+        "AE-S3-05-M08",
+        "AE-S3-05-M09",
+        "AE-S3-05-M10"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S4-01",
+      "stage": "S4",
+      "title": "下水条件与静水状态证据",
+      "priority": "P0",
+      "question": "本次水试所依赖的实际现场条件有没有记录？",
+      "input_contract": "现场检查表、场地/水深/环境、密封/浮力实测或检查记录、漏水状态、安装照片、回收安排与责任确认。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "检查项已确认/未确认数量；真实记录的深度/泄漏状态持续性。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "现场负责人确认；回收、隔离、通信和应急方案。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“说明实验环境与人工确认的准入条件。”；不能写“检查表全绿等于设备安全认证或防水等级证明。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S4-01-T01",
+          "title": "下水前现场条件及未关闭项",
+          "kind": "T"
+        },
+        {
+          "id": "AE-S4-01-P01",
+          "title": "场地、测量装置与艇体安装照片",
+          "kind": "P"
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "check": "text",
+        "confirmed": "bool",
+        "human_signoff": "text_or_null",
+        "evidence_path": "path_or_null"
+      },
+      "metric_definition": "M01=count(confirmed and human signoff and evidence path); M02 always null: this code cannot issue field release.",
+      "metric_ids": [
+        "AE-S4-01-M01",
+        "AE-S4-01-M02"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S4-02",
+      "stage": "S4",
+      "title": "基础运动响应",
+      "priority": "P0",
+      "question": "真实航行对既定运动请求的响应如何？",
+      "input_contract": "运动设定值、控制/执行命令、姿态/速度/深度、状态来源、环境与人工事件。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "航向wrap后的误差、上升/稳定/超调、速度/深度响应；是否独立测量注明。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "安全限幅、现场接管；反馈传感器与坐标系已核对。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“特定受控水域的基础运动和控制响应。”；不能写“自身估计作独立真值；一次水试证明复杂海况性能。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S4-02-F01",
+          "title": "目标与实测/估计航向速度深度响应",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "heading_error",
+                "Wrapped heading error (rad)"
+              ],
+              [
+                "velocity",
+                "Estimated velocity (m/s)"
+              ],
+              [
+                "depth",
+                "Estimated depth (m)"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S4-02-F02",
+          "title": "对应航迹与输入事件",
+          "kind": "F",
+          "recipe_columns": [
+            "east",
+            [
+              [
+                "north",
+                "Estimated path north (m)"
+              ]
+            ]
+          ]
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "heading": "rad",
+        "target_heading": "rad",
+        "velocity": "m/s",
+        "depth": "m",
+        "target_depth": "m",
+        "east": "m",
+        "north": "m",
+        "frame": "enum",
+        "reference_kind": "enum"
+      },
+      "metric_definition": "M01=sqrt(mean(wrap(heading-target)^2)) rad; M02=null for absolute navigation without independent truth. Only explicitly verified ENU accepted.",
+      "metric_ids": [
+        "AE-S4-02-M01",
+        "AE-S4-02-M02"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S4-03",
+      "stage": "S4",
+      "title": "外部真值与导航评估",
+      "priority": "P1",
+      "question": "有没有不参与待评估算法的有效外部参考？",
+      "input_contract": "外部定位原始值/质量/协方差、测量装置和标定、时间同步/杆臂/坐标变换、内部导航状态。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "独立参考有效窗口内位置/航向误差与覆盖率；无参考仅一致性或重复性。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "根据场地现有设施确定参考；不强制新增昂贵设备。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“声明参考误差和坐标/时间标定条件下的导航评估。”；不能写“水下默认有GNSS；没有独立参考仍报告绝对定位精度。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S4-03-F01",
+          "title": "外部参考与内部航迹叠加",
+          "kind": "F",
+          "recipe_columns": [
+            "nav_east",
+            [
+              [
+                "nav_north",
+                "Internal ENU body-origin path (m)"
+              ],
+              [
+                "reference_body_north",
+                "Eligible external ENU body-origin path (m)"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S4-03-F02",
+          "title": "误差、参考不确定度与有效时间窗",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "position_error_m",
+                "Conditional horizontal error (m)"
+              ],
+              [
+                "heading_error_rad",
+                "Wrapped heading error (rad)"
+              ],
+              [
+                "eligible",
+                "Reference eligibility"
+              ]
+            ]
+          ]
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "sample_id": "text",
+        "nav_east": "m",
+        "nav_north": "m",
+        "nav_heading": "rad",
+        "nav_valid": "bool",
+        "nav_source_id": "text",
+        "nav_frame": "enum",
+        "reference_x": "m",
+        "reference_y": "m",
+        "reference_heading": "rad",
+        "reference_time_s": "s",
+        "reference_valid": "bool",
+        "reference_kind": "enum",
+        "reference_source_id": "text",
+        "reference_independent": "bool",
+        "reference_used_by_navigation": "bool",
+        "reference_frame": "enum",
+        "reference_quality": "enum",
+        "reference_cov_xx": "m2",
+        "reference_cov_xy": "m2",
+        "reference_cov_yy": "m2",
+        "reference_position_bound_m": "m",
+        "reference_heading_bound_rad": "rad",
+        "clock_mapping_verified": "bool",
+        "clock_mapping_id": "text",
+        "clock_mapping_bound_s": "s",
+        "reference_mapped_clock_id": "text",
+        "navigation_clock_id": "text",
+        "reference_native_stamp_ns": "ns_string",
+        "navigation_native_stamp_ns": "ns_string",
+        "reference_native_clock_id": "text",
+        "reference_native_boot_id": "text"
+      },
+      "metric_definition": "M01=eligible independent reference points/ALL frozen planned points; M02=sum adjacent eligible interval seconds within max gap/full evaluation duration; no bridging dropout. M03=horizontal ENU body-origin RMSE; M04=wrapped yaw RMSE; M05=max horizontal error; M06/M07=max declared reference comparison position/yaw bounds including calibration, lever and mapped time under declared speed/yaw-rate bounds. Invalid/missing/algorithm-consumed references, unknown clocks/calibration and evaluated-track fitted alignment yield null error, never absolute field accuracy. Planar only, no interpolation or auto alignment; sensor covariance is distinct from comparison bounds.",
+      "metric_ids": [
+        "AE-S4-03-M01",
+        "AE-S4-03-M02",
+        "AE-S4-03-M03",
+        "AE-S4-03-M04",
+        "AE-S4-03-M05",
+        "AE-S4-03-M06",
+        "AE-S4-03-M07"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S4-04",
+      "stage": "S4",
+      "title": "真实接管、减速与回收过程",
+      "priority": "P0",
+      "question": "接管/退出后艇体实际怎样运动，而非软件状态怎样显示？",
+      "input_contract": "人工/安全事件、权限、输出、独立或声明来源的速度/深度/位置、回收视频和环境。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "接管延迟、实际减速/位移/深度变化、恢复/回收结果；不可靠部分保持null。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "现场核准动作与回收；不在水域自动制造危险失效。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“指定场地和工况下实际接管及处置结果。”；不能写“撤权必定停稳、上浮在任何场景都安全。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S4-04-F01",
+          "title": "接管事件—指令—真实运动响应",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "takeover",
+                "Takeover event"
+              ],
+              [
+                "command",
+                "Command (%)"
+              ],
+              [
+                "velocity",
+                "Synthetic motion (m/s)"
+              ],
+              [
+                "depth",
+                "Depth (m)"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S4-04-V01",
+          "title": "接管及回收连续视频",
+          "kind": "V"
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "takeover": "bool",
+        "command": "percent",
+        "velocity": "m/s",
+        "east": "m",
+        "depth": "m",
+        "feedback_kind": "enum"
+      },
+      "metric_definition": "M01=last east-first east after takeover; M02=last depth-first depth after takeover; M03=null for real stop without independent real motion feedback.",
+      "metric_ids": [
+        "AE-S4-04-M01",
+        "AE-S4-04-M02",
+        "AE-S4-04-M03"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S5-01",
+      "stage": "S5",
+      "title": "自主航点、直线与Zig-zag",
+      "priority": "P0",
+      "question": "新增自主层能否在无隐藏人工操控下执行目标路线？",
+      "input_contract": "任务版本、航点/目标路径、任务状态、实时设定值、实际或估计轨迹、授权、人工干预。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "完成结果、有效覆盖、横偏/航向误差(注明参照)、时间、干预次数、控制变化率。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "S4基础能力、原控制链和人工接管已核验。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“在当前环境和观测范围内执行自主导航任务。”；不能写“沿预设线航行等于基于海缆观测自主巡检。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S5-01-F01",
+          "title": "计划路线、执行航迹和阶段切换",
+          "kind": "F",
+          "recipe_columns": [
+            "east",
+            [
+              [
+                "north",
+                "Estimated route north (m)"
+              ],
+              [
+                "target_north",
+                "Planned route north (m)"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S5-01-F02",
+          "title": "误差、控制与自主状态时间线",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "cross_track",
+                "Declared-segment error (m)"
+              ],
+              [
+                "command",
+                "Command (%)"
+              ],
+              [
+                "state_code",
+                "Task state code"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S5-01-V01",
+          "title": "自主任务连续实拍",
+          "kind": "V"
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "east": "m",
+        "north": "m",
+        "segment": "count",
+        "target_east": "m",
+        "target_north": "m",
+        "state": "enum",
+        "intervention": "bool",
+        "command": "percent",
+        "frame": "enum"
+      },
+      "metric_definition": "M01=sqrt(mean((north-target_north)^2)) on ALL declared fixture Track samples including correction, using preassigned route segment; M02=intervention count; M03=null without completion event. Per-sample weighting, not absolute navigation accuracy.",
+      "metric_ids": [
+        "AE-S5-01-M01",
+        "AE-S5-01-M02",
+        "AE-S5-01-M03"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S5-02",
+      "stage": "S5",
+      "title": "系统能力与安全基线对照",
+      "priority": "P1",
+      "question": "新增自主层带来了什么能力，算法效果如何公平比较？",
+      "input_contract": "原艇/新增层配置、同一底层固件；若比较制导则锁定其余参数、路线/环境/速度、run配对和干预。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "系统能力矩阵；算法对照仅算匹配条件下的误差、平滑、时延和成功/失败分母。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "基线均安全；高风险消融仅仿真或隔离回放。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“新增能力及条件匹配的算法性能差异。”；不能写“把自动化能力提升直接写成控制算法创新；实艇关闭安全保护做消融。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S5-02-T01",
+          "title": "原系统—新增系统能力与责任对照",
+          "kind": "T"
+        },
+        {
+          "id": "AE-S5-02-F01",
+          "title": "匹配且安全基线的控制/跟踪结果",
+          "kind": "F",
+          "recipe_columns": [
+            "cycle_elapsed_s",
+            [
+              [
+                "route_sample_distance_m",
+                "Sampled planned-route distance (m)"
+              ],
+              [
+                "heading_command_rad",
+                "Heading command (rad)"
+              ]
+            ]
+          ]
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "attempt_id": "text",
+        "pair_id": "text",
+        "arm": "enum",
+        "canonical_attempt_id": "text",
+        "cycle_id": "count",
+        "cycle_elapsed_s": "s",
+        "profile_sha256": "sha256",
+        "route_sample_distance_m": "m",
+        "heading_command_rad": "rad",
+        "solve_start_ns": "ns_string",
+        "solve_end_ns": "ns_string",
+        "solve_clock_id": "text",
+        "solve_clock_verified": "bool",
+        "latency_kind": "enum",
+        "attempt_outcome": "enum",
+        "intervention_count": "count",
+        "state_x": "m",
+        "state_y": "m",
+        "state_heading": "rad",
+        "state_speed": "m/s",
+        "thrust_command": "model_input"
+      },
+      "metric_definition": "M01=matched safe autonomous pairs/ALL planned pairs; M02/M03=documented unassisted baseline/candidate successes/ALL matched planned attempts including failure/abort/invalid/missing; M04=candidate-baseline documented success fraction. M05/M06/M07=median signed paired candidate-baseline sampled-route RMSE m/heading-command rate RMS rad/s/declared host-kernel ms on each metric's complete unassisted windows; full-window failures included. M08=complete error+control+timing pairs/all matched pairs; M09=observed attempts/all planned attempts. Duplicate canonical copies retained but not independent repeats; mismatched/manual/unsafe comparisons excluded with reasons. T01 is frozen repository source capability/responsibility evidence, not firmware/device verification, algorithm innovation or field mission success.",
+      "metric_ids": [
+        "AE-S5-02-M01",
+        "AE-S5-02-M02",
+        "AE-S5-02-M03",
+        "AE-S5-02-M04",
+        "AE-S5-02-M05",
+        "AE-S5-02-M06",
+        "AE-S5-02-M07",
+        "AE-S5-02-M08",
+        "AE-S5-02-M09"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S5-03",
+      "stage": "S5",
+      "title": "任务暂停、恢复与状态切换",
+      "priority": "P0",
+      "question": "任务级异常处置能否解释行为和执行权限变化？",
+      "input_contract": "SEARCH/HOLD/TRACK等实际状态定义、切换原因、观测质量、授权、运动目标、反馈、人工确认。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "切换延迟/抖动、恢复时长、拒绝不合法恢复次数、失效期间行为。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "经批准的低风险场景；硬件保护独立保留。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“声明任务策略下状态与行动的联动。”；不能写“界面状态变化即实际安全恢复。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S5-03-F01",
+          "title": "质量—任务—授权—运动时间线",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "quality",
+                "Quality"
+              ],
+              [
+                "state_code",
+                "Task state code"
+              ],
+              [
+                "permission",
+                "Permission (fixture)"
+              ],
+              [
+                "command",
+                "Command (%)"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S5-03-T01",
+          "title": "恢复前提与实际处置结果",
+          "kind": "T"
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "quality": "fraction",
+        "state": "enum",
+        "permission": "bool",
+        "confirmation": "bool",
+        "command": "percent"
+      },
+      "metric_definition": "M01=count task-state transitions; M02=count(permission and no explicit confirmation). Fixture policy only.",
+      "metric_ids": [
+        "AE-S5-03-M01",
+        "AE-S5-03-M02"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S5-04",
+      "stage": "S5",
+      "title": "独立重复与失败运行汇总",
+      "priority": "P0",
+      "question": "结论是否来自可追溯的全部尝试，而非最好的一次？",
+      "input_contract": "所有尝试run_id、预设条件、成功/失败/中止原因、干预、代码参数版本、有效/排除规则。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "按run汇总的成功率、误差分布、时间、干预；样本数与适当不确定度。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "预先确定安全的重复方案；3次/5次仅规划建议非认证门槛。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“现有重复数和工况范围内的结果与离散性。”；不能写“3/3通过等于普遍可靠；隐藏失败运行。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S5-04-F01",
+          "title": "各次运行结果与离散性",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "outcome_code",
+                "Outcome code"
+              ],
+              [
+                "error",
+                "Declared error (m)"
+              ],
+              [
+                "interventions",
+                "Interventions"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S5-04-T01",
+          "title": "全部尝试及排除原因",
+          "kind": "T"
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "attempt_id": "text",
+        "outcome": "enum",
+        "configuration": "text",
+        "interventions": "count",
+        "error": "m"
+      },
+      "metric_definition": "M01=success / all unique attempt IDs including failure, abort and invalid; duplicate imports retained but not independent repeats; M02=distinct configuration count.",
+      "metric_ids": [
+        "AE-S5-04-M01",
+        "AE-S5-04-M02"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S6-01",
+      "stage": "S6",
+      "title": "受控磁采集、标定与留出数据",
+      "priority": "P1",
+      "question": "真实输入的单位、几何和适用标定是否可复核？",
+      "input_contract": "ADC原始计数/电压/三轴磁场、采样时钟、频率与源电流(可得)、几何/杆臂/时延、标定文件、独立训练/留出会话。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "饱和/掉样、噪声/拟合残差、参考误差、留出表现；以测试会话为拆分单位。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "安全隔离模拟源；不得接触运行高压海缆；几何参考明确。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“受控目标与相应标定条件下的采集/模型一致性。”；不能写“标定拟合好就证明真实三相海缆埋深准确。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S6-01-F01",
+          "title": "原始磁信号与受控几何记录",
+          "kind": "F",
+          "recipe_columns": [
+            "sample_time_s",
+            [
+              [
+                "voltage_x",
+                "Native voltage (V)"
+              ],
+              [
+                "calibrated_y_ut",
+                "Calibrated magnetic component (uT)"
+              ],
+              [
+                "source_current_a",
+                "Declared source current (A)"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S6-01-F02",
+          "title": "标定/留出残差与不确定度",
+          "kind": "F",
+          "recipe_columns": [
+            "sample_time_s",
+            [
+              [
+                "norm_residual_ut",
+                "Scalar norm residual (uT)"
+              ],
+              [
+                "vector_error_ut",
+                "Independent vector error (uT)"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S6-01-P01",
+          "title": "受控目标、传感器及参考装置",
+          "kind": "P"
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "acquisition_id": "text",
+        "canonical_acquisition_id": "text",
+        "split": "enum",
+        "sample_index": "count",
+        "sample_time_s": "s",
+        "sample_native_ns": "ns_string_or_null",
+        "acquisition_clock_id": "text_or_null",
+        "sample_time_role": "enum",
+        "instrument_profile_id": "text",
+        "scale_verified": "bool",
+        "reference_kind": "enum",
+        "reference_valid": "bool",
+        "reference_frame_verified": "bool",
+        "magnetic_source_id": "text",
+        "reference_source_id": "text",
+        "reference_independent": "bool",
+        "reference_used_for_fit": "bool",
+        "reference_clock_verified": "bool",
+        "geometry_verified": "bool",
+        "reference_bound_ut": "uT",
+        "source_current_a": "A",
+        "excitation_hz": "Hz",
+        "source_x_m": "m",
+        "source_y_m": "m",
+        "source_z_m": "m",
+        "sensor_x_m": "m",
+        "sensor_y_m": "m",
+        "sensor_z_m": "m",
+        "reference_delay_s": "s",
+        "counts_x": "count_or_null",
+        "counts_y": "count_or_null",
+        "counts_z": "count_or_null",
+        "voltage_x": "V",
+        "voltage_y": "V",
+        "voltage_z": "V",
+        "reference_x_ut": "uT",
+        "reference_y_ut": "uT",
+        "reference_z_ut": "uT"
+      },
+      "metric_definition": "M01=recorded/full declared sample coverage, not unknown hardware loss probability; M02=rail-code fraction among native-count observations or null if counts unavailable; M03=sample-weighted TRAIN norm RMS to independently declared scalar target. M04/M05=equal-session median norm/vector RMSE over complete independent-reference HOLDOUT sessions; M06=eligible holdout reference points/ALL planned holdout points; M07=complete holdout sessions meeting predeclared numeric vector gate/complete holdout sessions, not physical acceptance; M08=null total calibration/model uncertainty NOT_ESTIMATED; M09=complete eligible holdout sessions/ALL planned holdout sessions. Train-only sphere fit uses existing vendor code, rejects canonical/file aliases and point-random split. Unknown scale/version, saturation and reference validity are explicit gates. Norm fit cannot certify sign/orientation/AC response; ADC rounding is only one uncertainty component; profile NOT_SELECTED and field release false.",
+      "metric_ids": [
+        "AE-S6-01-M01",
+        "AE-S6-01-M02",
+        "AE-S6-01-M03",
+        "AE-S6-01-M04",
+        "AE-S6-01-M05",
+        "AE-S6-01-M06",
+        "AE-S6-01-M07",
+        "AE-S6-01-M08",
+        "AE-S6-01-M09"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S6-02",
+      "stage": "S6",
+      "title": "主动横切与几何分项输出",
+      "priority": "P1",
+      "question": "空间剖面能否支持中心、测宽和有条件的相对距离？",
+      "input_contract": "空间位置与姿态、三轴/复I-Q、背景处理、左右交点、模型/标定ID、各分项value/valid/reason/uncertainty。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "完整剖面比例、接受/拒绝及原因；独立真值存在时中心/W/相对垂距误差。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "可以先台架受控扫描；进入水域需已批准自主运动。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“指定结构/标定/导航条件下的几何输出及保守拒绝。”；不能写“一个置信度同时证明定位、绝对埋深和执行许可。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S6-02-F01",
+          "title": "空间剖面、背景、半高交点/模型拟合",
+          "kind": "F",
+          "recipe_columns": [
+            "x",
+            [
+              [
+                "envelope",
+                "Envelope (nT)"
+              ],
+              [
+                "half_level",
+                "Half-height (nT)"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S6-02-F02",
+          "title": "几何分项输出、许可及参考误差",
+          "kind": "F",
+          "recipe_columns": [
+            "x",
+            [
+              [
+                "center",
+                "Centre (m)"
+              ],
+              [
+                "width",
+                "FWHM (m)"
+              ],
+              [
+                "relative_z",
+                "Model-qualified relative z (m)"
+              ]
+            ]
+          ]
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "x": "m",
+        "envelope": "nT",
+        "leg": "text",
+        "position_valid": "bool",
+        "calibration_id": "text",
+        "model": "enum"
+      },
+      "metric_definition": "M01=background-corrected FWHM centre; M02=right crossing-left crossing in spatial m; M03=existing model-qualified shape_factor*W; M04=null without co-located seabed reference. Reject disjoint legs, spatial gaps, stale positions, wrong calibration/model and one-sided profiles.",
+      "metric_ids": [
+        "AE-S6-02-M01",
+        "AE-S6-02-M02",
+        "AE-S6-02-M03",
+        "AE-S6-02-M04"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S6-03",
+      "stage": "S6",
+      "title": "同次有限路线自主巡检",
+      "priority": "P1",
+      "question": "实际观测是否在同次运行中改变任务并驱动沿目标运动？",
+      "input_contract": "原始磁观测、估计与许可、任务切换、路径/设定值、PC104/STM32链、真实运动、独立目标线、人工干预。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "搜索/确认/接入时间、全核心Track横偏、覆盖率、完整任务结果；每环节证据覆盖。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "S5能力与目标条件；全部核心流同次采集。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“在声明目标/水域/参考条件下的有限自主巡检。”；不能写“把历史70m仿真指标写成本次实测；独立子链相加等于整艇验收。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S6-03-F01",
+          "title": "真实/估计目标、实际航迹与任务阶段",
+          "kind": "F",
+          "recipe_columns": {
+            "x": "pose_east_m",
+            "series": [
+              "pose_north_m"
+            ]
+          }
+        },
+        {
+          "id": "AE-S6-03-F02",
+          "title": "观测—授权—执行—横偏同时间轴",
+          "kind": "F",
+          "recipe_columns": {
+            "x": "time_s",
+            "series": [
+              "magnetic_nt",
+              "chain_complete",
+              "cross_track_m"
+            ]
+          }
+        },
+        {
+          "id": "AE-S6-03-V01",
+          "title": "同次巡检原始视频",
+          "kind": "V"
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "sample_id": "text",
+        "magnetic_nt": "nT",
+        "observed_offset_m": "m",
+        "detected": "bool",
+        "detection_score": "fraction",
+        "estimated_target_y_m": "m",
+        "observation_qualified": "bool",
+        "task_phase": "enum",
+        "geometry_allowed": "bool",
+        "autonomy_allowed": "bool",
+        "surge_setpoint_mps": "m/s",
+        "lateral_setpoint_mps": "m/s",
+        "guidance_origin": "enum",
+        "pose_east_m": "m",
+        "pose_north_m": "m",
+        "motion_kind": "enum",
+        "reference_y_m": "m",
+        "reference_valid": "bool",
+        "reference_independent": "bool",
+        "reference_source_id": "text",
+        "reference_kind": "enum",
+        "frame": "enum",
+        "intervention": "bool",
+        "mission_result": "enum",
+        "chain": "eight_explicit_layer_records"
+      },
+      "metric_definition": "M01 sampled search-to-confirm; M02 ordered confirm-to-track; M03 complete model-record motion onset (not physical latency); M04 complete frozen-core target RMSE; M05 complete chain TRACK samples/ALL planned core samples; M06 sample-occupied within-corridor line cells/ALL declared cells; M07 full numeric trace/model outcome only; M08 eligible associated layers/ALL 8*planned samples; M09 recorded/ALL planned samples; M10 marked intervention samples (not independent events); M11 null physical inspection NOT_RUN. Exact formulas and exclusions: inspection_route.py and INSPECTION_ROUTE.md.",
+      "metric_ids": [
+        "AE-S6-03-M01",
+        "AE-S6-03-M02",
+        "AE-S6-03-M03",
+        "AE-S6-03-M04",
+        "AE-S6-03-M05",
+        "AE-S6-03-M06",
+        "AE-S6-03-M07",
+        "AE-S6-03-M08",
+        "AE-S6-03-M09",
+        "AE-S6-03-M10",
+        "AE-S6-03-M11"
+      ],
+      "implementation_scope": "OFFLINE_SAME_SESSION_NUMERIC_TRACE_ONLY"
+    },
+    {
+      "id": "AE-S6-04",
+      "stage": "S6",
+      "title": "无源、低质量、丢失与重捕",
+      "priority": "P1",
+      "question": "在不可靠观测下是否拒绝错误跟踪并按安全策略处置？",
+      "input_contract": "源状态或独立目标标签、检测/质量、身份/几何许可、任务状态、实际动作、恢复原因。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "M01 target-absent anomaly detections; M02/M03 labelled geometric acceptance/rejection with full fixed-window denominators and missing-data bounds; M04 complete labelled restoration after observed withdrawal; M05 recovery/one full planned attempt with ineligible null; M06 all382 record coverage; M07 physical null; M08 all40 qualified-label coverage; M09 observed locked-zero guidance/all declared invalid-input samples. Actual formulas and exclusions in ledger.py and DEGRADATION.md. Field thresholds UNSET.",
+      "hardware_preconditions": "源变化或退化由人工安全方案控制。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“已测试退化条件下的拒绝和恢复行为。”；不能写“未标注数据算漏检率；实艇关闭保护追求对照。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S6-04-F01",
+          "title": "源/质量变化与任务、动作时间线",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            "magnetic_nt",
+            "target_present",
+            "target_trackable",
+            "detected",
+            "lateral_valid",
+            "phase_code",
+            "guidance_speed_mps"
+          ],
+          "recipe": "full_v2_degradation"
+        },
+        {
+          "id": "AE-S6-04-T01",
+          "title": "无源及退化条件的任务结果",
+          "kind": "T"
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "sample_id": "text",
+        "capture_session_id": "text",
+        "window_id": "enum",
+        "target_present": "bool",
+        "target_trackable": "bool",
+        "magnetic_nt": "nT",
+        "magnetic_time_s": "s",
+        "navigation_sigma_m": "m",
+        "detected": "bool",
+        "detection_score": "fraction",
+        "output_mode": "enum",
+        "lateral_valid": "bool",
+        "guidance_speed_mps": "m/s",
+        "guidance_heading_deg": "deg",
+        "safe_lock": "bool",
+        "continuity_reason": "text",
+        "input_payload": "json",
+        "output_payload": "json",
+        "guidance_payload": "json",
+        "input_sha256": "sha256",
+        "output_sha256": "sha256",
+        "physical_feedback": "m/s"
+      },
+      "metric_definition": "Full original pure v2 step_with_guidance executes scripted navigation/magnetic inputs, never labels. M01=anomaly detections during independently labelled named-target absence (not an onboard identity-classifier false-positive claim); M02=geometric TRACK+lateral_valid while annotated untrackable/all fixed untrackable evaluation points; M03=geometric rejection/all fixed trackable evaluation points. Rates use predeclared baseline/degradation/post-recovery windows, withhold exact ratios on missing/unknown native output, retain full denominators and observed bounds. Unknown or algorithm-derived labels withhold rates. M04=first observed recovered geometry time minus planned restoration start, only after initial Track, observed withdrawal during degradation and complete labelled restoration scan; M05=recovered/one full planned recovery attempt, ineligible remains explicit null with denominator=1. M06=recorded/all382 planned samples; M07=null independent physical recovery; M08=qualified labels/all40 planned evaluation samples; M09=locked zero computed-guidance output/all predeclared invalid-input stimulus samples, not a safety-release rate. T01 retains all five planned windows, missing records, modes/reasons and negative results. Cached geometry is not named-target identity, command application or actual motion; thresholds field UNSET.",
+      "metric_ids": [
+        "AE-S6-04-M01",
+        "AE-S6-04-M02",
+        "AE-S6-04-M03",
+        "AE-S6-04-M04",
+        "AE-S6-04-M05",
+        "AE-S6-04-M06",
+        "AE-S6-04-M07",
+        "AE-S6-04-M08",
+        "AE-S6-04-M09"
+      ],
+      "implementation_scope": "EXECUTED_FULL_PURE_V2_API_SCRIPTED_NAVIGATION_ONLY"
+    },
+    {
+      "id": "AE-S6-05",
+      "stage": "S6",
+      "title": "声学/海床参考与绝对量许可",
+      "priority": "P1",
+      "question": "相对磁几何在海床参考接入、更新或撤回后应发布哪些绝对量？",
+      "input_contract": "原声学/测高数据(若有)、同地点/原点/时间参考、标定、相对垂距、轴深、外半径、覆盖厚度及分项许可。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "参考可用率/时效、发布/撤回一致性；有独立埋深真值才算绝对量误差。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "实际声学/高度参考按设备核实；未接入时软件准备不受阻。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“可用参考条件下的分项发布及撤回逻辑；有真实声学时再陈述相应实测。”；不能写“没有声学输入却写真实声磁融合；把相对距离叫绝对埋深。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S6-05-F01",
+          "title": "相对垂距—海床参考—轴深/覆盖厚度分项时间线",
+          "kind": "F",
+          "recipe_columns": [
+            "time_s",
+            [
+              [
+                "relative_z",
+                "Relative z (m)"
+              ],
+              [
+                "height",
+                "Same-origin height (m)"
+              ],
+              [
+                "axis_depth",
+                "Axis depth (m)"
+              ],
+              [
+                "cover",
+                "Cover thickness (m)"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "AE-S6-05-T01",
+          "title": "每个几何量的成立条件和缺项",
+          "kind": "T"
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {
+        "relative_z": "m",
+        "relative_valid": "bool",
+        "height": "m",
+        "reference_fresh": "bool",
+        "same_origin": "bool",
+        "radius": "m"
+      },
+      "metric_definition": "M01=valid same-origin fresh-reference axis-depth rows / all rows; axis=z_rel-height. M02=valid cover rows / all, cover=axis-radius; absent radius withdraws cover only. M03=null without independent burial truth.",
+      "metric_ids": [
+        "AE-S6-05-M01",
+        "AE-S6-05-M02",
+        "AE-S6-05-M03"
+      ],
+      "implementation_scope": "OFFLINE_RECIPE"
+    },
+    {
+      "id": "AE-S6-06",
+      "stage": "S6",
+      "title": "关键方法对照与重复性归因",
+      "priority": "P2",
+      "question": "哪些已有方法机制获得了独立数据支持，而非仅可运行？",
+      "input_contract": "冻结的算法/参数版本、相同输入的回放对照或匹配水试、独立会话留出、所有失败与拒绝。每个逻辑字段还须在此卡或对应映射表补充实际文件/topic/API、单位、是否原生测量、采样率、缺失语义及源码/文档依据；现阶段不得猜测。",
+      "metric_plan": "按预注册主指标比较误差/有效率/平滑/时序；效果量与独立run数；不选择性报告。具体M编号、公式、分母、窗口和输入有效条件由Codex按执行书第8节逐项登记。阈值默认UNSET；仅描述性指标不强加通过门槛。",
+      "hardware_preconditions": "危险消融只离线；当前仅预建对照入口，不扩研究问题。 未满足时保持相关实测项NOT_RUN，软件离线工作继续。",
+      "claim_boundary": "可支持“相应验证环境中的机制差异和适用边界。”；不能写“真实回放当真实闭环；无控制配对仍宣称因果改善。”。若输入只有synthetic，以上实物结论均不成立，只能报告软件测试结果。",
+      "assets": [
+        {
+          "id": "AE-S6-06-F01",
+          "title": "已有方法与安全基线的配对结果",
+          "kind": "F",
+          "recipe_columns": null
+        },
+        {
+          "id": "AE-S6-06-T01",
+          "title": "收益、代价、失效边界与证据等级",
+          "kind": "T"
+        }
+      ],
+      "legacy_alias": [],
+      "threshold_status": "UNSET",
+      "common_fields": [
+        "run_id",
+        "session_id",
+        "source_id",
+        "host_id",
+        "boot_id",
+        "clock_id",
+        "record_id",
+        "source_seq",
+        "source_stamp_ns",
+        "receive_monotonic_ns",
+        "receive_utc_ns",
+        "timestamp_kind",
+        "value_valid",
+        "missing_reason",
+        "source_file",
+        "source_offset",
+        "source_kind"
+      ],
+      "field_contract": {},
+      "metric_definition": "BLOCKED_CODE; preserve experiment plan, no fabricated numeric definition",
+      "metric_ids": [],
+      "implementation_scope": "BLOCKED_CODE"
+    }
+  ],
+  "contract_revision": "1.9.0"
+}

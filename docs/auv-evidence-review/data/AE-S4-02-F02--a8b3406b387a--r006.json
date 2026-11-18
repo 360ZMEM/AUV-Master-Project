@@ -1,0 +1,70 @@
+{
+  "figure_id": "AE-S4-02-F02",
+  "experiment_id": "AE-S4-02",
+  "run_id": "AE-S4-02__20261024T073415335711Z__a8b3406b387a",
+  "session_id": "AES__20261024T073415335875Z__a608937b81bb",
+  "source_kind": "SYNTHETIC",
+  "processing_mode": "DIRECT",
+  "source_hashes": {
+    "raw/records.jsonl": "5daeaf95827a32762cd37caae68f41f5f482fb1ac0d0ecb5d34b89c945b6bd9e",
+    "derived/r002/normalized.jsonl": "9cb9cb82f355b4b705fa33acdd8d3651f3eb7d87df05ce9f05fdbe68a159d6f9",
+    "derived/r002/metrics.json": "cc6f17b94d89af4f99ea5e04ff12a88baddbe067d99fbaece2c9e646910db393"
+  },
+  "columns": [
+    "east",
+    "north"
+  ],
+  "time_window_ns": [
+    "0",
+    "7000000000"
+  ],
+  "analysis_revision": "r002",
+  "script": "tools/auv_evidence/pipeline.py",
+  "script_sha256": "c47905786b3ec6a2eca2fa940ed5c6916b42643ddaf045adeab218fbef9d2657",
+  "parameters": {
+    "scenario": "default",
+    "seed": 42,
+    "sample_rate_hz": 1,
+    "threshold_source": "fixture-only analytic example; field thresholds UNSET"
+  },
+  "command": [
+    "tools/auv_evidence/ae.py",
+    "plot",
+    "--run",
+    "AE-S4-02__20261024T073415335711Z__a8b3406b387a",
+    "--figure",
+    "AE-S4-02-F02"
+  ],
+  "units": {
+    "heading": "rad",
+    "target_heading": "rad",
+    "velocity": "m/s",
+    "depth": "m",
+    "target_depth": "m",
+    "east": "m",
+    "north": "m",
+    "frame": "enum",
+    "reference_kind": "enum"
+  },
+  "coordinate_frame": "per normalized records; UNVERIFIED otherwise",
+  "exclusion": "none; failed common validation prevents plotting",
+  "reference": "fixture-only; never independent real reference",
+  "allowed_claim": "software analytic fixture workflow only",
+  "missing": [
+    "real data",
+    "target platform",
+    "human safety review"
+  ],
+  "render_check": {
+    "text_outside_canvas": [
+      "−1",
+      "8"
+    ],
+    "size_px": [
+      1000,
+      300
+    ]
+  },
+  "artifact_status": "NEEDS_REVIEW",
+  "human_visual_review": "NOT_RUN"
+}

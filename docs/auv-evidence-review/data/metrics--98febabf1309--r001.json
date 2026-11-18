@@ -1,0 +1,93 @@
+{
+  "AE-S6-01-M01": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 912,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "scope": "recorded/declaration coverage; not unknown hardware loss probability"
+  },
+  "AE-S6-01-M02": {
+    "value": 0.0,
+    "unit": "fraction",
+    "denominator": 912,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_samples": 912
+  },
+  "AE-S6-01-M03": {
+    "value": 1.744281101647712e-05,
+    "unit": "uT",
+    "denominator": 256,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "scope": "sample-weighted train residual; not independent trial count"
+  },
+  "AE-S6-01-M04": {
+    "value": 1.826573407033043e-05,
+    "unit": "uT",
+    "denominator": 3,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "all_planned_holdout_sessions": 3,
+    "weighting": "equal-session median"
+  },
+  "AE-S6-01-M05": {
+    "value": 3.128752745997957e-05,
+    "unit": "uT",
+    "denominator": 3,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "all_planned_holdout_sessions": 3,
+    "weighting": "equal-session median"
+  },
+  "AE-S6-01-M06": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 656,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "eligible_reference_samples": 656
+  },
+  "AE-S6-01-M07": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 3,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "scope": "predeclared numerical reference consistency gate; not device acceptance"
+  },
+  "AE-S6-01-M08": {
+    "value": null,
+    "unit": "uT",
+    "denominator": 0,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "CALIBRATION_PARAMETER_AND_MODEL_UNCERTAINTY_NOT_ESTIMATED",
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S6-01-M09": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 3,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "complete_holdout_sessions": 3
+  }
+}

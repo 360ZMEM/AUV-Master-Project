@@ -1,0 +1,30 @@
+{
+  "AE-S0-02-M01": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 3037,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "scope": "selected-topic decoding coverage, NOT PC104 binary/network validation"
+  },
+  "AE-S0-02-M02": {
+    "value": 0,
+    "unit": "count",
+    "denominator": 3037,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S0-02-M03": {
+    "value": null,
+    "unit": "fraction",
+    "denominator": 3037,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_VERIFIED_SENDER_SEQUENCE_OR_COUNT",
+    "threshold": null,
+    "threshold_status": "UNSET"
+  }
+}

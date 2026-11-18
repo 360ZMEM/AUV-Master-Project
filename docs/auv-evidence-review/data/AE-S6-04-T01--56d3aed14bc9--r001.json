@@ -1,0 +1,29 @@
+{
+  "asset_id": "AE-S6-04-T01",
+  "source_kind": "SYNTHETIC",
+  "title": "无源及退化条件的任务结果",
+  "run_id": "AE-S6-04__20261103T155304267444Z__56d3aed14bc9",
+  "session_id": "AES__20261103T155304267512Z__bd9e44c5b283",
+  "raw_sha256": "f64c626ebc8f84053cda2dac342a74dae2c084809410d667b5169b748a05fbd2",
+  "columns": [
+    "window_id",
+    "start_s",
+    "end_s",
+    "planned",
+    "recorded",
+    "missing",
+    "label_scope",
+    "known_trackable",
+    "known_untrackable",
+    "geometric_track_accepts",
+    "accepts_when_untrackable",
+    "locked_zero_guidance",
+    "modes",
+    "reasons",
+    "physical_actions",
+    "independent_physical_trials"
+  ],
+  "artifact_status": "GENERATED",
+  "limitation": "full planned-window synthetic v2 API outcomes; unknown and negative cases retained; no target identity classifier, actual motion or field acceptance",
+  "table_evidence_kind": "EXECUTED_V2_WINDOW_OUTCOMES_NOT_PHYSICAL"
+}

@@ -1,0 +1,112 @@
+{
+  "AE-S1-02-M01": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 3146,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S1-02-M02": {
+    "value": null,
+    "unit": "s",
+    "denominator": 0,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_ELIGIBLE_OBSERVED_RESPONSE",
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_trials": 26,
+    "per_trial": "trial_results.json; sampled threshold brackets, mapping bounds and missing attempts retained"
+  },
+  "AE-S1-02-M03": {
+    "value": null,
+    "unit": "s",
+    "denominator": 0,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_ELIGIBLE_OBSERVED_RESPONSE",
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_trials": 26,
+    "per_trial": "trial_results.json; sampled threshold brackets, mapping bounds and missing attempts retained"
+  },
+  "AE-S1-02-M04": {
+    "value": null,
+    "unit": "s",
+    "denominator": 0,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_ELIGIBLE_OBSERVED_RESPONSE",
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_trials": 26,
+    "per_trial": "trial_results.json; sampled threshold brackets, mapping bounds and missing attempts retained"
+  },
+  "AE-S1-02-M05": {
+    "value": null,
+    "unit": "percent",
+    "denominator": 6,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_BRACKETED_RESPONSE_ONSET",
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_trials": 26
+  },
+  "AE-S1-02-M06": {
+    "value": null,
+    "unit": "percent",
+    "denominator": 6,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_BRACKETED_RESPONSE_ONSET",
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_trials": 26
+  },
+  "AE-S1-02-M07": {
+    "value": null,
+    "unit": "fraction",
+    "denominator": 0,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_MATCHED_BIDIRECTIONAL_PLATEAUS",
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "pairs": [],
+    "excluded_pairs": [
+      {
+        "amplitude_percent": 2,
+        "reason": "INELIGIBLE_OR_MISSING_PLANNED_TRIAL"
+      },
+      {
+        "amplitude_percent": 4,
+        "reason": "INELIGIBLE_OR_MISSING_PLANNED_TRIAL"
+      },
+      {
+        "amplitude_percent": 6,
+        "reason": "INELIGIBLE_OR_MISSING_PLANNED_TRIAL"
+      },
+      {
+        "amplitude_percent": 10,
+        "reason": "INELIGIBLE_OR_MISSING_PLANNED_TRIAL"
+      },
+      {
+        "amplitude_percent": 20,
+        "reason": "INELIGIBLE_OR_MISSING_PLANNED_TRIAL"
+      },
+      {
+        "amplitude_percent": 40,
+        "reason": "INELIGIBLE_OR_MISSING_PLANNED_TRIAL"
+      }
+    ],
+    "definition": "all planned replicas eligible on both signs; equal-weight amplitude pairs, positive-minus-negative over their mean"
+  },
+  "AE-S1-02-M08": {
+    "value": 0.0,
+    "unit": "fraction",
+    "denominator": 26,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "eligible_trials": 0,
+    "definition": "eligible stable independent-feedback trials / ALL declared trials"
+  }
+}

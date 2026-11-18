@@ -1,0 +1,20 @@
+{
+  "AE-S1-01-M01": {
+    "value": 0,
+    "unit": "count",
+    "denominator": 2,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S1-01-M02": {
+    "value": 1,
+    "unit": "count",
+    "denominator": 2,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  }
+}

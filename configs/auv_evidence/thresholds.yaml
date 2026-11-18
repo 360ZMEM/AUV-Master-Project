@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "field_acceptance": {
+    "stale_detection_ms": {"value": null, "unit": "ms", "source": "UNSET", "reviewer": null},
+    "revocation_ms": {"value": null, "unit": "ms", "source": "UNSET", "reviewer": null},
+    "physical_stop_ms": {"value": null, "unit": "ms", "source": "UNSET", "reviewer": null},
+    "temperature_c": {"value": null, "unit": "degC", "source": "UNSET", "reviewer": null},
+    "voltage_v": {"value": null, "unit": "V", "source": "UNSET", "reviewer": null}
+  },
+  "observed_software_configuration": {
+    "source": "brain_linux/config/params.protocol_udp_arbiter.yaml:bridge.arbiter",
+    "not_a_field_acceptance_standard": true,
+    "mpc_timeout_s": 0.5,
+    "guard_max_uplink_age_ms": 200.0,
+    "control_rate_hz": 20.0
+  }
+}

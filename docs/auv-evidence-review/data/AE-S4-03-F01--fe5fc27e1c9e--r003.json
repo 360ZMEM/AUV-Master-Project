@@ -1,0 +1,596 @@
+{
+  "figure_id": "AE-S4-03-F01",
+  "experiment_id": "AE-S4-03",
+  "run_id": "AE-S4-03__20261111T064425221547Z__fe5fc27e1c9e",
+  "session_id": "AES__20261111T064425221617Z__11a94526fa79",
+  "source_kind": "SYNTHETIC",
+  "processing_mode": "DIRECT",
+  "source_hashes": {
+    "raw/records.jsonl": "54bf5a74e8dfa6391e05e7d3b7a4a38b64c220c834fc5fc72a92383f318ceb33",
+    "derived/r003/normalized.jsonl": "ffc69c92601f407558ca8e834b7f4ebeb845218f57724b16697e1625c850fb6e",
+    "derived/r003/metrics.json": "8f8451f39e89d40acb507c70ec1ae7f5ec386555e80107ebf42db08340797b8b"
+  },
+  "columns": [
+    "nav_body_frame",
+    "nav_east",
+    "nav_frame",
+    "nav_north",
+    "nav_origin_id",
+    "nav_source_id",
+    "nav_up",
+    "nav_valid",
+    "navigation_clock_id",
+    "navigation_native_boot_id",
+    "navigation_native_clock_id",
+    "navigation_native_stamp_ns",
+    "reference_body_east",
+    "reference_body_north",
+    "reference_body_up",
+    "sample_id",
+    "time_s"
+  ],
+  "time_window_ns": [
+    "0",
+    "6000000000"
+  ],
+  "time_window_coordinate": "normalized t_ns; native source/receive stamps remain separate raw fields",
+  "analysis_revision": "r003",
+  "script": "tools/auv_evidence/pipeline.py",
+  "script_sha256": "ea909e815839801fbd60d8eeb67d473fa13010b60a41f408d7e413dfe9774d22",
+  "export_formats": [
+    "pdf",
+    "png"
+  ],
+  "export_dpi": 600,
+  "parameters": {
+    "scenario": "spatial_no_reference",
+    "seed": 42,
+    "scope": "SPATIAL_BODY_ORIGIN_ENU_POSITION_AND_ATTITUDE",
+    "evaluation_window_s": [
+      0.0,
+      6.0
+    ],
+    "planned_samples": [
+      {
+        "sample_id": "0",
+        "time_s": 0.0
+      },
+      {
+        "sample_id": "1",
+        "time_s": 1.0
+      },
+      {
+        "sample_id": "2",
+        "time_s": 2.0
+      },
+      {
+        "sample_id": "3",
+        "time_s": 3.0
+      },
+      {
+        "sample_id": "4",
+        "time_s": 4.0
+      },
+      {
+        "sample_id": "5",
+        "time_s": 5.0
+      },
+      {
+        "sample_id": "6",
+        "time_s": 6.0
+      }
+    ],
+    "maximum_adjacent_gap_s": 1.01,
+    "maximum_association_s": 0.05,
+    "maximum_clock_bound_s": 0.01,
+    "maximum_position_bound_m": 1.0,
+    "maximum_heading_bound_rad": 0.2,
+    "speed_bound_mps": 2.0,
+    "navigation_origin_ns": "1700000000000000001",
+    "clock_mapping_id": "fixture_exact_map",
+    "evaluation_clock_id": "fixture_monotonic",
+    "reference_clock_map": {
+      "device_origin_ns": "1800000000000000001",
+      "reference_origin_ns": "1700000000000000001",
+      "slope": 1.0,
+      "relative_intercept_ns": 0.0,
+      "pair_error_bound_ns": 0.0,
+      "residual_max_ns": 0.0,
+      "observed_interval_ns": [
+        "1800000000000000001",
+        "1800000006050000001"
+      ],
+      "clock_id": "fixture_reference_clock",
+      "boot_id": "fixture_reference_boot",
+      "bound_scope": "numeric exact mapping within frozen observed interval; not real synchronization",
+      "reference_clock_id": "fixture_navigation_native_clock",
+      "reference_boot_id": "fixture_navigation_native_boot"
+    },
+    "transform": {
+      "id": "NUMERIC_FIXTURE_CALIBRATION",
+      "verified": true,
+      "from_frame": "FIXTURE_REFERENCE_LOCAL",
+      "to_frame": "ENU",
+      "translation_m": [
+        10.0,
+        -3.0,
+        4.0
+      ],
+      "lever_body_m": [
+        1.0,
+        0.2,
+        -0.3
+      ],
+      "position_bound_m": 0.02,
+      "fit_scope": "SEPARATE_CALIBRATION",
+      "calibration_window_s": [
+        -20.0,
+        -10.0
+      ],
+      "provenance_id": "NUMERIC_FIXTURE_NOT_REAL_DEVICE_CALIBRATION",
+      "world_from_reference_R": [
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "sensor_from_body_R": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "orientation_bound_rad": 0.005,
+      "lever_bound_m": 0.003,
+      "sensor_frame": "FIXTURE_SENSOR"
+    },
+    "threshold_source": "synthetic association/quality gates only; field acceptance UNSET",
+    "adapter": "spatial_independent_reference_v1",
+    "maximum_orientation_bound_rad": 0.2,
+    "angular_rate_bound_radps": 0.5,
+    "minimum_yaw_projection": 0.05,
+    "navigation_origin_id": "NUMERIC_FIXTURE_ENU_ORIGIN",
+    "body_frame": "BODY_FLU",
+    "native_clock_binding_version": 1,
+    "navigation_native_clock_id": "fixture_navigation_native_clock",
+    "navigation_native_boot_id": "fixture_navigation_native_boot"
+  },
+  "command": [
+    "/home/zmem063/auv_console_python/AUV-Master-Project/tools/auv_evidence/ae.py",
+    "plot",
+    "--run",
+    "AE-S4-03__20261111T064425221547Z__fe5fc27e1c9e",
+    "--figure",
+    "AE-S4-03-F01"
+  ],
+  "units": {
+    "sample_id": "text",
+    "nav_east": "m",
+    "nav_north": "m",
+    "nav_up": "m",
+    "nav_valid": "bool",
+    "nav_orientation_valid": "bool",
+    "nav_R_nb": "matrix_body_FLU_to_ENU",
+    "nav_source_id": "text",
+    "nav_frame": "enum",
+    "nav_origin_id": "text",
+    "nav_body_frame": "enum",
+    "reference_x": "m",
+    "reference_y": "m",
+    "reference_z": "m",
+    "reference_R_ls": "matrix_sensor_to_local",
+    "reference_valid": "bool",
+    "reference_kind": "enum",
+    "reference_source_id": "text",
+    "reference_independent": "bool",
+    "reference_used_by_navigation": "bool",
+    "reference_frame": "enum",
+    "reference_sensor_frame": "text",
+    "reference_quality": "enum",
+    "reference_covariance_local_m2": "symmetric_3x3_m2",
+    "reference_position_bound_m": "m",
+    "reference_orientation_bound_rad": "rad",
+    "reference_time_s": "s",
+    "clock_mapping_verified": "bool",
+    "clock_mapping_id": "text",
+    "clock_mapping_bound_s": "s",
+    "reference_mapped_clock_id": "text",
+    "navigation_clock_id": "text",
+    "reference_native_stamp_ns": "ns_string",
+    "navigation_native_stamp_ns": "ns_string",
+    "reference_native_clock_id": "text",
+    "reference_native_boot_id": "text",
+    "navigation_native_clock_id": "text",
+    "navigation_native_boot_id": "text",
+    "reference_body_east": "m",
+    "reference_body_north": "m",
+    "reference_body_up": "m",
+    "position_error_3d_m": "m",
+    "reference_comparison_bound_m": "m",
+    "orientation_error_rad": "rad",
+    "orientation_comparison_bound_rad": "rad",
+    "heading_error_rad": "rad",
+    "heading_comparison_bound_rad": "rad",
+    "eligible": "bool",
+    "orientation_eligible": "bool",
+    "heading_eligible": "bool",
+    "time_s": "s"
+  },
+  "coordinate_frame": "per normalized records; UNVERIFIED otherwise",
+  "exclusion": "scientific validity and outcome gates in selection_and_exclusions; failed common validation prevents plotting",
+  "reference": "fixture-only; never independent real reference",
+  "allowed_claim": "software analytic fixture workflow only",
+  "missing": [
+    "real data",
+    "target platform",
+    "human safety review"
+  ],
+  "render_check": {
+    "text_outside_canvas": [],
+    "ignored_off_axis_tick_labels": [
+      "-2",
+      "8",
+      "0.0",
+      "4.0",
+      "-1",
+      "7",
+      "-3.6",
+      "-2.0"
+    ],
+    "size_px": [
+      4080,
+      4020
+    ]
+  },
+  "environment": {
+    "captured_utc": "2026-11-11T07:44:01.210869+00:00",
+    "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.35",
+    "architecture": "x86_64",
+    "python": "3.10.19 (main, Oct 21 2025, 16:43:05) [GCC 11.2.0]",
+    "dependencies": {
+      "numpy": "1.24.4",
+      "scipy": "1.15.3",
+      "matplotlib": "3.10.9",
+      "pytest": "7.4.3",
+      "PyYAML": "6.0.3",
+      "Pillow": "9.5.0",
+      "mcap": "1.4.0",
+      "mcap-ros2-support": "0.5.7",
+      "rosbags": "0.10.11",
+      "lz4": "4.3.3",
+      "casadi": "3.7.2",
+      "py_trees": "2.4.0"
+    },
+    "head": {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "cf006843306ac4595030cbd9dc4ccb88cfec0f7d\n",
+      "stderr": ""
+    },
+    "status": {
+      "command": [
+        "git",
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "exit_code": 0,
+      "stdout": "## governance/knowledge-safety-20261103\n M .gitignore\n M docs/INDEX.md\n M docs/thesis/WRITING_AND_FIGURE_RULES.md\n M docs/thesis/figures/architecture/auv_system_verification_deployment_ladder.pdf\n M docs/thesis/figures/architecture/auv_v2_behavior_tree_illustration.drawio\n M docs/thesis/figures/architecture/auv_v2_behavior_tree_illustration.pdf\n M docs/thesis/figures/architecture/auv_v2_mission_state_machine.drawio\n M docs/thesis/figures/architecture/auv_v2_mission_state_machine.pdf\n M docs/thesis/figures/architecture/auv_v2_mission_state_machine.png\n M docs/thesis/figures/architecture/cable_acoustic_magnetic_perception_pipeline.pdf\n M docs/thesis/figures/architecture/cable_acoustic_magnetic_perception_pipeline.png\n M docs/thesis/figures/architecture/cable_active_crossing_observability.pdf\n M docs/thesis/figures/architecture/cable_active_crossing_observability.png\n M docs/thesis/figures/architecture/generate_architecture_diagrams.py\n M docs/thesis/figures/experiments/state_estimation/_SOURCE.md\n M docs/thesis/figures/system/auv_console_operator_interface.png\n D docs_new/01_getting_started/.gitkeep\n D docs_new/01_getting_started/01_project_intro.md\n D docs_new/01_getting_started/02_quick_install.md\n D docs_new/01_getting_started/03_first_run.md\n D docs_new/01_getting_started/04_faq.md\n D docs_new/02_architecture/.gitkeep\n D docs_new/02_architecture/01_system_architecture.md\n D docs_new/02_architecture/02_pvs_architecture.md\n D docs_new/03_core_concepts/.gitkeep\n D docs_new/03_core_concepts/03_message_contract.md\n D docs_new/03_core_concepts/04_mock_amd.md\n D docs_new/04_development/.gitkeep\n D docs_new/04_development/03_modification_guide.md\n D docs_new/04_development/04_testing_guide.md\n D docs_new/05_operations/.gitkeep\n D docs_new/05_operations/01_mode_switching.md\n D docs_new/05_operations/02_control_debugging.md\n D docs_new/05_operations/05_log_analysis.md\n D docs_new/05_operations/06_protocol_logging_examples.md\n D docs_new/05_operations/07_raw_format_guide.md\n D docs_new/05_operations/08_mock_amd_guide.md\n D docs_new/05_operations/09_mock_amd_protocol.md\n D docs_new/06_reference/.gitkeep\n D docs_new/06_reference/02_configuration_reference.md\n D docs_new/06_reference/03_command_reference.md\n D docs_new/06_reference/04_legacy_docs.md\n D docs_new/06_reference/05_protocol_parameters_usage.md\n D docs_new/07_development/01_coordinate_polarity_truth_table.md\n D docs_new/07_development/02_hal_calibration_sop.md\n D docs_new/07_development/03_dynamics_and_trim.md\n D docs_new/07_development/04_perception_integrity.md\n D docs_new/07_development/05_arbiter_and_guard.md\n D docs_new/07_development/06_field_debugging_toolkit.md\n D docs_new/QUICK_REFERENCE.md\n D docs_new/README.md\n D docs_new/casadi_install_guide.md\n D docs_new/mpc_implementation_guide.md\n D docs_new/pid_tuning_guide.md\n M thuthesis/auv-middle-defense-single.tex\n M thuthesis/auv-thesis-single.tex\n M thuthesis/auv-thesis.tex\n M thuthesis/build/auv-thesis-single/auv-thesis-single.pdf\n M thuthesis/build/auv-thesis/auv-thesis.pdf\n M thuthesis/build/middle-main/auv-middle-defense-main.pdf\n M thuthesis/build/middle-school-single/auv-middle-defense-single.pdf\n M thuthesis/build/middle-school/auv-middle-defense-school.pdf\n M thuthesis/data/auv-abstract.tex\n M thuthesis/data/auv-appendix-a.tex\n M thuthesis/data/auv-chap01.tex\n M thuthesis/data/auv-chap02.tex\n M thuthesis/data/auv-chap03.tex\n M thuthesis/data/auv-chap04.tex\n M thuthesis/data/auv-chap05.tex\n M thuthesis/data/auv-chap06.tex\n M thuthesis/data/auv-denotation.tex\n M thuthesis/middle/chap01-background.tex\n M thuthesis/middle/chap02-design.tex\n M thuthesis/middle/chap03-magnetic.tex\n M thuthesis/middle/chap04-systems.tex\n M tools/README.md\n?? AUV-EVID-S0S6.md\n?? AUV-EVID-S0S6_CODEX_PROMPT.md\n?? AUV-EVID-S0S6_OUTPUT.md\n?? AUV-EVID-S0S6_PLAN.md\n?? \"Codex_auv_bib\\346\\255\\243\\346\\226\\207\\346\\224\\266\\345\\217\\243_20261023.md\"\n?? auv_cable_depth_validation_codex.md\n?? configs/\n?? docs/thesis/figures/architecture/.$auv_v2_behavior_tree_illustration.drawio.bkp\n?? docs/thesis/figures/architecture/auv_fig42_check.png\n?? docs/thesis/figures/architecture/auv_v2_behavior_tree_illustration.drawio.pdf\n?? docs/thesis/figures/experiments/fwhm_v2/ch05_corridor_hold_budget.pdf\n?? docs/thesis/figures/experiments/fwhm_v2/ch05_corridor_hold_budget_SOURCE.md\n?? docs/thesis/figures/experiments/state_estimation/r20_huber_timeline.pdf\n?? docs/thesis/figures/hardware/real_photo/\n?? docs/thesis/figures/literature/prior_work_equipment/fsea_p200.jpg\n?? docs/thesis/figures/middle_photo/\n?? docs/thesis/figures/original_photo/\n?? docs/thesis/figures/software/\n?? thuthesis/auv-middle-modified-integrated-rewrite.tex\n?? thuthesis/auv-middle-modified-integrated.tex\n?? thuthesis/backups/20261101_ch05_before_restructure/\n?? thuthesis/backups/20261101_ch05_evidence_restoration_235440/\n?? thuthesis/backups/20261102_before_full_restore/\n?? thuthesis/backups/20261102_before_integrated_to_thesis/\n?? thuthesis/backups/20261104_before_ch06_replacement/\n?? thuthesis/data/auv-appendices-b-e.tex\n?? thuthesis/middle/chap05-integrated-appendices.tex\n?? thuthesis/middle/chap05-integrated-restructured.tex\n?? thuthesis/middle/chap05-integrated-rewrite.tex\n?? thuthesis/middle/chap05-integrated-supplement.tex\n?? thuthesis/middle/chap06-integrated-from-author.tex\n?? tools/auv_evidence/\n?? tools/plot_ch05_corridor_hold_budget.py\n?? tools/plot_r20_huber_timeline.py\n?? \"\\344\\270\\223\\345\\210\\251\\350\\215\\211\\347\\250\\277\\347\\272\\270.md\"\n?? \"\\344\\270\\255\\346\\234\\237\\346\\212\\245\\345\\221\\212codex\\346\\214\\207\\345\\274\\225.md\"\n?? \"\\344\\270\\255\\346\\234\\237\\346\\212\\245\\345\\221\\212\\344\\277\\256\\346\\224\\271CHANGELOG.md\"\n?? \"\\345\\274\\200\\345\\217\\221\\350\\277\\233\\345\\261\\225roadmap.md\"\n?? \"\\346\\233\\264\\346\\224\\271\\345\\220\\216\\346\\221\\230\\350\\246\\201.md\"\n?? \"\\347\\254\\2546\\347\\253\\240\\345\\206\\205\\345\\256\\271.md\"\n?? \"\\347\\254\\254\\344\\272\\224\\347\\253\\240\\345\\256\\236\\351\\252\\214\\345\\217\\226\\350\\210\\215\\345\\256\\241\\351\\230\\205_20261102.md\"\n?? \"\\347\\273\\210\\344\\272\\216PPT\\350\\246\\201\\345\\274\\200\\345\\247\\213\\345\\244\\247\\346\\220\\236\\344\\272\\206.txt\"\n?? \"\\350\\215\\211\\347\\250\\277\\347\\272\\270.txt\"\n",
+      "stderr": ""
+    },
+    "diff_stat": {
+      "command": [
+        "git",
+        "diff",
+        "--stat"
+      ],
+      "exit_code": 0,
+      "stdout": " .gitignore                                         |    3 +\n docs/INDEX.md                                      |   11 +\n docs/thesis/WRITING_AND_FIGURE_RULES.md            |   10 +-\n .../auv_system_verification_deployment_ladder.pdf  |    4 +-\n .../auv_v2_behavior_tree_illustration.drawio       |  192 ++-\n .../auv_v2_behavior_tree_illustration.pdf          |    4 +-\n .../auv_v2_mission_state_machine.drawio            |   14 +-\n .../architecture/auv_v2_mission_state_machine.pdf  |    4 +-\n .../architecture/auv_v2_mission_state_machine.png  |    4 +-\n ...cable_acoustic_magnetic_perception_pipeline.pdf |    4 +-\n ...cable_acoustic_magnetic_perception_pipeline.png |    4 +-\n .../cable_active_crossing_observability.pdf        |    4 +-\n .../cable_active_crossing_observability.png        |    4 +-\n .../architecture/generate_architecture_diagrams.py |   14 +-\n .../experiments/state_estimation/_SOURCE.md        |    6 +\n .../system/auv_console_operator_interface.png      |    4 +-\n docs_new/01_getting_started/.gitkeep               |    0\n docs_new/01_getting_started/01_project_intro.md    |   96 --\n docs_new/01_getting_started/02_quick_install.md    |  367 ------\n docs_new/01_getting_started/03_first_run.md        |  298 -----\n docs_new/01_getting_started/04_faq.md              |  294 -----\n docs_new/02_architecture/.gitkeep                  |    0\n docs_new/02_architecture/01_system_architecture.md |  220 ----\n docs_new/02_architecture/02_pvs_architecture.md    |  285 -----\n docs_new/03_core_concepts/.gitkeep                 |    0\n docs_new/03_core_concepts/03_message_contract.md   |  241 ----\n docs_new/03_core_concepts/04_mock_amd.md           |  687 -----------\n docs_new/04_development/.gitkeep                   |    0\n docs_new/04_development/03_modification_guide.md   |  304 -----\n docs_new/04_development/04_testing_guide.md        |  320 -----\n docs_new/05_operations/.gitkeep                    |    0\n docs_new/05_operations/01_mode_switching.md        |  243 ----\n docs_new/05_operations/02_control_debugging.md     |  378 ------\n docs_new/05_operations/05_log_analysis.md          |  634 ----------\n .../05_operations/06_protocol_logging_examples.md  |  472 --------\n docs_new/05_operations/07_raw_format_guide.md      |  370 ------\n docs_new/05_operations/08_mock_amd_guide.md        |  821 -------------\n docs_new/05_operations/09_mock_amd_protocol.md     |  739 ------------\n docs_new/06_reference/.gitkeep                     |    0\n .../06_reference/02_configuration_reference.md     |  249 ----\n docs_new/06_reference/03_command_reference.md      |  371 ------\n docs_new/06_reference/04_legacy_docs.md            |  201 ----\n .../06_reference/05_protocol_parameters_usage.md   |   26 -\n .../01_coordinate_polarity_truth_table.md          |  211 ----\n docs_new/07_development/02_hal_calibration_sop.md  |  280 -----\n docs_new/07_development/03_dynamics_and_trim.md    |  330 -----\n docs_new/07_development/04_perception_integrity.md |  344 ------\n docs_new/07_development/05_arbiter_and_guard.md    |  340 ------\n .../07_development/06_field_debugging_toolkit.md   |  532 --------\n docs_new/QUICK_REFERENCE.md                        |  253 ----\n docs_new/README.md                                 |   97 --\n docs_new/casadi_install_guide.md                   |   57 -\n docs_new/mpc_implementation_guide.md               |  536 ---------\n docs_new/pid_tuning_guide.md                       |  531 --------\n thuthesis/auv-middle-defense-single.tex            |   20 +-\n thuthesis/auv-thesis-single.tex                    |  726 +++++------\n thuthesis/auv-thesis.tex                           |    1 +\n .../build/auv-thesis-single/auv-thesis-single.pdf  |  Bin 132 -> 133 bytes\n thuthesis/build/auv-thesis/auv-thesis.pdf          |  Bin 132 -> 133 bytes\n .../build/middle-main/auv-middle-defense-main.pdf  |  Bin 131 -> 131 bytes\n .../auv-middle-defense-single.pdf                  |  Bin 131 -> 131 bytes\n .../middle-school/auv-middle-defense-school.pdf    |  Bin 131 -> 131 bytes\n thuthesis/data/auv-abstract.tex                    |   16 +-\n thuthesis/data/auv-appendix-a.tex                  |   79 +-\n thuthesis/data/auv-chap01.tex                      |  136 +--\n thuthesis/data/auv-chap02.tex                      |  406 ++++---\n thuthesis/data/auv-chap03.tex                      |  230 ++--\n thuthesis/data/auv-chap04.tex                      |  203 ++--\n thuthesis/data/auv-chap05.tex                      | 1270 ++++----------------\n thuthesis/data/auv-chap06.tex                      |    6 +-\n thuthesis/data/auv-denotation.tex                  |  199 ++-\n thuthesis/middle/chap01-background.tex             |    8 +-\n thuthesis/middle/chap02-design.tex                 |    3 +-\n thuthesis/middle/chap03-magnetic.tex               |    7 +-\n thuthesis/middle/chap04-systems.tex                |    9 +-\n tools/README.md                                    |    2 +\n 76 files changed, 1578 insertions(+), 13156 deletions(-)\n",
+      "stderr": "warning: CRLF will be replaced by LF in docs/thesis/figures/architecture/auv_v2_mission_state_machine.drawio.\nThe file will have its original line endings in your working directory\nwarning: CRLF will be replaced by LF in thuthesis/auv-thesis-single.tex.\nThe file will have its original line endings in your working directory\nwarning: CRLF will be replaced by LF in thuthesis/data/auv-appendix-a.tex.\nThe file will have its original line endings in your working directory\n"
+    },
+    "task_diff": {
+      "command": [
+        "git",
+        "diff",
+        "--",
+        ".gitignore",
+        "tools/README.md"
+      ],
+      "exit_code": 0,
+      "stdout": "diff --git a/.gitignore b/.gitignore\nindex 2b1df0c..33fb196 100644\n--- a/.gitignore\n+++ b/.gitignore\n@@ -170,3 +170,6 @@ thuthesis/.audit_backup_20260811/\n \n # Stray image created by a command-line plot export.\n /-*.png\n+\n+# Regenerable AUV-EVID runs; immutable raw bundles are retained locally.\n+/artifacts/auv-evidence/\ndiff --git a/tools/README.md b/tools/README.md\nindex 5f14c45..eb77517 100644\n--- a/tools/README.md\n+++ b/tools/README.md\n@@ -1,5 +1,7 @@\n # tools/ 脚本索引\n \n+> AUV-EVID-S0S6 离线证据工具：按执行书显式要求新增独立包 [auv_evidence/ae.py](auv_evidence/ae.py)，未迁移既有顶层脚本。根目录 PLAN/OUTPUT 维护 31 个实验的字段、实际 run、图和缺口；目标端接手见 [HANDOFF](auv_evidence/HANDOFF.md)。本包不开真实网络、不操作执行器。\n+\n > 参考文献治理：[bib_audit.py](bib_audit.py) 收集/重放外部证据并逐字段核验；[bib_audit_sources.py](bib_audit_sources.py) 保留 HTTP、限速和原始响应；[check_bib_audit.py](check_bib_audit.py) 核对证据哈希、实际引用、GB/T 7714 输出。命令与边界见[说明](../docs/thesis/bibliography/README.md)。\n \n 本目录收录论文实验、数据分析、可视化、实机部署配套等一次性/半自动脚本。**文件一律保持在 `tools/` 顶层**（不按子目录物理拆分）——因为它们被 25 处 shell 脚本按 `tools/<name>.py` 路径调用、被 700+ 处文档链接引用，且每个脚本内以 `PROJECT_ROOT = Path(__file__).resolve().parents[1]` 定位仓库根，物理移动会一次性破坏所有引用。本文件即\"逻辑分组索引\"，用途分组仅在此文档维护，磁盘上不生成子目录。\n",
+      "stderr": ""
+    },
+    "submodule_gitlinks": {
+      "AUV-Master-Mag": {
+        "command": [
+          "git",
+          "rev-parse",
+          "HEAD:AUV-Master-Mag"
+        ],
+        "exit_code": 0,
+        "stdout": "c71ca94fcd93f5b665e63a35ac0b2049cc8ebd0b\n",
+        "stderr": ""
+      },
+      "hardware_wrappers/fangkong_adc": {
+        "command": [
+          "git",
+          "rev-parse",
+          "HEAD:hardware_wrappers/fangkong_adc"
+        ],
+        "exit_code": 0,
+        "stdout": "44397848bd11befb380da19af44b200088b3f2c5\n",
+        "stderr": ""
+      }
+    },
+    "source_hashes": {
+      "tools/auv_evidence/actuator_step.py": "6a5206c87b2f9a5469b46836bb4bf45c960193600dee3e49b4e814a08535c650",
+      "tools/auv_evidence/adapters.py": "dc68c2bb447a325d9618f0bfa7bf724f329f6b0b3a228bc6cbf861b4f829d450",
+      "tools/auv_evidence/ae.py": "44ce0ba318ef19dff93a90df4cb11502b167561b8c7df95b96c025ab52943b80",
+      "tools/auv_evidence/attribution.py": "4438feb306c38165079cc7164b395ebfd8089fd9e842591f42eb2fd54616d0bc",
+      "tools/auv_evidence/audit_freshness_chain.py": "49a9772c60d5d62f26f031591012e57223df3da02a9325f3dc80215fa1c3122e",
+      "tools/auv_evidence/audit_freshness_scope.py": "edb7fd05e47bd39f93f3ea07f8db1a8ce8b6f7f89b19d6437c84384bea7cb657",
+      "tools/auv_evidence/bags.py": "75562566cd52d9d423828da2a4bc09d7cc7293f0890dda53dffbe0f3c8d9da50",
+      "tools/auv_evidence/baseline.py": "e4c7c8b8ce9f14ef1554d1bb5f92ee9d8968472c600d6ca89c19597081451b7c",
+      "tools/auv_evidence/bootstrap_registry.py": "9d1cad13109b3f8206af1472fc5295dd79adf54e50d9d3d12c187f2067cb948a",
+      "tools/auv_evidence/build_visual_review.py": "e966d0e2a32cd19fe9a5154df712acd1797764679480eb388ba221746e1af25d",
+      "tools/auv_evidence/clocks.py": "21e9ea98044f2bb430f06d2d22408bf94b97bcc839d307e1aff17586511187c3",
+      "tools/auv_evidence/core.py": "b2c3ac7fc8dadabf260e836142d6e8e9c4709af85471f9ac9fadb042455529a1",
+      "tools/auv_evidence/csv_input.py": "2e1d961358050ce6f911a3f268736ea600b7c3ba92f51b6f0f07d686389a36df",
+      "tools/auv_evidence/degradation.py": "a85f55690b9668f9ce666801168dee5151c318ee0ae65560406ad1f734c21179",
+      "tools/auv_evidence/extensions.py": "f24e581452c0edceadaabdccec410cb24bfff63a42a670ca3ba2055ce4df9d67",
+      "tools/auv_evidence/external_reference.py": "0a0f0cf80aa43eead34d2dc8a01d76ae7fe873fbcfe4fd41441868d4af279ac9",
+      "tools/auv_evidence/freeze_contracts.py": "48ccb91556f13795e76ec70d3ec745347836b7f9100cfe0b849c4eae0741227c",
+      "tools/auv_evidence/freshness_chain.py": "7cdd5d5b89aa99e2785a6df248ffc7ab794d81c703b04ca7af5bb1f68a5b79b9",
+      "tools/auv_evidence/health.py": "f395bc19c91aa401a1fbecc1bb7cf0f4b1a6937279154c639a65c4ae4d91235f",
+      "tools/auv_evidence/inspection_route.py": "189094400b9ce248d2d46c445f600140a149c6f6aac410cd525cfda87c5f2ff4",
+      "tools/auv_evidence/instrument_npz.py": "29a5d401289a05304e7806b98510993a712bd7e75171cdb2ffef0ca138be1052",
+      "tools/auv_evidence/ledger.py": "c187c7537937ee954ddee2166eb70f7e9710e514b1f3a2ebd01f203602e947cf",
+      "tools/auv_evidence/magnetic_calibration.py": "c2df978176b670d90c9f8f1c539e57676c903df366cbc9d6b2d3c2ee0658963e",
+      "tools/auv_evidence/media.py": "1ce07f00f3db84d301f49a2ebdfbdd567bac15682961eb87b18ee591984f4df7",
+      "tools/auv_evidence/metrics.py": "dc4b08409014f69d15c9f4ad7083d3f64b1a75ac923db535adaae57cc7c71e12",
+      "tools/auv_evidence/npz_fixture.py": "640b7ce59614614ef5be3bd55eec50e4250c9bba610bcaaaf8edccbed5300d94",
+      "tools/auv_evidence/overhead.py": "2fe60b0552429ea726e40ef91303a97e76253f4d49fac9ba5b75f8deab7171f6",
+      "tools/auv_evidence/pcap.py": "bd7529217fb0b004911577c80fa25d72158f53cf71b75b904731c8e2cac13aa9",
+      "tools/auv_evidence/pcap_container.py": "1626180f68c4eb010abfa7ab080337b477564ae6c93b98faa50afb6aa6894c01",
+      "tools/auv_evidence/pcap_fixture.py": "4f15a6fb70e930ca220d8b5c6d364f78dab343224706f466135b2118e1b3fd53",
+      "tools/auv_evidence/pipeline.py": "ea909e815839801fbd60d8eeb67d473fa13010b60a41f408d7e413dfe9774d22",
+      "tools/auv_evidence/recorder.py": "65f00d317d12ad8a963996c433ee9aeb0afddb348415aaa873810386b5fd2bd8",
+      "tools/auv_evidence/refresh_baseline_figures.py": "dbf742d300771bd00d4c0b7f5ab0404aef856f9ce4390d5e9a83333a636c6319",
+      "tools/auv_evidence/refresh_magnetic_figures.py": "02966a05168528b01f033f3d8111ccbeb7a5f08b3e175ee36cd687adc23ea50a",
+      "tools/auv_evidence/refresh_npz_figures.py": "91b28576d4a95376b4307e1a019ae7dc452b4e12c33b653b43dce37fe155a5fe",
+      "tools/auv_evidence/refresh_reference_figures.py": "7d930f3dc9ca28be561f2df9bfa8de1dfbe9617f1e33f4deabdf7bbb106a4665",
+      "tools/auv_evidence/rendering.py": "43013799d73a34b544482bbb459c49b16d19764623979e4414a5fdd06396829f",
+      "tools/auv_evidence/route_following.py": "f8ffff8a1c5d726236283039536f4c7096328dfe77ba5da624e4afb17941cee8",
+      "tools/auv_evidence/run_acceptance.py": "a06b3925e1e6a0b0ab62ebd8bbc3996500d40fce38363ae2b2a7b3e560bd5af1",
+      "tools/auv_evidence/run_attribution_acceptance.py": "a74eaac76d2271bf38170d741ef99c97b32d4e523bf9fdd316d8f86817e96336",
+      "tools/auv_evidence/run_bag_acceptance.py": "d809392883e71a925a7a77fe8227b934789ec5bdcb6befc372048197f7f9e3a1",
+      "tools/auv_evidence/run_baseline_acceptance.py": "48594b400fc672c68db3f23495906749b6dc671505d2efe53e6ef83b1fd3f6c2",
+      "tools/auv_evidence/run_csv_acceptance.py": "ea0adb302dc37c6bdd1f43f8fd93a863ed2df51742b41c1fb5cee2fbf56f8f5f",
+      "tools/auv_evidence/run_degradation_acceptance.py": "35e88ecdf29ff82bb9016955d51e1629ed0dc5f96dacce8a38564ceb85d54135",
+      "tools/auv_evidence/run_health_acceptance.py": "8a8c6c5b6b5182620a1efd60f7d39056584d62cb8242f0972000434af33d825a",
+      "tools/auv_evidence/run_inspection_acceptance.py": "194a17c0a67e9e366876ef3e732c83016f10a5c4dea2c301be2d348891ebbd34",
+      "tools/auv_evidence/run_magnetic_acceptance.py": "cdb213b7e2a4d5fb26e74ca5ed487d1b6cc73c9d8316f6af1ccf60266cba2375",
+      "tools/auv_evidence/run_media_acceptance.py": "815b2195b766cdce8030533aad0389530d83fb4ebdf7b42c0a86a9f97ff9240b",
+      "tools/auv_evidence/run_npz_acceptance.py": "342fd5afda231328c79e48c1020b693173e9eebec6ab97f9ea3c384854f08f9a",
+      "tools/auv_evidence/run_overhead_acceptance.py": "963a0c3d78c6a009d00250988dc902a5b4ad515756702f53da99cc15f1831dcf",
+      "tools/auv_evidence/run_pcap_acceptance.py": "68b82d6baa8252a010d56a2f4a6264013d37e28032024da4b28ec91150c6b0fa",
+      "tools/auv_evidence/run_reference_acceptance.py": "7230b6e5928cd9d1601eef2b7a3274b76acb14241fffb7f7970bcb97d2c58e90",
+      "tools/auv_evidence/run_route_acceptance.py": "26b222af1a5cfa8d6b46506e9d7af527a0295efb97e41d62335339f18ee5e405",
+      "tools/auv_evidence/run_spatial_reference_acceptance.py": "4b8fea0b3612cc91ca370fa3e898f048ee681e4cb5a89b4552b08e1931f272e7",
+      "tools/auv_evidence/run_step_acceptance.py": "5e4e2f8065200d010e3b2842598b5941a9ade9d94c3dbc82cd0015277e4a51a3",
+      "tools/auv_evidence/run_tegrastats_acceptance.py": "2b35ad041e8b2777d11d9d81eede61354d529194b280f70436ac2670d0fda348",
+      "tools/auv_evidence/run_video_acceptance.py": "f675dc35a97a6cc93a2eaafaea3b4eaa2a18a47922ed87b262323e11a8e84c32",
+      "tools/auv_evidence/safety.py": "5cd659f8ae0f1460e520023eef4407230a708dbce4819032a520222cfe70cb35",
+      "tools/auv_evidence/spatial_reference.py": "6aa24f46b21b93ceb40f79105ddb234eb6fc6ad508a8912c4db8a8bd00757f0f",
+      "tools/auv_evidence/stages.py": "e642962f68692806b1c0ca400eff1687e32a4cb8b0c802586cd07bb0f4327e52",
+      "tools/auv_evidence/tegrastats_capture.py": "657eb6ed88e953f4a12c6eb56d4a5910f232390744044634a3cd0cc4bc1efdc7",
+      "tools/auv_evidence/tegrastats_fixture.py": "ad4c7150c860a387254baba982829bbcf4cfe7a0d1ade14989aca34dbd1c0de2",
+      "tools/auv_evidence/units.py": "f011b67cdad3389f854a22f51c98dd52a0457b756249f4f03d5a4705cd6bead2",
+      "tools/auv_evidence/video.py": "4ca1c8f5550dc76c144591ffcc512ed93cfe8477af5d216c69d3e3ec9fcb640d",
+      "tools/auv_evidence/write_checkpoint.py": "737ff5e676c44bc31b7b430120aa2f91c6f899ef03c0259991a9b8b53f6a1839",
+      "tools/auv_evidence/__init__.py": "6f970f94d42e511f2efff616122c9bfc549bdd3093cc8a2e8d15d25bebc11d2f",
+      "tools/auv_evidence/tests/test_actuator_step.py": "199534d0d776f3a1f9f7da1898f17930589c6ad61996148484209293f05bf501",
+      "tools/auv_evidence/tests/test_attribution.py": "6bdb9ee98a3e57dfab8a1b9ff05d2e50f4e7deb025c382b988ca1547912bc9d8",
+      "tools/auv_evidence/tests/test_bags.py": "ea46902708b1a7eee4074f37d175f3d581de26464fd06c3ba1783d146593496a",
+      "tools/auv_evidence/tests/test_baseline.py": "f3914d12246d1317d984b8f8e226b3c24d4f30f2a0409fd6a788b66fb858afd9",
+      "tools/auv_evidence/tests/test_clocks.py": "73e5b35bfcabd0fef6561284fc177fffa6f4557b6633ff4b125a4f96f4c7f64b",
+      "tools/auv_evidence/tests/test_contract_edges.py": "5527884b83b343579042bf85a7e5ee873b5249fb7524e94a813be29e176081aa",
+      "tools/auv_evidence/tests/test_csv_input.py": "58afac700b4d17863076177d2e6e6f02fe8869b9d3228ce425be6323a11b816d",
+      "tools/auv_evidence/tests/test_degradation.py": "8a64989bb71018a32edfbfa4aea0d3d575be91b71be80d07c7975cc1c7addd2c",
+      "tools/auv_evidence/tests/test_extensions.py": "34549f7ae0412ee3a0d3131247218284d90504304147b5d2d62130cc5e22e0a0",
+      "tools/auv_evidence/tests/test_external_reference.py": "5eaaa07540bd038d078a7ec058ec16edea0d60a7bf7a9a142f666c2fbbcfd311",
+      "tools/auv_evidence/tests/test_freshness_chain.py": "b0041373b0921f33624550281baec9216a7985784ac458dcd5a3dad08d8aa287",
+      "tools/auv_evidence/tests/test_freshness_chain_artifacts.py": "8e638791f39e56162824d1cc4e979dfb68f001ffc7216734a156903b26633d1b",
+      "tools/auv_evidence/tests/test_health.py": "b06049b4db3c6ea57f5978d1f2ad7d68ce1c37a5bfe207e7d442a4165b58c249",
+      "tools/auv_evidence/tests/test_inspection_route.py": "5faac625ce4028aac1bc5e17522cf51da5dc5c7063a23de9b0fdc452f04ff4ca",
+      "tools/auv_evidence/tests/test_instrument_npz.py": "edad6f17780e00ff4e4ec4d70290d972cecc19d5fa70ab998c9025e3d8da410e",
+      "tools/auv_evidence/tests/test_ledger.py": "eafc87c66261e9a29ed5e75ed8e3adca018ac4edc513e86004ab200c71028b04",
+      "tools/auv_evidence/tests/test_magnetic_calibration.py": "c6b08eefc0835a22d7cd53f3be793d3a32d2c38e4ce5cb58ca7007e59f480dda",
+      "tools/auv_evidence/tests/test_media.py": "f43bb77d3bfdad8fe456160c038a694f0b2ce52562a5943f7038e7501c9eb760",
+      "tools/auv_evidence/tests/test_offline.py": "8531e75cea9f43cbfead6e8ed2f13b06baf74b0cfac36f4017278d5ab6b8b4ca",
+      "tools/auv_evidence/tests/test_overhead.py": "85248e14ecce5aef2304b559f7a28f2fae3aca98a87adab957da2b7ef7db5dc6",
+      "tools/auv_evidence/tests/test_pcap.py": "d9cfd32ce5a2b6ad68eba93534ad9d7ad4b46a1d2a9a07e6c9d2d4cc362044dd",
+      "tools/auv_evidence/tests/test_recorder.py": "9814327a71205cdde71307c18cb594556aa7f6b71d32e7ebabc58b061bbd4f22",
+      "tools/auv_evidence/tests/test_rendering.py": "92887fada37b3840c91c21e0dc2e09070fd3ded07ba9f1e6e38fb55b427a2261",
+      "tools/auv_evidence/tests/test_route_following.py": "fd38c36aa028a4fd936754ebc883fc8b3e6ce82200d40e36efa1651046f0b6c7",
+      "tools/auv_evidence/tests/test_spatial_reference.py": "6e2261a055e0e44b2a971d322a51a3ff86c9e9408a5b0cc5df99c8a895e642bc",
+      "tools/auv_evidence/tests/test_stages.py": "5bffc46197a5afbbdf8583c0ee1513912ae96624ba7f4fc0eeec817274dcc93f",
+      "tools/auv_evidence/tests/test_tegrastats_capture.py": "0c0421ab003cbc52bd987083a6a317d27adac9570242718020088416c095907d",
+      "tools/auv_evidence/tests/test_video.py": "5f00149eb05ca9db9362fdcc9778a5176f7daa23241af14103735ff3b89b928d",
+      "configs/auv_evidence/devices.yaml": "e314fe7acac75614b9920bae93f574ba50d79eb5feb3f849f74fd9dd8440850e",
+      "configs/auv_evidence/registry.yaml": "85d15ef4a008674bb44c818812762e5897f4dcc901834f2eb849b81df35d4530",
+      "configs/auv_evidence/stages.yaml": "0ce2b427c9252628102a3e4a61636dd718b3331c527fd2b0645444babd9b45d0",
+      "configs/auv_evidence/thresholds.yaml": "a0332db8f7ea7ba0548f6105b9b0adba04f286ff82404bc03ccdda14b8e841f5",
+      "configs/auv_evidence/topics.yaml": "84f8961be673e08a4c7896a38c8204c5e97563d39025a10c954130cb8111d49f",
+      "configs/auv_evidence/history/registry-0251453019acabd248476de76835520dbddd17e4b07eff98e1aa68168b251ca9.json": "0251453019acabd248476de76835520dbddd17e4b07eff98e1aa68168b251ca9",
+      "configs/auv_evidence/history/registry-0d3d9bf7c0faea7613680a9ebe36ee9d387b23f7a5e8e0f0d8abd0606f707ed1.json": "0d3d9bf7c0faea7613680a9ebe36ee9d387b23f7a5e8e0f0d8abd0606f707ed1",
+      "configs/auv_evidence/history/registry-0df2845e1dbd73425cc6ae5705b95c86402401a39ee7f9a88c8d48c15bb91441.json": "0df2845e1dbd73425cc6ae5705b95c86402401a39ee7f9a88c8d48c15bb91441",
+      "configs/auv_evidence/history/registry-1d8939d1cbe868927a04e7a2cc1e506b74b931ad6fac57dabd18e9bf0a10f067.json": "1d8939d1cbe868927a04e7a2cc1e506b74b931ad6fac57dabd18e9bf0a10f067",
+      "configs/auv_evidence/history/registry-205342f38672caca377cb543265884f30265e048b2fa058c76925195ddd90d62.json": "205342f38672caca377cb543265884f30265e048b2fa058c76925195ddd90d62",
+      "configs/auv_evidence/history/registry-39daeb28d513211350702cc0a5a5c13124e93e728127688c3d8d17f9df5c8f30.json": "39daeb28d513211350702cc0a5a5c13124e93e728127688c3d8d17f9df5c8f30",
+      "configs/auv_evidence/history/registry-3a32d8f2fc02bfc7b7838be7f2dcee1119cf09b2884a4889c185a7aa602d3d5a.json": "3a32d8f2fc02bfc7b7838be7f2dcee1119cf09b2884a4889c185a7aa602d3d5a",
+      "configs/auv_evidence/history/registry-3e1919661500516d88889ccdef15d640caa59f038c84b90b3721b7e14a03a018.json": "3e1919661500516d88889ccdef15d640caa59f038c84b90b3721b7e14a03a018",
+      "configs/auv_evidence/history/registry-4dd0011fe6811815ed0392691f6529130108e1b2198b282c81e567da40b2d9c0.json": "4dd0011fe6811815ed0392691f6529130108e1b2198b282c81e567da40b2d9c0",
+      "configs/auv_evidence/history/registry-7ec97d5c0f6b311d1f96c5bb096bea2b77a167b76ea284d9b7e94951ae1e848e.json": "7ec97d5c0f6b311d1f96c5bb096bea2b77a167b76ea284d9b7e94951ae1e848e",
+      "configs/auv_evidence/history/registry-96c4dcfd436fc2c1553714cb7aa6290eec52828f9868c7ddffaebc07844f8fbe.json": "96c4dcfd436fc2c1553714cb7aa6290eec52828f9868c7ddffaebc07844f8fbe",
+      "configs/auv_evidence/history/registry-ba3fef04f0943410f41c0bc763387f7c45b40b6109c97094909d2feec5c96fd8.json": "ba3fef04f0943410f41c0bc763387f7c45b40b6109c97094909d2feec5c96fd8",
+      "configs/auv_evidence/history/registry-bb099ead5b38902b6bb000c4600e96065ee82cff018b2ec811567ffbd738ee93.json": "bb099ead5b38902b6bb000c4600e96065ee82cff018b2ec811567ffbd738ee93",
+      "configs/auv_evidence/history/registry-d7fff2a37b392ddabfce172ae00244f40e12fce8e0acdaf904ec9efd6508889f.json": "d7fff2a37b392ddabfce172ae00244f40e12fce8e0acdaf904ec9efd6508889f",
+      "configs/auv_evidence/history/registry-f4613741d4fdb81c169bde5b9124a770dafb796a013b00f31ea9f381e704cfb9.json": "f4613741d4fdb81c169bde5b9124a770dafb796a013b00f31ea9f381e704cfb9",
+      "configs/auv_evidence/profiles/bag_observation.yaml": "d69b9e7baaf16f38a6b76d899fb2136923b62dda41eb2724d799f37965acfc1b",
+      "configs/auv_evidence/profiles/csv_health_fixture.yaml": "95fbc487379a7f457b0739d4d3cc473eb56e538eeacd3784e9449c2cf452ec10",
+      "configs/auv_evidence/profiles/offline.yaml": "545b5c03331bf551e1514dd451ae92f52f03c073b6b16738756429a35f545b6c",
+      "configs/auv_evidence/profiles/overhead_host.yaml": "c58ef5a3e70ea4e32f393d8ad8ef00aa14e9765e8b0b265fa94147be56a4b3c5",
+      "configs/auv_evidence/schemas/normalized_record.schema.json": "ebcb999a1fa3589c3b15202f52ffa2dc34315509fd998f345b3f97f4061e9be2",
+      "common/protocol.py": "6ee3fbdcfec6dd12042902c5d2dc8180bf261faacd016c312368096ba5e8001e",
+      "common/enums.py": "6b0ddb3e6a4a1363cfac7da6f63af7c93cbf17bdbee36b4ca71d922edbf31c63",
+      "common/physics.py": "0035f86786afe2d735d5a04db64a54bbfa67252ac4561d963ea14f8601b3ed48",
+      "brain_linux/src/auv_bridge/auv_bridge/arbiter.py": "aaed509c3e12f475eefff3e465fa080183358fb565e24758aec7cf907c898e41",
+      "brain_linux/src/auv_bridge/auv_bridge/autonomy_guard.py": "2fb4044d27d006e3fdfbccc03c9b3266db0c00ddbe450f802d16b992c85917be",
+      "brain_linux/src/auv_bridge/auv_bridge/bridge_node.py": "5fd7e677e9d805a8903d1f83690521dc72d1ce312a7237fd5cb3c50d4f61d77d",
+      "brain_linux/src/auv_interfaces/msg/ArbiterStatus.msg": "4764dc43815987d710484d8e1f4edea35ded44e0d467ebf7524234427a73f5f7",
+      "AUV-Master-Mag/src/auv_mag_tracking/v2/fwhm.py": "2a8abdddc102329bc76f326d36828de0be63eeab06d44179c09220af8641d14e",
+      "AUV-Master-Mag/src/auv_mag_tracking/v2/config.py": "c775d27ab4034a17571a55859fac24bbed3ed16fd49d4f1572428a6b15e91aa9",
+      "AUV-Master-Mag/src/auv_mag_tracking/v2/types.py": "2b07ccac5fc351da3cd5bd4dac7a91d11b0b3a31780b0b24363bc3e5df87fc59",
+      "AUV-Master-Mag/src/auv_mag_tracking/math_utils.py": "2e610b563d7a2bb33a835d1403c398ceb5fe2dc57432c93a95159d8a64954524",
+      "AUV-Master-Mag/src/auv_mag_tracking/__init__.py": "009bd519a567cdae17830250be1ab39f6a5efe438801f524fd05b088a53c3da1",
+      "common/sensor_extrinsics.py": "806b5e35086ee5d836155288150944bbe9937481803fbae3c952da4b9486607b"
+    }
+  },
+  "artifact_status": "NEEDS_REVIEW",
+  "human_visual_review": "NOT_RUN",
+  "selection_and_exclusions": {
+    "input_columns": [
+      "nav_body_frame",
+      "nav_east",
+      "nav_frame",
+      "nav_north",
+      "nav_origin_id",
+      "nav_source_id",
+      "nav_up",
+      "nav_valid",
+      "navigation_clock_id",
+      "navigation_native_boot_id",
+      "navigation_native_clock_id",
+      "navigation_native_stamp_ns",
+      "reference_body_east",
+      "reference_body_north",
+      "reference_body_up",
+      "sample_id",
+      "time_s"
+    ],
+    "series_columns": [
+      {
+        "x": "nav_east",
+        "y": "nav_north"
+      },
+      {
+        "x": "reference_body_east",
+        "y": "reference_body_north"
+      },
+      {
+        "x": "time_s",
+        "y": "nav_up"
+      },
+      {
+        "x": "time_s",
+        "y": "reference_body_up"
+      }
+    ],
+    "selection": "All frozen planned samples; no fitting, interpolation or bridging invalid/long intervals",
+    "navigation_position_qualification": [
+      {
+        "sample_id": "0",
+        "time_s": 0.0,
+        "exclusion_reasons": []
+      },
+      {
+        "sample_id": "1",
+        "time_s": 1.0,
+        "exclusion_reasons": []
+      },
+      {
+        "sample_id": "2",
+        "time_s": 2.0,
+        "exclusion_reasons": []
+      },
+      {
+        "sample_id": "3",
+        "time_s": 3.0,
+        "exclusion_reasons": []
+      },
+      {
+        "sample_id": "4",
+        "time_s": 4.0,
+        "exclusion_reasons": []
+      },
+      {
+        "sample_id": "5",
+        "time_s": 5.0,
+        "exclusion_reasons": []
+      },
+      {
+        "sample_id": "6",
+        "time_s": 6.0,
+        "exclusion_reasons": []
+      }
+    ],
+    "navigation_identity_scope": "Own declared ENU origin/BODY_FLU, source, explicit native navigation clock/boot and time coordinate; reference validity independent",
+    "scope": "SPATIAL_BODY_ORIGIN_ENU_POSITION_AND_ATTITUDE",
+    "caption": "SYNTHETIC; field acceptance NOT_RUN",
+    "calibration_id": "NUMERIC_FIXTURE_CALIBRATION",
+    "derived_units": {
+      "nav_up": "m",
+      "reference_body_east": "m",
+      "reference_body_north": "m",
+      "reference_body_up": "m",
+      "position_error_3d_m": "m",
+      "reference_comparison_bound_m": "m",
+      "orientation_error_rad": "rad",
+      "orientation_comparison_bound_rad": "rad",
+      "heading_error_rad": "rad",
+      "heading_comparison_bound_rad": "rad",
+      "eligible": "bool",
+      "orientation_eligible": "bool",
+      "heading_eligible": "bool",
+      "time_s": "s"
+    },
+    "heading_bound_display": "Both positive and negative declared yaw bound; no yaw when projection/bound invalid",
+    "export_formats": [
+      "pdf",
+      "png"
+    ],
+    "export_dpi": 600,
+    "recipe_script": "tools/auv_evidence/spatial_reference.py",
+    "recipe_sha256": "6aa24f46b21b93ceb40f79105ddb234eb6fc6ad508a8912c4db8a8bd00757f0f",
+    "style_sha256": "c9e1cdd68c5bd000924e4dda3f41051741cfadb8a329aaf0fe62558ef700c64c",
+    "physical_trials": 0,
+    "field_release_authorized": false
+  }
+}

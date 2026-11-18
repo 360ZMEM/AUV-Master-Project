@@ -1,0 +1,20 @@
+{
+  "AE-S4-02-M01": {
+    "value": 0.20000000000000043,
+    "unit": "rad",
+    "denominator": 8,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S4-02-M02": {
+    "value": null,
+    "unit": "m",
+    "denominator": 8,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "INTERNAL_ESTIMATE_IS_NOT_INDEPENDENT_TRUTH",
+    "threshold": null,
+    "threshold_status": "UNSET"
+  }
+}

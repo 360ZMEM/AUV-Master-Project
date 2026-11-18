@@ -1,0 +1,32 @@
+{
+  "AE-S2-02-M01": {
+    "value": 0.08166666666666667,
+    "unit": "Wh",
+    "denominator": 4,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "coverage_s": 3.0,
+    "excluded_intervals": 0
+  },
+  "AE-S2-02-M02": {
+    "value": 2,
+    "unit": "V",
+    "denominator": 4,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "definition": "sampled range, not high-frequency ripple"
+  },
+  "AE-S2-02-M03": {
+    "value": null,
+    "unit": "degC",
+    "denominator": 4,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "TEMPERATURE_SENSOR_ABSENT",
+    "threshold": null,
+    "threshold_status": "UNSET"
+  }
+}

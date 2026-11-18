@@ -1,0 +1,80 @@
+{
+  "figure_id": "AE-S2-01-F01",
+  "experiment_id": "AE-S2-01",
+  "run_id": "AE-S2-01__20261024T073337892442Z__95edcd0c4fbd",
+  "session_id": "AES__20261024T073337892502Z__f864bc48c0f3",
+  "source_kind": "SYNTHETIC",
+  "processing_mode": "DIRECT",
+  "source_hashes": {
+    "raw/records.jsonl": "34bf636098bc61dcb85fa2583f9741f6391eb86eb3e1e32a184aa2054d321ec4",
+    "derived/r002/normalized.jsonl": "2969d58a5bce0b981f86bfcafb78a8af3b53f1dda3c6bd6a2dbbd4d4705b66d9",
+    "derived/r002/metrics.json": "f5284f542b45cc2e19926421bc4f2d85fcd7a387abf0ae1e86bd96ee771118dd"
+  },
+  "columns": [
+    "time_s",
+    "request",
+    "command"
+  ],
+  "time_window_ns": [
+    "0",
+    "2000000000"
+  ],
+  "analysis_revision": "r002",
+  "script": "tools/auv_evidence/pipeline.py",
+  "script_sha256": "663d5fc27b52627726f22954f172937ef9e7c1a3920150e95b8fbf460fda08a6",
+  "parameters": {
+    "scenario": "default",
+    "seed": 42,
+    "sample_rate_hz": 1,
+    "threshold_source": "fixture-only analytic example; field thresholds UNSET",
+    "mixing_matrix": [
+      [
+        1
+      ],
+      [
+        -1
+      ]
+    ],
+    "channel_limit": 1.0
+  },
+  "command": [
+    "tools/auv_evidence/ae.py",
+    "plot",
+    "--run",
+    "AE-S2-01__20261024T073337892442Z__95edcd0c4fbd",
+    "--figure",
+    "AE-S2-01-F01"
+  ],
+  "units": {
+    "request": "normalized",
+    "expected": "normalized",
+    "command": "normalized",
+    "saturated": "bool",
+    "channel": "text"
+  },
+  "coordinate_frame": "per normalized records; UNVERIFIED otherwise",
+  "exclusion": "none; failed common validation prevents plotting",
+  "reference": "fixture-only; never independent real reference",
+  "allowed_claim": "software analytic fixture workflow only",
+  "missing": [
+    "real data",
+    "target platform",
+    "human safety review"
+  ],
+  "render_check": {
+    "text_outside_canvas": [
+      "−0.25",
+      "2.25",
+      "3",
+      "−0.25",
+      "2.25",
+      "−2"
+    ],
+    "size_px": [
+      1000,
+      400
+    ]
+  },
+  "artifact_status": "NEEDS_REVIEW",
+  "human_visual_review": "NOT_RUN"
+}

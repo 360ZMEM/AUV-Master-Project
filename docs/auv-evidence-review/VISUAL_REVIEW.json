@@ -1,0 +1,325 @@
+{
+  "created_utc": "2026-11-11T16:35:14.693752+00:00",
+  "status": "AGENT_PDF_LAYOUT_SAMPLE_REVIEW_PASS",
+  "pdf_sha256": "5d95a8674a04b4bf81543297f36fdfac680dec9ac01286d6f74e4e06ed23fd7a",
+  "pages_reviewed": [
+    1,
+    6,
+    10,
+    29,
+    33,
+    40,
+    45,
+    51,
+    62,
+    74,
+    75,
+    77,
+    78,
+    79,
+    85
+  ],
+  "reviewed_pages": 15,
+  "total_pages": 85,
+  "scope": "Actual PDF page renders viewed by agent; layout and source/status labels only. Not complete scientific, field or publication approval.",
+  "observations": {
+    "cover_and_tables": "Cover/TOC and protocol/archive/comparison/TEST table previews remain readable; full CSV retained separately.",
+    "figures": "Source labels, PARTIAL status, clocks/independent-reference limitations and negative magnetic cases retained. Dense multi-panel labels should be zoomed or read in copied original SVG/PDF.",
+    "page_51": "Magnetic acquisition figure and human-review checkbox now fit on the same page.",
+    "g003": "Two supplemental figures retain SYNTHETIC, missing physical feedback and OPEN limitations.",
+    "index": "First/final index pages retain COMPLETE/PARTIAL/FAIL and original run references."
+  },
+  "renders": [
+    {
+      "page": 1,
+      "image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-001.png",
+      "sha256": "192b550798275485c1dddbb9d242e53a8527400595b1ee2a8d74bb1ed3808e1f",
+      "command": [
+        "pdftoppm",
+        "-f",
+        "1",
+        "-l",
+        "1",
+        "-r",
+        "100",
+        "-singlefile",
+        "-png",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/delivery/ASSET_REVIEW.pdf",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-001"
+      ],
+      "identical_to_previously_viewed_image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T162359Z__ee8d2e73e6/visual/page-001.png"
+    },
+    {
+      "page": 6,
+      "image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-006.png",
+      "sha256": "7551681210a00036f381013787c350f3aef688b59faee41e846a47c92f966c9e",
+      "command": [
+        "pdftoppm",
+        "-f",
+        "6",
+        "-l",
+        "6",
+        "-r",
+        "100",
+        "-singlefile",
+        "-png",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/delivery/ASSET_REVIEW.pdf",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-006"
+      ],
+      "identical_to_previously_viewed_image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T162359Z__ee8d2e73e6/visual/page-006.png"
+    },
+    {
+      "page": 10,
+      "image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-010.png",
+      "sha256": "a1dea0f23269ed71f130d8cf21cec62280219a803c517af6b8a689588e91100f",
+      "command": [
+        "pdftoppm",
+        "-f",
+        "10",
+        "-l",
+        "10",
+        "-r",
+        "100",
+        "-singlefile",
+        "-png",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/delivery/ASSET_REVIEW.pdf",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-010"
+      ],
+      "identical_to_previously_viewed_image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T162359Z__ee8d2e73e6/visual/page-010.png"
+    },
+    {
+      "page": 29,
+      "image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-029.png",
+      "sha256": "f88b4ad81bf601fd5f7c50c7964f184968b6e6ba0304ef8e1ef643595626fb51",
+      "command": [
+        "pdftoppm",
+        "-f",
+        "29",
+        "-l",
+        "29",
+        "-r",
+        "100",
+        "-singlefile",
+        "-png",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/delivery/ASSET_REVIEW.pdf",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-029"
+      ],
+      "identical_to_previously_viewed_image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T162359Z__ee8d2e73e6/visual/page-029.png"
+    },
+    {
+      "page": 33,
+      "image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-033.png",
+      "sha256": "9fe5a4804b63d4962791c6d13d3f75a4e5becdf62eb6c5c2643f54b71c9055ae",
+      "command": [
+        "pdftoppm",
+        "-f",
+        "33",
+        "-l",
+        "33",
+        "-r",
+        "100",
+        "-singlefile",
+        "-png",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/delivery/ASSET_REVIEW.pdf",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-033"
+      ],
+      "identical_to_previously_viewed_image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T162359Z__ee8d2e73e6/visual/page-033.png"
+    },
+    {
+      "page": 40,
+      "image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-040.png",
+      "sha256": "b9a999711b52c93eeb06ac81a4237b7eba032e654c1dda760dccf94cf9576616",
+      "command": [
+        "pdftoppm",
+        "-f",
+        "40",
+        "-l",
+        "40",
+        "-r",
+        "100",
+        "-singlefile",
+        "-png",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/delivery/ASSET_REVIEW.pdf",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-040"
+      ],
+      "identical_to_previously_viewed_image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T162359Z__ee8d2e73e6/visual/page-040.png"
+    },
+    {
+      "page": 45,
+      "image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-045.png",
+      "sha256": "2fff2975228f6edc43246c923aae9e765012ad3de4f5df1ecfa5b4a47fa5a334",
+      "command": [
+        "pdftoppm",
+        "-f",
+        "45",
+        "-l",
+        "45",
+        "-r",
+        "100",
+        "-singlefile",
+        "-png",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/delivery/ASSET_REVIEW.pdf",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-045"
+      ],
+      "identical_to_previously_viewed_image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T162359Z__ee8d2e73e6/visual/page-045.png"
+    },
+    {
+      "page": 51,
+      "image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-051.png",
+      "sha256": "da7ba922bc5fbb50b51cc06303b8e2dc3365f5f96580d68ca47f9b05d11ea712",
+      "command": [
+        "pdftoppm",
+        "-f",
+        "51",
+        "-l",
+        "51",
+        "-r",
+        "100",
+        "-singlefile",
+        "-png",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/delivery/ASSET_REVIEW.pdf",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-051"
+      ],
+      "identical_to_previously_viewed_image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T162359Z__ee8d2e73e6/visual/page-051.png"
+    },
+    {
+      "page": 62,
+      "image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-062.png",
+      "sha256": "e34dc2788681e72cc8fd37f6b0f3aa0fe72fe14a60e881b2e068622556a914b3",
+      "command": [
+        "pdftoppm",
+        "-f",
+        "62",
+        "-l",
+        "62",
+        "-r",
+        "100",
+        "-singlefile",
+        "-png",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/delivery/ASSET_REVIEW.pdf",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-062"
+      ],
+      "identical_to_previously_viewed_image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T162359Z__ee8d2e73e6/visual/page-062.png"
+    },
+    {
+      "page": 74,
+      "image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-074.png",
+      "sha256": "ab1f4af68023bb34f22d8d159825b665a6e02e95552bdf12760ec7633bb17ba7",
+      "command": [
+        "pdftoppm",
+        "-f",
+        "74",
+        "-l",
+        "74",
+        "-r",
+        "100",
+        "-singlefile",
+        "-png",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/delivery/ASSET_REVIEW.pdf",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-074"
+      ],
+      "identical_to_previously_viewed_image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T162359Z__ee8d2e73e6/visual/page-074.png"
+    },
+    {
+      "page": 75,
+      "image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-075.png",
+      "sha256": "408136f9ec3f13f2d6c5f3449bbc157acedb5330aea7d8deed58159e6216e6eb",
+      "command": [
+        "pdftoppm",
+        "-f",
+        "75",
+        "-l",
+        "75",
+        "-r",
+        "100",
+        "-singlefile",
+        "-png",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/delivery/ASSET_REVIEW.pdf",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-075"
+      ],
+      "identical_to_previously_viewed_image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T162359Z__ee8d2e73e6/visual/page-075.png"
+    },
+    {
+      "page": 77,
+      "image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-077.png",
+      "sha256": "2195ed194b8ef13bec2207d28c958d450946efd9047d231c24aafe9194e95065",
+      "command": [
+        "pdftoppm",
+        "-f",
+        "77",
+        "-l",
+        "77",
+        "-r",
+        "100",
+        "-singlefile",
+        "-png",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/delivery/ASSET_REVIEW.pdf",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-077"
+      ],
+      "identical_to_previously_viewed_image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T162359Z__ee8d2e73e6/visual/page-077.png"
+    },
+    {
+      "page": 78,
+      "image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-078.png",
+      "sha256": "6d3a759675281b49b049a72c0890fc55cb9f6133d04b78fdd5ac4aca4cddf6f9",
+      "command": [
+        "pdftoppm",
+        "-f",
+        "78",
+        "-l",
+        "78",
+        "-r",
+        "100",
+        "-singlefile",
+        "-png",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/delivery/ASSET_REVIEW.pdf",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-078"
+      ],
+      "identical_to_previously_viewed_image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T162359Z__ee8d2e73e6/visual/page-078.png"
+    },
+    {
+      "page": 79,
+      "image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-079.png",
+      "sha256": "891da487c6c64db03955daeac0322eddf9709fc5e2eef98708e7301c2b99ffce",
+      "command": [
+        "pdftoppm",
+        "-f",
+        "79",
+        "-l",
+        "79",
+        "-r",
+        "100",
+        "-singlefile",
+        "-png",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/delivery/ASSET_REVIEW.pdf",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-079"
+      ],
+      "identical_to_previously_viewed_image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T162359Z__ee8d2e73e6/visual/page-079.png"
+    },
+    {
+      "page": 85,
+      "image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-085.png",
+      "sha256": "bfd21f17b4ab67c0ffee445ec4aa778978dd222b4f0036ccf839d72353f818f8",
+      "command": [
+        "pdftoppm",
+        "-f",
+        "85",
+        "-l",
+        "85",
+        "-r",
+        "100",
+        "-singlefile",
+        "-png",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/delivery/ASSET_REVIEW.pdf",
+        "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T163222Z__18eed26225/visual/page-085"
+      ],
+      "identical_to_previously_viewed_image": "/home/zmem063/auv_console_python/AUV-Master-Project/artifacts/auv-evidence/document_review/build__20261111T162359Z__ee8d2e73e6/visual/page-085.png"
+    }
+  ],
+  "all_scientific_assets_approved": false,
+  "human_publication_review": "NOT_RUN",
+  "physical_trials": 0,
+  "field_release_authorized": false,
+  "review_method": "Final PDF rendered again; all 15 PNG bytes match the 15 actual PDF pages previously viewed. Only template input filenames changed; generated Markdown bytes are identical.",
+  "previously_viewed_pdf_sha256": "00cb62bfc7588e41920c36bf6de3539d052ef0a50e9ae1f90e7970f774516905"
+}

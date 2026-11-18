@@ -1,0 +1,58 @@
+{
+  "AE-S3-02-M01": {
+    "value": 190.0,
+    "unit": "ms",
+    "denominator": 1,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S3-02-M02": {
+    "value": 190.0,
+    "unit": "ms",
+    "denominator": 1,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S3-02-M03": {
+    "value": 190.0,
+    "unit": "ms",
+    "denominator": 1,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S3-02-M04": {
+    "value": null,
+    "unit": "ms",
+    "denominator": 1,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_VALID_MEASURED_FEEDBACK",
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S3-02-M05": {
+    "value": 0,
+    "unit": "samples",
+    "denominator": 321,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "definition": "allowed while synthetic source age >= 200ms; audit criterion, not a deployed protection"
+  },
+  "AE-S3-02-M06": {
+    "value": 0,
+    "unit": "samples",
+    "denominator": 20,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "definition": "permission present during recovery before explicit fixture confirmation"
+  }
+}

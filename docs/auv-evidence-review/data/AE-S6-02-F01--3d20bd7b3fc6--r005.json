@@ -1,0 +1,75 @@
+{
+  "figure_id": "AE-S6-02-F01",
+  "experiment_id": "AE-S6-02",
+  "run_id": "AE-S6-02__20261024T073449916536Z__3d20bd7b3fc6",
+  "session_id": "AES__20261024T073449916597Z__e7a38f4212d3",
+  "source_kind": "SYNTHETIC",
+  "processing_mode": "DIRECT",
+  "source_hashes": {
+    "raw/records.jsonl": "2ae4ac970fa682ded23689942127c45502ec1aafd09bad70bb925727b940891e",
+    "derived/r002/normalized.jsonl": "062d032b1bec7af39e1ef844225e05d082054c02bb617fc5ff7fcf2e628a5215",
+    "derived/r002/metrics.json": "1ec68f5fb7f7f580b1d9e4e85bc4b6a9f99db1adbcf42c0ee9c60ee32db99b18"
+  },
+  "columns": [
+    "x",
+    "envelope",
+    "half_level"
+  ],
+  "time_window_ns": [
+    "0",
+    "200000000000"
+  ],
+  "analysis_revision": "r002",
+  "script": "tools/auv_evidence/pipeline.py",
+  "script_sha256": "c47905786b3ec6a2eca2fa940ed5c6916b42643ddaf045adeab218fbef9d2657",
+  "parameters": {
+    "scenario": "default",
+    "seed": 42,
+    "sample_rate_hz": 1,
+    "threshold_source": "fixture-only analytic example; field thresholds UNSET",
+    "calibration_id": "fixture_lorentzian_v1",
+    "shape_factor": 0.5,
+    "shape_model": "thesis_dipole",
+    "altitude_m": 0,
+    "maximum_spatial_gap_m": 0.11
+  },
+  "command": [
+    "tools/auv_evidence/ae.py",
+    "plot",
+    "--run",
+    "AE-S6-02__20261024T073449916536Z__3d20bd7b3fc6",
+    "--figure",
+    "AE-S6-02-F01"
+  ],
+  "units": {
+    "x": "m",
+    "envelope": "nT",
+    "leg": "text",
+    "position_valid": "bool",
+    "calibration_id": "text",
+    "model": "enum"
+  },
+  "coordinate_frame": "per normalized records; UNVERIFIED otherwise",
+  "exclusion": "none; failed common validation prevents plotting",
+  "reference": "fixture-only; never independent real reference",
+  "allowed_claim": "software analytic fixture workflow only",
+  "missing": [
+    "real data",
+    "target platform",
+    "human safety review"
+  ],
+  "render_check": {
+    "text_outside_canvas": [
+      "−12.5",
+      "12.5",
+      "−2",
+      "12"
+    ],
+    "size_px": [
+      1000,
+      480
+    ]
+  },
+  "artifact_status": "NEEDS_REVIEW",
+  "human_visual_review": "NOT_RUN"
+}

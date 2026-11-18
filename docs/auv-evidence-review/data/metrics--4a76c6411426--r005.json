@@ -1,0 +1,31 @@
+{
+  "AE-S3-04-M01": {
+    "value": 42.0,
+    "unit": "degC",
+    "denominator": 3,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "observed_lines": 3,
+    "scope": "maximum available profile-labelled chip observations; not complete-window/native peak"
+  },
+  "AE-S3-04-M02": {
+    "value": null,
+    "unit": "Wh",
+    "denominator": 3,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NATIVE_SAMPLE_TIME_UNKNOWN_RECEIPT_NOT_INTEGRATION_CLOCK",
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S3-04-M03": {
+    "value": null,
+    "unit": "ms",
+    "denominator": 3,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NO_SAME_SESSION_COMPUTE_CLOCK_ASSOCIATION",
+    "threshold": null,
+    "threshold_status": "UNSET"
+  }
+}

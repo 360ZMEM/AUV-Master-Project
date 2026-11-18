@@ -1,0 +1,12 @@
+{
+  "AE-S0-03-M01": {
+    "value": 1,
+    "unit": "count",
+    "denominator": 4,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "definition": "declared fixture transition legality, not inferred production policy"
+  }
+}

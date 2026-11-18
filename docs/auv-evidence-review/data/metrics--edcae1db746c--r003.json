@@ -1,0 +1,29 @@
+{
+  "AE-S2-04-M01": {
+    "value": 0.75,
+    "unit": "fraction",
+    "denominator": 8,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S2-04-M02": {
+    "value": 27,
+    "unit": "percent",
+    "denominator": 8,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S2-04-M03": {
+    "value": 1,
+    "unit": "count",
+    "denominator": 8,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  }
+}

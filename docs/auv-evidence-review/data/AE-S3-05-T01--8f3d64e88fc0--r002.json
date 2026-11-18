@@ -1,0 +1,25 @@
+{
+  "asset_id": "AE-S3-05-T01",
+  "source_kind": "REAL",
+  "title": "记录器影响与所采用配置",
+  "run_id": "AE-S3-05__20261024T162446688467Z__8f3d64e88fc0",
+  "session_id": "AES__20261024T162446688530Z__72d428c0807f",
+  "raw_sha256": "b0025a6d287586cd84c4a24095d348024e7d7b81cc74cd605b0553f718dea155",
+  "columns": [
+    "mode",
+    "planned_arms",
+    "eligible_arms",
+    "planned_cycles",
+    "observed_cycles",
+    "median_response_ms",
+    "median_cpu_ms",
+    "median_rss_growth_mb",
+    "median_os_write_bytes",
+    "lost_log_records",
+    "selected_for_target",
+    "policy",
+    "median_frozen_log_file_bytes"
+  ],
+  "artifact_status": "GENERATED",
+  "limitation": "paired recorder configuration summary; local workload only, target NOT_RUN"
+}

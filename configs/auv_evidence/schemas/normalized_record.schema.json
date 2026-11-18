@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AUV-EVID normalized common record; stage fields in registry.field_contract",
+  "type": "object",
+  "required": ["run_id", "session_id", "source_id", "host_id", "boot_id", "clock_id", "record_id", "source_seq", "source_stamp_ns", "receive_monotonic_ns", "receive_utc_ns", "timestamp_kind", "value_valid", "missing_reason", "source_file", "source_offset", "source_kind"],
+  "properties": {
+    "run_id": {"type": "string", "pattern": "^AE-S[0-6]-[0-9]{2}__"},
+    "session_id": {"type": "string", "pattern": "^AES__"},
+    "source_stamp_ns": {"type": ["string", "null"], "pattern": "^[0-9]+$"},
+    "receive_monotonic_ns": {"type": ["string", "null"], "pattern": "^[0-9]+$"},
+    "receive_utc_ns": {"type": ["string", "null"], "pattern": "^[0-9]+$"},
+    "source_kind": {"enum": ["SYNTHETIC", "SIMULATION", "REAL"]},
+    "value_valid": {"type": "boolean"},
+    "source_offset": {"type": ["integer", "null"], "minimum": 0},
+    "missing_reason": {"type": ["string", "null"]}
+  },
+  "additionalProperties": true
+}

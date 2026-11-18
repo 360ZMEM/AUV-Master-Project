@@ -1,0 +1,92 @@
+{
+  "AE-S6-06-M01": {
+    "value": -0.06155190878205804,
+    "unit": "m",
+    "denominator": 3,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "planned_test_scans": 9,
+    "eligible_groups": 3
+  },
+  "AE-S6-06-M02": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 9,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "quantity": "documented valid output coverage, not true reliability",
+    "unrecorded": 0,
+    "observed_rejections": 0
+  },
+  "AE-S6-06-M03": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 9,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "quantity": "documented valid output coverage, not true reliability",
+    "unrecorded": 0,
+    "observed_rejections": 0
+  },
+  "AE-S6-06-M04": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 9,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S6-06-M05": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 3,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S6-06-M06": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 33,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S6-06-M07": {
+    "value": null,
+    "unit": "m",
+    "denominator": 0,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "PHYSICAL_METHOD_BENEFIT_NOT_RUN",
+    "threshold": null,
+    "threshold_status": "UNSET",
+    "independent_physical_trials": 0
+  },
+  "AE-S6-06-M08": {
+    "value": null,
+    "unit": "ms",
+    "denominator": 0,
+    "status": "NOT_EVALUABLE",
+    "missing_reason": "NATIVE_KERNEL_COUNTERS_NOT_RECORDED",
+    "threshold": null,
+    "threshold_status": "UNSET"
+  },
+  "AE-S6-06-M09": {
+    "value": 1.0,
+    "unit": "fraction",
+    "denominator": 9,
+    "status": "EVALUATED",
+    "missing_reason": null,
+    "threshold": null,
+    "threshold_status": "UNSET"
+  }
+}

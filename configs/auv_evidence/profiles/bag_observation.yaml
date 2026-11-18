@@ -1,0 +1,18 @@
+{
+  "profile_id": "AE-BAG-OBSERVATION-1",
+  "scope": "offline observation only; native bag time is not a verified source or host monotonic clock",
+  "topics": {
+    "arbiter": {"topic": "/auv/arbiter/status", "type": "auv_interfaces/msg/ArbiterStatus", "permission_path": ["autonomy_allowed"], "age_path": ["telemetry_freshness_ms"], "age_unit": "ms", "age_semantics": "guard-reported uplink freshness; not sensor sample age"},
+    "selected_command": {"topic": "/auv/bridge/shadow_cmd", "type": "std_msgs/msg/String", "payload_format": "json_string", "command_path": ["json_payload", "payload", "thrust"], "command_unit": "percent", "scope": "bridge snapshot only, neither PC104 acceptance nor measured force"},
+    "telemetry": {"topic": "/auv/bridge/shadow_telemetry", "type": "std_msgs/msg/String", "payload_format": "json_string", "physical_feedback_verified": false},
+    "tracking": {"topic": "/auv/cable/tracking", "type": "std_msgs/msg/String", "payload_format": "json_string", "scope": "raw payload retained; no absolute-depth or closed-loop claim"}
+  },
+  "sqlite_schema_overrides": {
+    "auv_interfaces/msg/ArbiterStatus": {
+      "path": "brain_linux/src/auv_interfaces/msg/ArbiterStatus.msg",
+      "sha256": "4764dc43815987d710484d8e1f4edea35ded44e0d467ebf7524234427a73f5f7",
+      "version_source": "same bytes in repository commit 6e4632a296feef6c706588b06dc57bfe0899e967; no arbitrary current-workspace schema substitution"
+    }
+  },
+  "field_release_authorized": false
+}

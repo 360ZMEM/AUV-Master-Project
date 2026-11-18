@@ -1,0 +1,12 @@
+{
+  "profile_id": "AE-OFFLINE-1",
+  "run_mode": "fixture",
+  "execution_environment": "offline_host",
+  "network_enabled": false,
+  "hardware_access": false,
+  "actuation_state": "NONE",
+  "field_release_authorized": false,
+  "safety_review": "NOT_REQUESTED",
+  "data_root_environment_variable": "AUV_EVIDENCE_ROOT",
+  "target_profile_status": "HANDOFF_UNVERIFIED"
+}
