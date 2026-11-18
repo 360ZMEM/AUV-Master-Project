@@ -1,5 +1,6 @@
 # AUV 上位机 PC104 直连配置文件 (console_config.pc104.yaml)
-# Direct-link topology: host 192.168.0.11 <-> PC104 192.168.0.101
+# Legacy single-host direct-link topology: host 192.168.0.11 <-> PC104 192.168.0.101.
+# Do not select this profile when Jetson owns .11; use pc104_remote_fanout on PC .10.
 # 注意：local_port=21 需要 root 权限或放宽低端口绑定策略。
 zenoh:
   router_ip: "127.0.0.1"

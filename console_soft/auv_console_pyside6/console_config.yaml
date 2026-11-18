@@ -5,11 +5,12 @@ zenoh:
   router_port: 7447
   mode: "client"
 
-# UDP 直连 AMD (向后兼容，MANUAL 模式下使用)
+# 默认只在本机回环运行。实物联调必须显式选择 pc104_remote_fanout 配置。
 udp:
-  amd_ip: "192.168.0.101"
+  local_ip: "127.0.0.1"
+  local_port: 52366
+  amd_ip: "127.0.0.1"
   amd_port: 52364
-  local_port: 52365
 
 # 通信参数
 communication:

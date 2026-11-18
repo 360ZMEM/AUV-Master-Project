@@ -69,9 +69,9 @@ class ConfigManager:
             config = {
                 'radio_port': 'COM3',
                 'beidou_port': 'COM4',
-                'console_ip': '192.168.0.11',
-                'console_port': 21,
-                'auv_ip': '192.168.0.101',
+                'console_ip': '192.168.0.10',
+                'console_port': 52366,
+                'auv_ip': '192.168.0.11',
                 'auv_port': 52364
             }
         except Exception as e:

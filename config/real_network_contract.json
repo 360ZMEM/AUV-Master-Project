@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "subnet": "192.168.0.0/24",
+  "hosts": {
+    "pc": "192.168.0.10",
+    "jetson": "192.168.0.11",
+    "adc": "192.168.0.12",
+    "stm32": "192.168.0.30",
+    "pc104": "192.168.0.101"
+  },
+  "ports": {
+    "pc104_udp": 21,
+    "pc104_telnet": 23,
+    "jetson_console_ingress": 52364,
+    "pc_console_udp": 52366,
+    "jetson_zenoh": 7447,
+    "adc_tcp": 1600
+  }
+}

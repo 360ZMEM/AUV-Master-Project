@@ -77,6 +77,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--cmd-host", default="127.0.0.1")
     parser.add_argument("--cmd-port", type=int, default=52364)
     parser.add_argument(
+        "--remote-cmd-host",
+        default="",
+        help="Optional dedicated real-interface bind for the remote console ingress.",
+    )
+    parser.add_argument(
+        "--remote-console-host",
+        default="",
+        help="Explicit remote PySide6 host; only its configured source port is accepted.",
+    )
+    parser.add_argument(
         "--subscriber",
         action="append",
         type=Endpoint.parse,
@@ -130,11 +140,13 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def classify_source(addr: tuple[str, int], args: argparse.Namespace) -> str:
+def classify_source(addr: tuple[str, int], args: argparse.Namespace, *, ingress: str = "local") -> str:
     host, port = addr
-    if host in {"127.0.0.1", "::1"} and port == args.ros_source_port:
+    if ingress == "local" and host in {"127.0.0.1", "::1"} and port == args.ros_source_port:
         return "ros2"
-    if host in {"127.0.0.1", "::1"} and port == args.console_source_port:
+    if ingress == "local" and host in {"127.0.0.1", "::1"} and port == args.console_source_port:
+        return "pyside6"
+    if ingress == "remote" and args.remote_console_host and host == args.remote_console_host and port == args.console_source_port:
         return "pyside6"
     return f"unknown:{host}:{port}"
 
@@ -211,6 +223,8 @@ def main() -> int:
 
     pc_sock = make_socket((args.listen_host, args.listen_port))
     cmd_sock = make_socket((args.cmd_host, args.cmd_port))
+    remote_cmd_sock = make_socket((args.remote_cmd_host, args.cmd_port)) if args.remote_cmd_host else None
+    downlink_sockets = [cmd_sock] + ([remote_cmd_sock] if remote_cmd_sock else [])
     pc104_addr = (args.pc104_host, args.pc104_port)
     uplink_sources = accepted_uplink_hosts(args)
 
@@ -220,6 +234,8 @@ def main() -> int:
     )
     print("[fanout] accepted uplink sources: " + ", ".join(sorted(uplink_sources)))
     print(f"[fanout] local downlink bind {args.cmd_host}:{args.cmd_port}")
+    if remote_cmd_sock:
+        print(f"[fanout] remote downlink bind {args.remote_cmd_host}:{args.cmd_port}")
     print("[fanout] subscribers: " + ", ".join(f"{item.name}={item.host}:{item.port}" for item in subscribers))
     print(
         "[fanout] safety: "
@@ -235,7 +251,7 @@ def main() -> int:
 
     try:
         while True:
-            readable, _, _ = select.select([pc_sock, cmd_sock], [], [], 0.2)
+            readable, _, _ = select.select([pc_sock, *downlink_sockets], [], [], 0.2)
             for sock in readable:
                 packet, addr = sock.recvfrom(args.recv_buffer_size)
 
@@ -251,7 +267,9 @@ def main() -> int:
                         pc_sock.sendto(packet, endpoint.addr)
                     continue
 
-                source_name = classify_source(addr, args)
+                source_name = classify_source(
+                    addr, args, ingress="remote" if sock is remote_cmd_sock else "local"
+                )
                 allowed, reason = should_forward_downlink(packet, source_name, args)
                 if allowed:
                     pc_sock.sendto(packet, pc104_addr)
@@ -273,6 +291,8 @@ def main() -> int:
     finally:
         pc_sock.close()
         cmd_sock.close()
+        if remote_cmd_sock:
+            remote_cmd_sock.close()
     return 0
 
 

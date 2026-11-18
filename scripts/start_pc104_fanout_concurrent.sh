@@ -91,6 +91,8 @@ if [[ ! -f "${PARAMS_FILE}" ]]; then
   exit 1
 fi
 
+python3 "${ROOT_DIR}/scripts/check_real_network_contract.py" --check-host-role jetson
+
 for port in 21 52364 52365 52366; do
   if port_in_use "${port}"; then
     echo "[start] ${port}/udp is already occupied; stop existing owner first." >&2
@@ -118,8 +120,11 @@ sudo -n bash -lc "PYTHONUNBUFFERED=1 /usr/bin/python3 '${ROOT_DIR}/scripts/pc104
   --pc104-port 21 \
   --cmd-host 127.0.0.1 \
   --cmd-port 52364 \
+  --remote-cmd-host 192.168.0.11 \
+  --remote-console-host 192.168.0.10 \
   --subscriber ros2=127.0.0.1:52365 \
   --subscriber pyside6=127.0.0.1:52366 \
+  --subscriber remote-console=192.168.0.10:52366 \
   --ros-source-port 52365 \
   --console-source-port 52366 \
   ${FANOUT_SAFETY_ARGS[*]} \
