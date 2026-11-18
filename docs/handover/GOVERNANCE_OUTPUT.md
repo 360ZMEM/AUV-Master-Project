@@ -47,3 +47,5 @@
 ## Git 交付状态
 
 本轮 45 个治理文件已选择性暂存并提交为本地分支 `governance/knowledge-safety-20261103` 的 `0db6d0c`；`docs_new` 删除、论文/LFS 图像与其他未跟踪材料均未纳入。`git fetch --no-tags origin` 成功，提交前相对 `origin/main` 为 ahead 2 / behind 0。推送该分支失败：SSH 推送端 `ssh.github.com:443` 返回 `Connection refused`；尝试无交互 HTTPS 时缺少 GitHub 用户凭据，报 `could not read Username`。因此治理提交目前仅在本地；不得宣称远端已有该分支。此段为推送失败记录的后续本地补充提交，最终 HEAD 以 `git log -1` 为准。
+
+> 2026-11-18 后续状态：旧 `docs_new/` 跟踪删除在本次分支收敛中提交，理由和恢复入口见 [清理清单](CLEANUP_MANIFEST.md)。上段描述的是 11 月 3 日治理提交时的状态；当前分支、远端和合并结果以本次 Git 实际记录为准。

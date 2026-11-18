@@ -1,5 +1,5 @@
 {
-  "asset_count": 477,
+  "asset_count": 469,
   "broken_internal_links": [
     {
       "source": ".trae/documents/real_deployment_docs_and_verification_plan.md",
@@ -65,6 +65,6 @@
       "status": "HISTORICAL"
     }
   ],
-  "external_links_unchecked": 534,
+  "external_links_unchecked": 539,
   "legacy_file_links": 1078
 }

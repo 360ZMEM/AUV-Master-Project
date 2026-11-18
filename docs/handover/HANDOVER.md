@@ -4,7 +4,7 @@
 
 ## 五分钟阅读路径
 
-[根 AGENTS](../../AGENTS.md) → [根 README](../../README.md) → [docs/INDEX](../INDEX.md) → 当前模块 README/验收 → 目标代码与测试。安装从[当前安装说明](../user-guide/00_install.md)开始；本地 `docs_old` 镜像已按[核查记录](DOCS_OLD_REVIEW.md)删除，`docs_new` 在本轮开始时已由其他工作区修改标记删除，均不作为当前入口。
+[根 AGENTS](../../AGENTS.md) → [根 README](../../README.md) → [docs/INDEX](../INDEX.md) → 当前模块 README/验收 → 目标代码与测试。安装从[当前安装说明](../user-guide/00_install.md)开始；本地 `docs_old` 镜像已按[核查记录](DOCS_OLD_REVIEW.md)删除，旧 `docs_new` 跟踪树已按[清理记录](CLEANUP_MANIFEST.md)从当前分支移出，均不作为当前入口。
 
 ## 当前可确认的事实
 
