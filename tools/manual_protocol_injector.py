@@ -369,7 +369,7 @@ def main():
     parser.add_argument("--headless", action="store_true", help="Run without GUI")
     parser.add_argument("--continuous", action="store_true", help="Send continuously at 2Hz in headless mode")
     parser.add_argument("--ip", default="192.168.0.101", help="Target IP address")
-    parser.add_argument("--port", type=int, default=52364, help="Target UDP port")
+    parser.add_argument("--port", type=int, default=21, help="Target UDP port (21 = PC104 business port; use 52364 only when sending into a local fan-out ingress)")
     parser.add_argument("--ctrl-mode", type=lambda x: int(x, 0), default=0x00, help="Control mode byte")
     parser.add_argument("--work-cmd", type=lambda x: int(x, 0), default=0x00, help="Work command byte")
     parser.add_argument("--motor1", type=int, default=0, help="Main motor speed")
