@@ -821,14 +821,15 @@ class AUVBridgeNode(Node):
         if KEY_TARGET_DEPTH_M not in payload and self.latest_setpoint is not None:
             payload[KEY_TARGET_DEPTH_M] = float(self.latest_setpoint.target_depth_m)
 
+        # C13 录制分支：shadow 快照在被动与真实发送两种模式下都发布，保证任意阶段 bag 可回放对比
+        self._publish_shadow_snapshot(
+            kind='command',
+            payload=dict(payload),
+            control_mode_byte=control_mode_byte,
+            work_instruction=work_instruction,
+            orientation_deg=orientation_deg,
+        )
         if self.passive_mode:
-            self._publish_shadow_snapshot(
-                kind='command',
-                payload=dict(payload),
-                control_mode_byte=control_mode_byte,
-                work_instruction=work_instruction,
-                orientation_deg=orientation_deg,
-            )
             return
 
         self.transport.send_command(
@@ -852,15 +853,15 @@ class AUVBridgeNode(Node):
         if decision.active_arbiter == ArbiterMode.AUTONOMOUS and self.latest_setpoint is not None:
             orientation_deg = self._resolve_target_heading_deg()
             payload[KEY_ORIENTATION_DEG] = orientation_deg
-        if self.passive_mode:
-            self._publish_shadow_snapshot(
-                kind='arbiter',
-                payload=payload,
-                control_mode_byte=control_mode_byte,
-                work_instruction=work_instruction,
-                orientation_deg=orientation_deg,
-            )
-        else:
+        # C13 录制分支：仲裁决策快照与真实发送并行，不再互斥
+        self._publish_shadow_snapshot(
+            kind='arbiter',
+            payload=payload,
+            control_mode_byte=control_mode_byte,
+            work_instruction=work_instruction,
+            orientation_deg=orientation_deg,
+        )
+        if not self.passive_mode:
             self.transport.send_command(
                 payload,
                 control_mode_byte=control_mode_byte,
@@ -1369,8 +1370,8 @@ class AUVBridgeNode(Node):
             bridge_payload['cable_monitor'] = self.latest_cable_monitor_payload
 
         self.transport.publish_bridge_telemetry(bridge_payload)
-        if self.passive_mode:
-            self._publish_shadow_telemetry(bridge_payload)
+        # C13 录制分支：shadow_telemetry 不再只在被动模式发布，供任意阶段 bag 录制对比
+        self._publish_shadow_telemetry(bridge_payload)
         self._publish_arbiter_status(guard_decision=guard_decision)
 
     def publish_mission_command(self, mission_payload: dict) -> None:

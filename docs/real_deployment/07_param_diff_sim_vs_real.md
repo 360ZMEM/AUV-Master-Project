@@ -26,8 +26,8 @@
 | **协议** | `main_motor_rpm_scale` | 15.0 | 15.0 | `common/protocol.py` | **常量，禁止修改** |
 | **协议** | `obj_address` | 1 | 1 | launch arg | 多艇时才改 |
 | **桥接** | `passive_mode` | false | **true** (S3) → false (S4+) | launch arg：`passive_mode:=true` | 决定下行是否真实发出 |
-| **桥接** | `shadow_cmd_topic` | `/auv/bridge/shadow_cmd` | `/auv/bridge/shadow_cmd` | bridge_node 默认=yaml | passive_mode 时发布；旧名 `/auv/shadow/cmd` 已废弃（C13 命名统一 2026-11-21） |
-| **桥接** | `shadow_telemetry_topic` | `/auv/bridge/shadow_telemetry` | `/auv/bridge/shadow_telemetry` | bridge_node 默认=yaml | passive_mode 时发布；旧名 `/auv/shadow/telemetry` 已废弃 |
+| **桥接** | `shadow_cmd_topic` | `/auv/bridge/shadow_cmd` | `/auv/bridge/shadow_cmd` | bridge_node 默认=yaml | 两种模式均发布（C13 录制分支 2026-11-21）；旧名 `/auv/shadow/cmd` 已废弃 |
+| **桥接** | `shadow_telemetry_topic` | `/auv/bridge/shadow_telemetry` | `/auv/bridge/shadow_telemetry` | bridge_node 默认=yaml | 两种模式均发布（C13）；旧名 `/auv/shadow/telemetry` 已废弃 |
 | **EKF** | 加速度过程噪声 Q | HoloOcean 调好的值 | **真机重新标定** | `localization/config/ekf.yaml` | 状态估计平滑度 |
 | **EKF** | 深度计观测噪声 R | 0.05 m² | **0.10–0.20 m²**（真机噪声大） | 同上 | 深度跟踪稳定性 |
 | **EKF** | IMU 角速度偏置 | 假设零 | **静置 60s 现场标定** | 同上 | 长时间航向漂移 |
