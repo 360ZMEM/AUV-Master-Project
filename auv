@@ -12,6 +12,7 @@ STOP_SH="$ROOT/scripts/stop_pc104_fanout_concurrent.sh"
 STATUS_SH="$ROOT/scripts/status_pc104_fanout_concurrent.sh"
 RD_SH="$ROOT/scripts/real_deployment"
 PY="${AUV_PY:-python3}"   # Jetson 系统 python3.10 已含 matplotlib/numpy
+mkdir -p "$RT" "$RUNS"
 export AUV_RUNS="$RUNS"
 
 usage() {
