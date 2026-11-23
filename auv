@@ -81,7 +81,23 @@ link_status() {
 }
 
 run_stage() {
-  local stage="${1:?用法: ./auv run L1..L5 [mock|vxsim|real] [其他参数透传]}"; shift || true
+  local stage="${1:?用法: ./auv run L1..L5 [mock|vxsim|real] [其他参数透传] | ./auv run snapshot}"
+  if [ "$stage" = "snapshot" ]; then
+    shift || true
+    local ts rid dir; ts=$(date +%Y%m%d)
+    local n=$(( $(ls "$RUNS" 2>/dev/null | grep -c "^L1J-$ts-") + 1 ))
+    rid="L1J-$ts-$(printf '%03d' $n)"
+    dir="$RUNS/$rid"; mkdir -p "$dir/raw" "$dir/config" "$dir/derived"
+    cp "$ROOT/.runtime/pc104_fanout/logs/fanout.log" "$dir/raw/fanout.log" 2>/dev/null || true
+    link_status > "$dir/derived/jetson_side_summary.txt"
+    ( cd "$TOOLS" && "$PY" runs_manifest_cli.py make-manifest --run-dir "$dir" --stage L1J \
+        --purpose "Jetson 侧 L1 配合腿快照：fan-out 全量日志(downlink/blocked/forward 计数)+栈状态" \
+        --gates '{"nonzero":"禁止","fanout_arbiter":"allow_nonzero=False","side":"jetson"}' \
+        --thesis '["S1:fan-out 转发的 Jetson 侧对账证据"]' --verdict INFO --raw "$dir/raw/fanout.log" )
+    echo "[run snapshot] $rid 已建: $dir（PC 端 ./auv.ps1 review pull $rid 汇总）"
+    return 0
+  fi
+  shift || true
   local n="${stage#L}"
   local script
   case "$n" in
