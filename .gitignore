@@ -173,3 +173,5 @@ thuthesis/.audit_backup_20260811/
 
 # Regenerable AUV-EVID runs; immutable raw bundles are retained locally.
 /artifacts/auv-evidence/
+.runtime/
+tools/ops/__pycache__/

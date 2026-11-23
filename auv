@@ -1,0 +1,126 @@
+#!/usr/bin/env bash
+# auv —— AUV 联调统一入口（Jetson 侧，U4 W2；与 PC auv.ps1 同一词汇表）
+# 用户面 = 阶段向导 + stop；备用体系 = status/doctor/link/review。
+# 证据制度: runs 落 .runtime/auv/runs/（gitignore 内），manifest+raw+config+derived 四件套。
+set -u
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+RT="$ROOT/.runtime/auv"
+RUNS="$RT/runs"
+TOOLS="$ROOT/tools/ops"
+STACK_SH="$ROOT/scripts/start_pc104_fanout_concurrent.sh"
+STOP_SH="$ROOT/scripts/stop_pc104_fanout_concurrent.sh"
+STATUS_SH="$ROOT/scripts/status_pc104_fanout_concurrent.sh"
+RD_SH="$ROOT/scripts/real_deployment"
+PY="${AUV_PY:-python3}"   # Jetson 系统 python3.10 已含 matplotlib/numpy
+export AUV_RUNS="$RUNS"
+
+usage() {
+  cat <<'EOF'
+auv —— Jetson 侧联调入口（PC 主控位场景下多用于被远程管理，本机亦可操作）
+
+  栈:     ./auv link up|down|status   并发栈（fan-out+bridge）——PC 端 auv link 经 ssh 调这里
+  体检:   ./auv doctor                WiFi 纯净(K47)/zenohd/fan-out/仓库状态
+  状态:   ./auv status                栈+zenohd+fan-out 计数一屏
+  阶段:   ./auv run L1 [target]       包装仓库既有阶段脚本（01_link_audit 等，run 目录沿用
+                                      log/real_deployment/ 制度；target=real 需 --i-have-physical-auv）
+  回放:   ./auv review list|show|plot|report|reset <run>   （与 PC 同一套 python 工具，runs=.runtime/auv/runs）
+  急停:   PC 端 .\auv.ps1 stop（本端不重复提供，避免双入口误触；实体互锁永远保底）
+EOF
+}
+
+py() { cd "$TOOLS" && "$PY" "$@"; }
+
+doctor() {
+  local fail=0
+  echo '=== auv doctor (Jetson) ==='
+  local ips; ips=$(ip -4 addr show | grep -E 'inet ' | grep -v 127.0.0.1 | awk '{print $2}' | grep -v '^172\.' | grep -v '^198\.18\.')
+  if echo "$ips" | grep -q '^192\.168\.0\.11/24$' && [ "$(echo "$ips" | wc -l)" -eq 1 ]; then
+    echo "  [OK]   有线地址纯净: $ips"
+  else
+    echo "  [FAIL] 地址异常: $ips —— 若含 .237 则 WiFi 重启后自动重连(K47)，处置: sudo nmcli dev disconnect wlP1p1s0"; fail=1
+  fi
+  if pgrep -f 'zenoh-1.9.0/zenohd' >/dev/null; then
+    echo "  [OK]   zenohd 在跑 (PID $(pgrep -f 'zenoh-1.9.0/zenohd' | head -1))"
+  else
+    echo "  [WARN] zenohd 未跑（K47: 不随重启自启）→ bridge 会退出，fan-out UDP 主路径不受影响"; fail=1
+  fi
+  if pgrep -f pc104_udp_fanout >/dev/null; then
+    echo "  [INFO] fan-out 在跑 (PID $(pgrep -f pc104_udp_fanout | head -1))"
+  else
+    echo "  [INFO] fan-out 未跑（auv link up 启动）"
+  fi
+  (cd "$ROOT" && git log --oneline -1 | sed 's/^/  [GIT]  /')
+  return $fail
+}
+
+link_up() {
+  if pgrep -f pc104_udp_fanout >/dev/null; then echo '[link] fan-out 已在跑，先 auv link down'; return 1; fi
+  bash "$STACK_SH" --passive --command-hz 2.0 > "$RT/link_up.out" 2>&1 &
+  sleep 6
+  if pgrep -f pc104_udp_fanout >/dev/null; then
+    echo '[link] up OK（fan-out --passive 2Hz；零仲裁 allow_nonzero=False 默认在位）'
+    tail -3 "$ROOT/.runtime/pc104_fanout/logs/fanout.log" 2>/dev/null | sed 's/^/    /'
+  else
+    echo "[link] FAIL —— 看 $RT/link_up.out"; tail -8 "$RT/link_up.out" | sed 's/^/    /'; return 1
+  fi
+}
+link_down() {
+  bash "$STOP_SH" > "$RT/link_down.out" 2>&1 || true
+  pkill -f pc104_udp_fanout 2>/dev/null || true
+  sleep 1
+  pgrep -f pc104_udp_fanout >/dev/null && { echo '[link] 仍有残留，看 '"$RT/link_down.out"; return 1; } || echo '[link] down OK（端口已释放）'
+}
+link_status() {
+  if pgrep -f pc104_udp_fanout >/dev/null; then
+    echo "stack=UP fanout_pid=$(pgrep -f pc104_udp_fanout | head -1)"
+    grep -c "forward" "$ROOT/.runtime/pc104_fanout/logs/fanout.log" 2>/dev/null | sed 's/^/  forward_lines=/'
+    tail -2 "$ROOT/.runtime/pc104_fanout/logs/fanout.log" 2>/dev/null | sed 's/^/  /'
+  else echo "stack=DOWN"; fi
+  pgrep -f 'zenoh-1.9.0/zenohd' >/dev/null && echo "zenohd=UP" || echo "zenohd=DOWN"
+}
+
+run_stage() {
+  local stage="${1:?用法: ./auv run L1..L5 [mock|vxsim|real] [其他参数透传]}"; shift || true
+  local n="${stage#L}"
+  local script
+  case "$n" in
+    0) script="$RD_SH/00_static_preflight.sh" ;;
+    1) script="$RD_SH/01_link_audit.sh" ;;
+    2) script="$RD_SH/02_static_actuator.sh" ;;
+    3) script="$RD_SH/03_shadow_navigation.sh" ;;
+    4) script="$RD_SH/04_closed_loop_single.sh" ;;
+    5) script="$RD_SH/05_full_autonomy.sh" ;;
+    6) echo '[auv run L6] 全自主前置硬门（G003/下水签核/L5 达标）未闭合，W4 向导接入前不放行'; return 1 ;;
+    *) echo '阶段号 0..6'; return 1 ;;
+  esac
+  [ -x "$script" ] || [ -f "$script" ] || { echo "[auv run] 缺脚本: $script"; return 1; }
+  echo "[auv run $stage] -> bash ${script#$ROOT/} $*"
+  bash "$script" "$@"
+}
+
+cmd="${1:-help}"; shift || true
+case "$cmd" in
+  help|-h|--help) usage ;;
+  doctor) doctor ;;
+  status) link_status ;;
+  link)
+    case "${1:-status}" in
+      up) link_up ;; down) link_down ;; status) link_status ;; *) usage; exit 1 ;;
+    esac ;;
+  run)
+    run_stage "$@" ;;
+  review)
+    sub="${1:-list}"; shift || true
+    case "$sub" in
+      list) py runs_review.py list ;;
+      show) py runs_review.py show "$@" ;;
+      plot) py runs_plot.py "$@" ;;
+      report) py runs_report.py "$@" ;;
+      reset) py runs_reset_derived.py "$@" ;;
+      push-run)
+        rid="${1:?用法: ./auv review push-run <runID>}"
+        echo "[review] push-run: 由 PC 侧拉取更稳——在 PC 运行  .\\auv.ps1 review pull $rid" ;;
+      *) echo 'review 子命令: list|show|plot|report|reset|push-run'; exit 1 ;;
+    esac ;;
+  *) usage; exit 1 ;;
+esac
