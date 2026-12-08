@@ -45,6 +45,7 @@ EMU_LOG="${RD_RUN_DIR}/auto_activate.log"
 DRV_LOG="${RD_RUN_DIR}/single_setpoint.log"
 DRV_CSV="${RD_RUN_DIR}/single_setpoint.csv"
 BRAIN_PARAMS_FILE="$(rd_brain_params_file)"
+DRIVER_PID=""
 
 # 1) 后台 log + mock AMD
 rd_start_log_receiver_bg
@@ -83,10 +84,12 @@ else
       --duration "$DURATION_S" --csv "$DRV_CSV" \
       "${SETPOINT_ARGS[@]:-}" \
       > "$DRV_LOG" 2>&1 &
-  rd_track_bg_pid "$!"
+  DRIVER_PID=$!
+  rd_track_bg_pid "$DRIVER_PID"
 
   rd_log "S4 running ${DURATION_S}s, monitor stack/setpoint logs in $RD_RUN_DIR"
   sleep "$DURATION_S" || true
+  wait "$DRIVER_PID" || rd_die "single_setpoint_driver failed"
 fi
 
 # 5) 限时发送 ESTOP 请求；UDP 发送不证明下游接纳或物理停稳。
@@ -122,6 +125,15 @@ REPORT="${RD_RUN_DIR}/report.md"
 
 if [[ "$RD_DRY_RUN" == "true" ]]; then
   rd_log "[dry-run] skipping pass criteria"
+else
+  ! grep -q "SKIP" "$DRV_LOG" || rd_die "single_setpoint_driver skipped; ROS/auv_interfaces unavailable"
+  python3 - "$DRV_CSV" <<'PY' || rd_die "S4 requires at least 2 real setpoint samples"
+import csv, sys
+with open(sys.argv[1], newline="", encoding="utf-8") as handle:
+    rows = list(csv.DictReader(handle))
+if len(rows) < 2:
+    raise SystemExit(1)
+PY
 fi
 rd_mark_stage_completed
 rd_log "S4 done."

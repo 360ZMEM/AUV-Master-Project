@@ -13,10 +13,13 @@ import shutil
 from datetime import datetime
 from pathlib import Path
 
-from runs_common import make_manifest, next_run_id, read_manifest, runs_root, write_manifest
+from runs_adapter import REAL_RE, describe_run
+from runs_common import make_manifest, next_run_id, runs_root, write_manifest
 
 HERE = Path(__file__).resolve().parent
+REPO = HERE.parent.parent
 LOGS = HERE.parent / "logs"
+REAL_DEPLOYMENT = REPO / "log" / "real_deployment"
 
 GROUPS = [
     {
@@ -47,21 +50,61 @@ GROUPS = [
 ]
 
 
+def real_deployment_groups() -> list[dict]:
+    """Map flat real_deployment run directories without changing the originals."""
+    groups = []
+    if not REAL_DEPLOYMENT.is_dir():
+        return groups
+    for source in sorted(REAL_DEPLOYMENT.iterdir()):
+        if not source.is_dir():
+            continue
+        desc = describe_run(source)
+        match = REAL_RE.match(source.name)
+        if desc is None or match is None:
+            continue
+        files = [p.name for p in sorted(source.iterdir()) if p.is_file() and p.name != "manifest.yaml"]
+        groups.append({
+            "stage": desc.stage.split("_", 1)[0],
+            "when": datetime.strptime(match.group("stamp"), "%Y%m%d_%H%M%S"),
+            "tag": desc.target or "legacy",
+            "purpose": f"real_deployment {desc.detail} target={desc.target}",
+            "files": files,
+            "gates": {},
+            "thesis": [],
+            "source_dir": source,
+            "source_kind": "real_deployment",
+            "source_name": source.name,
+        })
+    return groups
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--execute", action="store_true", help="实际归档（默认 dry-run）")
+    ap.add_argument("--source", choices=["all", "logs", "real_deployment"], default="all")
+    ap.add_argument("--real-run", default="", help="仅映射指定 real_deployment 目录名")
     a = ap.parse_args()
     root = runs_root()
-    root.mkdir(parents=True, exist_ok=True)
-    for g in GROUPS:
-        rid = next_run_id(root, g["stage"], g["tag"], g["when"])
+    groups = []
+    if a.source in {"all", "logs"}:
+        for item in GROUPS:
+            groups.append(dict(item, source_dir=LOGS, source_kind="logs", source_name="logs"))
+    if a.source in {"all", "real_deployment"}:
+        groups.extend(g for g in real_deployment_groups()
+                      if not a.real_run or g["source_name"] == a.real_run)
+    if a.execute:
+        root.mkdir(parents=True, exist_ok=True)
+    reserved: set[str] = set()
+    for g in groups:
+        rid = next_run_id(root, g["stage"], g["tag"], g["when"], reserved)
+        reserved.add(rid)
         run_dir = root / rid
         existed = run_dir.is_dir() and (run_dir / "manifest.yaml").is_file()
         print(f"\n[{ 'SKIP(已存在)' if existed and not a.execute else ('EXISTS' if existed else 'PLAN') }] {rid}")
         for fn in g["files"]:
-            src = LOGS / fn
+            src = g["source_dir"] / fn
             mark = "OK" if src.is_file() else "MISSING"
-            print(f"    {mark}  logs/{fn}  ->  runs/{rid}/raw/{fn}")
+            print(f"    {mark}  {g['source_name']}/{fn}  ->  runs/{rid}/raw/{fn}")
         if existed or not a.execute:
             continue
         (run_dir / "raw").mkdir(parents=True)
@@ -69,15 +112,20 @@ def main() -> None:
         (run_dir / "derived").mkdir()
         raws = []
         for fn in g["files"]:
-            src = LOGS / fn
+            src = g["source_dir"] / fn
             if src.is_file():
                 shutil.copy2(src, run_dir / "raw" / fn)  # 只读复制，原件不动
                 raws.append(run_dir / "raw" / fn)
+        notes = f"runs_import 归档自 {g['source_name']}/（原件保留）；created 时间=证据文件时间"
+        if g["source_kind"] in {"logs", "real_deployment"}:
+            notes += "；gates 为导入记录快照，须结合本次实测复核，不等同于当前状态"
         m = make_manifest(rid, g["stage"], g["purpose"], raws,
-                          notes="runs_import 归档自 commissioning_u2/logs/（原件保留）；created 时间=证据文件时间",
-                          gates=g["gates"], thesis_links=g["thesis"], tool="runs_import")
+                          notes=notes, gates=g["gates"], thesis_links=g["thesis"], tool="runs_import")
         m["created_utc"] = g["when"].strftime("%Y-%m-%dT%H:%M:%S+08:00")
         m["imported_utc"] = datetime.now().astimezone().isoformat(timespec="seconds")
+        m["source_kind"] = g["source_kind"]
+        m["record_status"] = "IMPORTED_LEGACY_SNAPSHOT"
+        m["source_path"] = str(g["source_dir"].resolve())
         write_manifest(run_dir, m)
         print(f"    MANIFEST 写入 {run_dir/'manifest.yaml'}")
     if not a.execute:

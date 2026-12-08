@@ -49,6 +49,7 @@ AUV_SKIP_BRAIN_BUILD=1 bash scripts/start_experiment.sh \
 
 ## 文档与验收入口
 
+- [docs/user-guide/15_auv_l0_l6_commands.md](docs/user-guide/15_auv_l0_l6_commands.md)：Jetson `auv L0–L6` 统一命令、实物授权门、stop、记录回放与 HTML/PDF 报告。
 - [docs/INDEX.md](docs/INDEX.md)：唯一的当前文档入口；按任务进入模块文档。
 - [AGENTS.md](AGENTS.md)：全仓协作、Git、证据和硬件边界。
 - [docs/handover/HANDOVER.md](docs/handover/HANDOVER.md)：当前事实源、冲突和治理进度。

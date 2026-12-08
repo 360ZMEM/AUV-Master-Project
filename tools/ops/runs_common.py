@@ -25,7 +25,7 @@ def runs_root(here: Path | None = None) -> Path:
     env = os.environ.get("AUV_RUNS")
     if env:
         return Path(env)
-    base = Path(here) if here else Path(__file__).resolve().parent.parent
+    base = Path(here) if here else Path(__file__).resolve().parents[2]
     return base / "runs"
 
 
@@ -37,19 +37,24 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def next_run_id(root: Path, stage: str, tag: str = "", when: datetime | None = None) -> str:
+def next_run_id(root: Path, stage: str, tag: str = "", when: datetime | None = None,
+                reserved: set[str] | None = None) -> str:
     when = when or datetime.now()
     date = when.strftime("%Y%m%d")
+    reserved = reserved or set()
     seq = 1
     if root.is_dir():
         for d in root.iterdir():
             m = re.match(rf"^{re.escape(stage)}-{date}-(\d{{3}})", d.name)
             if m:
                 seq = max(seq, int(m.group(1)) + 1)
-    rid = f"{stage}-{date}-{seq:03d}"
-    if tag:
-        rid += f"_{tag}"
-    return rid
+    while True:
+        rid = f"{stage}-{date}-{seq:03d}"
+        if tag:
+            rid += f"_{tag}"
+        if rid not in reserved and not (root / rid).exists():
+            return rid
+        seq += 1
 
 
 def count_jsonl(path: Path) -> int:
@@ -104,9 +109,12 @@ def write_manifest(run_dir: Path, manifest: dict) -> Path:
 
     for k, v in manifest.items():
         if isinstance(v, dict):
-            lines.append(f"{k}:")
-            for k2, v2 in v.items():
-                lines.append(f"  {k2}: {emit(v2)}")
+            if not v:
+                lines.append(f"{k}: {{}}")
+            else:
+                lines.append(f"{k}:")
+                for k2, v2 in v.items():
+                    lines.append(f"  {k2}: {emit(v2)}")
         elif isinstance(v, list):
             lines.append(f"{k}:")
             if not v:
@@ -141,6 +149,9 @@ def read_manifest(run_dir: Path) -> dict:
         line = raw.strip()
         if indent == 0 and line.endswith(": []"):
             out[line[:-4]] = []
+            cur_key = None
+        elif indent == 0 and line.endswith(": {}"):
+            out[line[:-4]] = {}
             cur_key = None
         elif indent == 0 and line.endswith(":"):
             cur_key = line[:-1]
@@ -197,12 +208,24 @@ def _scalar(s: str):
 def append_derived(run_dir: Path, rel_paths: list[str], tool_version: str) -> None:
     """把第2/3层产物登记进 manifest.derived（唯一允许的 manifest 追加操作）。"""
     m = read_manifest(run_dir)
+    if m.get("gates") is None:
+        m["gates"] = {}
     derived = m.get("derived") or []
     if not isinstance(derived, list):
         derived = []
+    run_dir = Path(run_dir)
+    run_resolved = run_dir.resolve()
     for rp in rel_paths:
-        p = Path(run_dir) / rp
-        entry = {"file": rp.replace("\\", "/")}
+        p = Path(rp)
+        if not p.is_absolute():
+            p = run_dir / p
+        p = p.resolve()
+        try:
+            entry = {"file": p.relative_to(run_resolved).as_posix()}
+        except ValueError:
+            # --out may deliberately point outside the run.  Register the real
+            # absolute path instead of raising Path.relative_to().
+            entry = {"file": str(p), "external": True}
         if p.is_file():
             entry["sha256"] = sha256_file(p)
             entry["bytes"] = p.stat().st_size

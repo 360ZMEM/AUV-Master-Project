@@ -11,47 +11,41 @@ import argparse
 import sys
 from pathlib import Path
 
-from runs_common import count_jsonl, read_manifest, runs_root, sha256_file
-
-
-def find_run(arg: str) -> Path | None:
-    p = Path(arg)
-    if p.is_dir() and (p / "manifest.yaml").is_file():
-        return p
-    cand = runs_root() / arg
-    if cand.is_dir():
-        return cand
-    root = runs_root()
-    if root.is_dir():
-        hits = [d for d in root.iterdir() if d.is_dir() and d.name.startswith(arg)]
-        if len(hits) == 1:
-            return hits[0]
-    return None
+from runs_adapter import UnsupportedRun, describe_run, ensure_manifest, find_run, iter_run_dirs
+from runs_common import count_jsonl, read_manifest, sha256_file
 
 
 def cmd_list() -> None:
-    root = runs_root()
-    if not root.is_dir():
+    runs = iter_run_dirs()
+    if not runs:
         print("(runs/ 尚不存在——先跑 auv review import 或任一阶段向导)")
         return
     rows = []
-    for d in sorted(root.iterdir()):
-        if not d.is_dir():
-            continue
+    for d in runs:
         m = read_manifest(d)
+        if not m:
+            try:
+                ensure_manifest(d)
+                m = read_manifest(d)
+            except UnsupportedRun:
+                pass
+        desc = describe_run(d)
         raws = m.get("raw") or []
         frames = sum(r.get("frames", 0) for r in raws if isinstance(r, dict))
         verdict = m.get("verdict", "")
-        rows.append((d.name, m.get("stage", "?"), m.get("created_utc", "?"),
-                     len(raws), frames, verdict, m.get("purpose", "")[:46]))
+        stage = m.get("stage") or (desc.stage if desc else "?")
+        source = m.get("source_kind") or (desc.source_kind if desc else "canonical")
+        purpose = m.get("purpose", "")
+        rows.append((d.name, stage, m.get("created_utc", desc.created_utc if desc else "?"),
+                     len(raws), frames, verdict, purpose[:46], source))
     if not rows:
         print("(runs/ 为空)")
         return
     w = max(len(r[0]) for r in rows)
-    print(f"{'RUN ID':<{w}}  阶段  创建时间                     raw数  帧数   判定")
-    print("-" * (w + 72))
+    print(f"{'RUN ID':<{w}}  阶段  创建时间                     raw数  帧数   判定  来源")
+    print("-" * (w + 84))
     for r in rows:
-        print(f"{r[0]:<{w}}  {r[1]:<4}  {r[2]:<28}  {r[3]:>4}  {r[4]:>6}  {r[5]}")
+        print(f"{r[0]:<{w}}  {r[1]:<4}  {r[2]:<28}  {r[3]:>4}  {r[4]:>6}  {r[5]}  {r[7]}")
         print(f"{'':<{w}}  用途: {r[6]}")
 
 
@@ -59,9 +53,13 @@ def cmd_show(arg: str) -> None:
     run = find_run(arg)
     if run is None:
         sys.exit(f"[review] 找不到 run: {arg}")
+    try:
+        ensure_manifest(run)
+    except UnsupportedRun as exc:
+        sys.exit(f"[review] 无兼容 manifest: {exc}")
     m = read_manifest(run)
     print(f"=== {run.name} ===")
-    for k in ("stage", "created_utc", "operator", "tool", "purpose", "notes", "verdict"):
+    for k in ("stage", "created_utc", "operator", "tool", "purpose", "notes", "verdict", "source_kind"):
         if m.get(k):
             print(f"{k:>12}: {m[k]}")
     gates = m.get("gates") or {}

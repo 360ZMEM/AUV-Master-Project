@@ -78,7 +78,9 @@ case "$RD_TARGET" in
       BAG_DIR="${RD_RUN_DIR}/rosbag"
       rd_log "step: ros2 bag record -a -s mcap -o $BAG_DIR"
       ( source /opt/ros/humble/setup.bash; \
-        if [[ -f "${RD_ROOT_DIR}/brain_linux/install/setup.bash" ]]; then \
+        if [[ -f "${RD_ROOT_DIR}/brain_linux/install/l0_preflight/setup.bash" ]]; then \
+          source "${RD_ROOT_DIR}/brain_linux/install/l0_preflight/setup.bash"; \
+        elif [[ -f "${RD_ROOT_DIR}/brain_linux/install/setup.bash" ]]; then \
           source "${RD_ROOT_DIR}/brain_linux/install/setup.bash"; \
         fi; \
         ros2 bag record -a -s mcap -o "$BAG_DIR" ) \
@@ -118,6 +120,12 @@ REPORT="${RD_RUN_DIR}/report.md"
 
 if [[ "$RD_DRY_RUN" == "true" ]]; then
   rd_log "[dry-run] skipping pass criteria"
+elif [[ "$RD_TARGET" == "mock" ]]; then
+  [[ -s "$EXP_LOG" ]] || rd_die "mock experiment produced no evidence"
+  ! grep -q -E "Traceback|FATAL" "$EXP_LOG" || rd_die "mock experiment failed"
+else
+  [[ -d "${RD_RUN_DIR}/rosbag" ]] || rd_die "missing rosbag evidence directory"
+  find "${RD_RUN_DIR}/rosbag" -type f -size +0 | grep -q . || rd_die "rosbag evidence is empty"
 fi
 rd_mark_stage_completed
 rd_log "S5 done."

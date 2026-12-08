@@ -26,10 +26,11 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 from auv_decode import decode_jsonl_uplink, load_authority  # noqa: E402
-from runs_common import append_derived, read_manifest, runs_root  # noqa: E402
+from runs_adapter import UnsupportedRun, ensure_manifest, load_adapted_data  # noqa: E402
+from runs_common import append_derived, read_manifest  # noqa: E402
 from runs_review import find_run  # noqa: E402
 
-TOOL_VERSION = "runs_plot/0.1.0 (U4-W1)"
+TOOL_VERSION = "runs_plot/0.2.0 (U4-W1+P1P2)"
 HERE = Path(__file__).resolve().parent
 
 
@@ -190,9 +191,11 @@ def load_run_data(run: Path, repo: str | None):
 def _parse_ts(s):
     if not s:
         return None
+    if isinstance(s, (int, float)):
+        return datetime.fromtimestamp(s)
     try:
         return datetime.fromisoformat(s.replace("Z", "+00:00"))
-    except ValueError:
+    except (AttributeError, ValueError):
         return None
 
 
@@ -248,7 +251,11 @@ CHANNEL_MAP = {
 }
 
 
-def series_for(ch: str, tel, snd, der):
+def series_for(ch: str, tel, snd, der, extra=None):
+    if extra and ch in extra:
+        return extra[ch]
+    if ch not in CHANNEL_MAP:
+        return []
     src, key = CHANNEL_MAP[ch]
     pts = []
     if src == "tel":
@@ -293,7 +300,7 @@ def plot_panel(name: str, title: str, channels: list[str], data, st: dict, out: 
         print(f"  [skip] 面板 link: 无遥测/发送数据（纯演练 run 属预期）")
         return None
     all_zero = all(all(abs(v) < 1e-12 for _, v in pts) for pts in avail.values()) if avail else True
-    if all_zero and name not in ("link", "cmd"):
+    if all_zero and name not in ("link", "cmd", "custom", "probe", "polarity", "logs"):
         print(f"  [skip] 面板 {name}（{title}）: 通道全零/缺失——台架未激励属预期，不产出图")
         return None
     n = len(avail)
@@ -309,7 +316,7 @@ def plot_panel(name: str, title: str, channels: list[str], data, st: dict, out: 
         if st.get("grid"):
             ax.grid(True)
     axes[0, 0].set_title(f"{run_id}  {title}", fontsize=10)
-    axes[-1, 0].set_xlabel("t (s, 相对首帧)")
+    axes[-1, 0].set_xlabel("relative time (s) / log sample index")
     fig.tight_layout()
     p = out / f"panel_{name}.png"
     fig.savefig(p, dpi=st["dpi"])
@@ -317,11 +324,16 @@ def plot_panel(name: str, title: str, channels: list[str], data, st: dict, out: 
     return p
 
 
-def compute_metrics(tel, snd, bad, der) -> dict:
+def compute_metrics(tel, snd, bad, der, adapted=None) -> dict:
     m = {
         "telemetry_frames": len(tel), "send_frames": len(snd), "bad_frames": bad,
         "checksum_or_header_fail": bad,
     }
+    if adapted is not None:
+        m["evidence_source_kind"] = adapted.source_kind
+        m["adapted_files"] = adapted.loaded_files
+        m["adapted_bad_records"] = adapted.bad_records
+        m.update(adapted.metrics)
     if len(tel) >= 2:
         span = tel[-1][0] - tel[0][0]
         m["telemetry_span_s"] = round(span, 3)
@@ -374,44 +386,74 @@ def main() -> None:
     if a.dpi:
         st = dict(st, dpi=a.dpi)
     apply_style(st)
+    if not (run / "manifest.yaml").is_file():
+        try:
+            ensure_manifest(run)
+        except UnsupportedRun as exc:
+            sys.exit(f"[plot] UNSUPPORTED: {exc}")
     load_authority(a.repo or None)
-    tel, snd, bad = load_run_data(run, a.repo or None)
+    try:
+        adapted = load_adapted_data(run)
+    except UnsupportedRun as exc:
+        sys.exit(f"[plot] UNSUPPORTED: {exc}")
+    if adapted.source_kind in {"probe", "real_deployment"}:
+        tel, snd, bad = [], [], 0
+    else:
+        tel, snd, bad = load_run_data(run, a.repo or None)
     der = derived_channels(tel)
-    data = (tel, snd, der)
+    data = (tel, snd, der, adapted.channels)
+    if not tel and not snd and not adapted.channels:
+        sys.exit(f"[plot] NO_DATA/UNSUPPORTED: 未装载到可绘制数据（source={adapted.source_kind or 'legacy'}）")
     out = Path(a.out).resolve() if a.out else run / "derived"
     out.mkdir(parents=True, exist_ok=True)
     run_id = run.name
-    print(f"[plot] run={run_id} style={a.style} 遥测帧={len(tel)} 发送帧={len(snd)} 坏帧={bad}")
+    print(f"[plot] run={run_id} style={a.style} source={adapted.source_kind or 'legacy'} "
+          f"遥测帧={len(tel)} 发送帧={len(snd)} 适配通道={len(adapted.channels)} 坏帧={bad}")
+    dynamic_specs = []
+    if adapted.channels:
+        if adapted.source_kind == "probe":
+            order = ["probe_command", "probe_zero", "probe_sim_feedback", "probe_summary_frames", "probe_blocked"]
+            chs = [c for c in order if c in adapted.channels]
+            dynamic_specs.append(("probe", {"title": "Probe 命令/零位/反馈", "channels": chs}))
+        elif adapted.source_kind == "real_deployment" and any(c.startswith("polarity_") for c in adapted.channels):
+            chs = [c for c in adapted.channels if c.startswith("polarity_")]
+            dynamic_specs.append(("polarity", {"title": "S2 极性采样", "channels": chs}))
+        elif adapted.source_kind == "real_deployment":
+            chs = [c for c in adapted.channels if c.startswith(("s0_", "s1_"))]
+            dynamic_specs.append(("logs", {"title": "S0/S1 日志记录", "channels": chs}))
     made = []
     if a.channels:
         chs = [c.strip() for c in a.channels.split(",") if c.strip()]
-        unknown = [c for c in chs if c not in CHANNEL_MAP]
+        known = set(CHANNEL_MAP) | set(adapted.channels)
+        unknown = [c for c in chs if c not in known]
         if unknown:
-            sys.exit(f"[plot] 未知通道 {unknown}；可选: {sorted(CHANNEL_MAP)}")
+            sys.exit(f"[plot] 未知通道 {unknown}；可选: {sorted(known)}")
         p = plot_panel("custom", "自定义通道", chs, data, st, out, run_id)
         if p:
             made.append(p)
     else:
         sel = [s.strip() for s in a.panels.split(",")] if a.panels else None
-        for name, spec in list(panels.items()) + [("send_" + k, v) for k, v in send_panels.items()]:
+        specs = (list(panels.items()) + [("send_" + k, v) for k, v in send_panels.items()]) if tel or snd else []
+        for name, spec in specs + dynamic_specs:
             if sel and name not in sel and name.replace("send_", "") not in sel:
                 continue
             p = plot_panel(name, spec["title"], spec["channels"], data, st, out, run_id)
             if p:
                 made.append(p)
-    metrics = compute_metrics(tel, snd, bad, der)
+    if not made:
+        sys.exit("[plot] NO_DATA/UNSUPPORTED: 所选面板没有可绘制数据；未生成空图或零帧 metrics")
+    metrics = compute_metrics(tel, snd, bad, der, adapted)
     metrics["_tool"] = TOOL_VERSION
     metrics["_style"] = a.style
     metrics["_generated_utc"] = datetime.now().astimezone().isoformat(timespec="seconds")
     mp = out / "metrics.json"
     mp.write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
-    rel = [str(p.relative_to(run)) for p in made] + ["derived/metrics.json"]
-    append_derived(run, rel, TOOL_VERSION)
+    append_derived(run, made + [mp], TOOL_VERSION)
     print(f"[plot] 产出 {len(made)} 张图 + metrics.json → {out}")
     for p in made:
         print("   ", p.name)
     print(f"[plot] 指标摘要: 非零执行器帧={metrics['nonzero_total']} 帧号缺口={metrics.get('frame_gap_total','?')} "
-          f"速率中位={metrics.get('rate_hz_median','?')}Hz")
+          f"速率中位={metrics.get('rate_hz_median','?')}Hz source={adapted.source_kind or 'legacy'}")
 
 
 if __name__ == "__main__":

@@ -54,14 +54,18 @@ rd_start_mock_amd_bg
 
 REC_LOG="${RD_RUN_DIR}/polarity_recorder.log"
 REC_CSV="${RD_RUN_DIR}/polarity_samples.csv"
+REC_PORT="$(case "$RD_TARGET" in mock) echo 52365 ;; *) echo 21 ;; esac)"
+REC_PID=""
 if [[ "$RD_DRY_RUN" == "true" ]]; then
-  rd_log "  [dry-run] python3 ${RD_ROOT_DIR}/tools/actuator_polarity_recorder.py --target $RD_TARGET --csv $REC_CSV"
+  rd_log "  [dry-run] python3 ${RD_ROOT_DIR}/tools/actuator_polarity_recorder.py --target $RD_TARGET --port $REC_PORT --csv $REC_CSV"
 else
   python3 "${RD_ROOT_DIR}/tools/actuator_polarity_recorder.py" \
-      --target "$RD_TARGET" --csv "$REC_CSV" --duration "$DURATION_S" \
+      --target "$RD_TARGET" --port "$REC_PORT" --csv "$REC_CSV" --duration "$DURATION_S" \
       > "$REC_LOG" 2>&1 &
-  rd_track_bg_pid "$!"
+  REC_PID=$!
+  rd_track_bg_pid "$REC_PID"
   sleep 1
+  kill -0 "$REC_PID" 2>/dev/null || { rd_die "polarity recorder exited before injection; see $REC_LOG"; }
 fi
 
 # 2) 顺序注入 5 路执行器（每路注入 + 斜坡 -> 0）
@@ -93,6 +97,7 @@ inject_one() {
   fi
 
   rd_log "step: inject channel='$ch' duration=${seconds}s"
+  local inject_ec
   set +e
   timeout "${seconds}" python3 "${RD_ROOT_DIR}/tools/manual_protocol_injector.py" \
       --headless --continuous \
@@ -100,14 +105,16 @@ inject_one() {
       --ctrl-mode 238 \
       "${args[@]}" \
       > "${RD_RUN_DIR}/inject_${ch}.log" 2>&1
+  inject_ec=$?
   set -e
+  [[ "$inject_ec" -eq 0 || "$inject_ec" -eq 124 ]] || rd_die "injector '$ch' failed exit=$inject_ec"
 
   # 收尾：尝试发一帧全零；实际接纳和执行输出需独立反馈。
-  python3 - "$TGT_IP" "$TGT_PORT" <<'PYEOF' >> "${RD_RUN_DIR}/inject_zero.log" 2>&1
+  python3 - "$RD_ROOT_DIR" "$TGT_IP" "$TGT_PORT" <<'PYEOF' >> "${RD_RUN_DIR}/inject_zero.log" 2>&1
 import socket, sys
-sys.path.insert(0, ".")
+sys.path.insert(0, sys.argv[1])
 from common.protocol import build_downlink_packet, KEY_THRUST, KEY_LEFT, KEY_RIGHT, KEY_TOP, KEY_BOTTOM
-ip, port = sys.argv[1], int(sys.argv[2])
+ip, port = sys.argv[2], int(sys.argv[3])
 pkt = build_downlink_packet(
     command_payload={KEY_THRUST:0.0, KEY_LEFT:0.0, KEY_RIGHT:0.0, KEY_TOP:0.0, KEY_BOTTOM:0.0},
     frame_counter=0, obj_address=1,
@@ -120,6 +127,7 @@ pkt = build_downlink_packet(
 )
 s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.sendto(pkt, (ip, port)); s.close()
 PYEOF
+  [[ $? -eq 0 ]] || rd_die "failed to send zero/ESTOP after '$ch'"
 }
 
 for ch in "${CHANNELS[@]}"; do
@@ -154,6 +162,15 @@ REPORT="${RD_RUN_DIR}/report.md"
 
 if [[ "$RD_DRY_RUN" == "true" ]]; then
   rd_log "[dry-run] skipping pass criteria"
+else
+  [[ -n "$REC_PID" ]] && wait "$REC_PID" || rd_die "polarity recorder failed"
+  python3 - "$REC_CSV" <<'PY' || rd_die "S2 requires at least 2 feedback samples"
+import csv, sys
+with open(sys.argv[1], newline="", encoding="utf-8") as handle:
+    rows = list(csv.DictReader(handle))
+if len(rows) < 2:
+    raise SystemExit(1)
+PY
 fi
 rd_mark_stage_completed
 rd_log "S2 done."

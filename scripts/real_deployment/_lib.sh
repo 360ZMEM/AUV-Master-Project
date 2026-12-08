@@ -145,6 +145,12 @@ rd_stop_bg_pids() {
     [[ -z "$pid" ]] && continue
     kill -TERM "$pid" >/dev/null 2>&1 || true
   done
+  sleep 1 || true
+  for pid in "${RD_BG_PIDS[@]:-}"; do
+    [[ -z "$pid" ]] && continue
+    kill -KILL "$pid" >/dev/null 2>&1 || true
+    wait "$pid" 2>/dev/null || true
+  done
 }
 
 rd_start_log_receiver_bg() {
@@ -165,12 +171,24 @@ rd_start_mock_amd_bg() {
     return 0
   fi
   rd_log "starting mock AMD (sim_holoocean main, backend=pvs, bridge=protocol_udp)"
+  local config="${RD_RUN_DIR}/mock_amd_config.yaml"
   if [[ "$RD_DRY_RUN" == "true" ]]; then
-    rd_log "  [dry-run] python3 ${RD_ROOT_DIR}/sim_holoocean/apps/main.py --backend pvs --bridge protocol_udp"
+    rd_log "  [dry-run] python3 sim_holoocean/apps/run_zenoh_bridge.py --config $config"
     return 0
   fi
+  python3 - "$RD_ROOT_DIR/config/bridge_params.yaml" "$config" <<'PY'
+import sys
+import yaml
+source, target = sys.argv[1:]
+with open(source, encoding="utf-8") as handle:
+    config = yaml.safe_load(handle)
+config.setdefault("bridge", {})["backend"] = "protocol_udp"
+config.setdefault("simulation", {})["backend"] = "pvs"
+with open(target, "w", encoding="utf-8") as handle:
+    yaml.safe_dump(config, handle, sort_keys=False)
+PY
   ( cd "$RD_ROOT_DIR" \
-    && python3 sim_holoocean/apps/main.py --backend pvs --bridge protocol_udp \
+    && exec python3 sim_holoocean/apps/run_zenoh_bridge.py --config "$config" \
         > "${RD_RUN_DIR}/mock_amd.stdout" \
         2> "${RD_RUN_DIR}/mock_amd.stderr" ) &
   rd_track_bg_pid "$!"

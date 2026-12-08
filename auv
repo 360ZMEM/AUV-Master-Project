@@ -7,6 +7,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RT="$ROOT/.runtime/auv"
 RUNS="$RT/runs"
 TOOLS="$ROOT/tools/ops"
+PROBE="$ROOT/tools/jetson_stage_probe.py"
 STACK_SH="$ROOT/scripts/start_pc104_fanout_concurrent.sh"
 STOP_SH="$ROOT/scripts/stop_pc104_fanout_concurrent.sh"
 STATUS_SH="$ROOT/scripts/status_pc104_fanout_concurrent.sh"
@@ -22,10 +23,13 @@ auv —— Jetson 侧联调入口（PC 主控位场景下多用于被远程管�
   栈:     ./auv link up|down|status   并发栈（fan-out+bridge）——PC 端 auv link 经 ssh 调这里
   体检:   ./auv doctor                WiFi 纯净(K47)/zenohd/fan-out/仓库状态
   状态:   ./auv status                栈+zenohd+fan-out 计数一屏
-  阶段:   ./auv run L1 [target]       包装仓库既有阶段脚本（01_link_audit 等，run 目录沿用
-                                      log/real_deployment/ 制度；target=real 需 --i-have-physical-auv）
+  阶段:   ./auv L0..L6 [参数]         本机统一入口；L2-L6 默认 simulate，不触推进器
+                                      live 需 --mode live --allow-live --i-have-physical-auv
+                                      --authorization-file <file>，并进入 S0-S5 验收脚本
+  兼容:   ./auv run L1 [target]       旧阶段脚本入口（log/real_deployment/ 制度）
   回放:   ./auv review list|show|plot|report|reset <run>   （与 PC 同一套 python 工具，runs=.runtime/auv/runs）
-  急停:   PC 端 .\auv.ps1 stop（本端不重复提供，避免双入口误触；实体互锁永远保底）
+  急停:   ./auv stop [--once]          先停本机阶段进程并停桥接，再独立发送零值 ESTOP
+                                      --once 发一帧；默认持续到 Ctrl+C；实体急停始终优先
 EOF
 }
 
@@ -54,12 +58,32 @@ doctor() {
   return $fail
 }
 
+fanout_arbiter_state() {
+  local pid cmd
+  pid="$(pgrep -f pc104_udp_fanout | head -1 || true)"
+  [[ -n "$pid" ]] || { echo "NOT_RUNNING"; return; }
+  if [[ -r "/proc/$pid/cmdline" ]]; then
+    cmd="$(tr '\0' ' ' < "/proc/$pid/cmdline")"
+    if [[ "$cmd" == *--allow-nonzero-actuator* ]]; then
+      echo "NONZERO_ALLOWED"
+    else
+      echo "allow_nonzero=False"
+    fi
+  else
+    echo "UNKNOWN"
+  fi
+}
+
 link_up() {
   if pgrep -f pc104_udp_fanout >/dev/null; then echo '[link] fan-out 已在跑，先 auv link down'; return 1; fi
   bash "$STACK_SH" --passive --command-hz 2.0 > "$RT/link_up.out" 2>&1 &
-  sleep 6
-  if pgrep -f pc104_udp_fanout >/dev/null; then
-    echo '[link] up OK（fan-out --passive 2Hz；零仲裁 allow_nonzero=False 默认在位）'
+  local waited=0
+  while (( waited < 30 )); do
+    pgrep -f pc104_udp_fanout >/dev/null && ss -H -lunp 'sport = :21' 2>/dev/null | grep -q . && break
+    sleep 1; ((waited++))
+  done
+  if pgrep -f pc104_udp_fanout >/dev/null && ss -H -lunp 'sport = :21' 2>/dev/null | grep -q .; then
+    echo "[link] up OK（fan-out --passive 2Hz；实测零仲裁 $(fanout_arbiter_state)）"
     tail -3 "$ROOT/.runtime/pc104_fanout/logs/fanout.log" 2>/dev/null | sed 's/^/    /'
   else
     echo "[link] FAIL —— 看 $RT/link_up.out"; tail -8 "$RT/link_up.out" | sed 's/^/    /'; return 1
@@ -72,12 +96,236 @@ link_down() {
   pgrep -f pc104_udp_fanout >/dev/null && { echo '[link] 仍有残留，看 '"$RT/link_down.out"; return 1; } || echo '[link] down OK（端口已释放）'
 }
 link_status() {
-  if pgrep -f pc104_udp_fanout >/dev/null; then
-    echo "stack=UP fanout_pid=$(pgrep -f pc104_udp_fanout | head -1)"
+  local pid
+  pid="$(pgrep -f pc104_udp_fanout | head -1 || true)"
+  if [[ -n "$pid" ]]; then
+    echo "stack=UP fanout_pid=$pid fanout_arbiter=$(fanout_arbiter_state)"
     grep -c "forward" "$ROOT/.runtime/pc104_fanout/logs/fanout.log" 2>/dev/null | sed 's/^/  forward_lines=/'
     tail -2 "$ROOT/.runtime/pc104_fanout/logs/fanout.log" 2>/dev/null | sed 's/^/  /'
   else echo "stack=DOWN"; fi
   pgrep -f 'zenoh-1.9.0/zenohd' >/dev/null && echo "zenohd=UP" || echo "zenohd=DOWN"
+}
+
+new_run_dir() {
+  local stage="$1" ts n rid
+  ts="$(date +%Y%m%d)"
+  n=$(( $(find "$RUNS" -maxdepth 1 -type d -name "${stage}J-$ts-*" 2>/dev/null | wc -l) + 1 ))
+  rid="${stage}J-$ts-$(printf '%03d' "$n")"
+  mkdir -p "$RUNS/$rid/raw" "$RUNS/$rid/config" "$RUNS/$rid/derived"
+  printf '%s\n' "$RUNS/$rid"
+}
+
+run_probe_stage() {
+  local stage="$1"; shift
+  local mode=simulate live=false physical=false auth="" arg
+  local -a probe_args=()
+  while [[ $# -gt 0 ]]; do
+    arg="$1"
+    case "$arg" in
+      --mode) mode="${2:?--mode needs a value}"; shift 2 ;;
+      --mode=*) mode="${arg#*=}"; shift ;;
+      --allow-live) live=true; shift ;;
+      --i-have-physical-auv) physical=true; shift ;;
+      --authorization-file) auth="${2:?--authorization-file needs a value}"; shift 2 ;;
+      --authorization-file=*) auth="${arg#*=}"; shift ;;
+      *) probe_args+=("$arg"); shift ;;
+    esac
+  done
+  case "$mode" in simulate|live) ;; *) echo "[auv $stage] --mode must be simulate|live" >&2; return 2 ;; esac
+  if [[ "$mode" == live ]]; then
+    [[ "$live" == true && "$physical" == true ]] || {
+      echo "[auv $stage] live 必须同时给出 --allow-live --i-have-physical-auv" >&2; return 2;
+    }
+    [[ -z "$auth" || -f "$auth" ]] || { echo "[auv $stage] authorization file not found: $auth" >&2; return 2; }
+  fi
+  local dir output
+  dir="$(new_run_dir "$stage")"
+  output="$dir/raw/probe.jsonl"
+  printf 'stage=%s\nmode=%s\nallow_live=%s\nphysical=%s\nauthorization_file=%s\nstarted_at=%s\n' \
+    "$stage" "$mode" "$live" "$physical" "$auth" "$(date --iso-8601=seconds)" > "$dir/config/entry.txt"
+  mkdir -p "$RT/active"
+  setsid "$PY" "$PROBE" --stage "$stage" --mode "$mode" --output "$output" "${probe_args[@]}" &
+  local pid=$!
+  printf '%s\n' "$pid" > "$RT/active/$stage.pid"
+  local rc
+  wait "$pid"; rc=$?
+  rm -f "$RT/active/$stage.pid"
+  if [[ -f "$dir/raw/probe.summary.json" ]]; then
+    cp "$dir/raw/probe.summary.json" "$dir/derived/summary.json"
+  else
+    printf '{"stage":"%s","status":"FAILED_NO_SUMMARY","exit_code":%s}\n' "$stage" "$rc" > "$dir/derived/summary.json"
+    echo "[auv $stage][WARN] probe 未生成 summary.json，已写入失败占位证据" >&2
+  fi
+  echo "[auv $stage] evidence=$dir exit=$rc"
+  return "$rc"
+}
+
+authorize_real_stage() {
+  local stage_id="$1" auth="$2" params="$ROOT/brain_linux/config/params.protocol_udp_arbiter.real.yaml"
+  [[ -f "$params" ]] || params="$ROOT/brain_linux/config/params.protocol_udp_arbiter.yaml"
+  [[ -n "${RD_PHYSICAL_DEVICE_ID:-}" && -n "${RD_FIRMWARE_ID:-}" ]] || {
+    echo "[auv] real 需要设置 RD_PHYSICAL_DEVICE_ID 与 RD_FIRMWARE_ID" >&2; return 2;
+  }
+  "$PY" "$ROOT/tools/rd_acceptance.py" --root "$ROOT" --params "$params" --target real \
+    --stage "$stage_id" --device-id "$RD_PHYSICAL_DEVICE_ID" --firmware-id "$RD_FIRMWARE_ID" \
+    --authorization-file "$auth" authorize
+}
+
+run_acceptance_stage() {
+  local stage="$1" script="$2"; shift 2
+  local stage_id
+  case "$stage" in
+    L2) stage_id="S2_static_actuator" ;;
+    L3|L4) stage_id="S3_shadow_navigation" ;;
+    L5) stage_id="S4_closed_loop_single" ;;
+    L6) stage_id="S5_full_autonomy" ;;
+    *) echo "[auv] live stage unsupported: $stage" >&2; return 2 ;;
+  esac
+  local mode=simulate live=false physical=false auth="" arg
+  local -a stage_args=()
+  while [[ $# -gt 0 ]]; do
+    arg="$1"
+    case "$arg" in
+      --mode) mode="${2:?--mode needs a value}"; shift 2 ;;
+      --mode=*) mode="${arg#*=}"; shift ;;
+      --allow-live) live=true; shift ;;
+      --i-have-physical-auv) physical=true; shift ;;
+      --authorization-file) auth="${2:?--authorization-file needs a value}"; shift 2 ;;
+      --authorization-file=*) auth="${arg#*=}"; shift ;;
+      *) stage_args+=("$arg"); shift ;;
+    esac
+  done
+  [[ "$mode" == live ]] || { echo "[auv $stage] real deployment requires --mode live" >&2; return 2; }
+  for arg in "${stage_args[@]}"; do
+    [[ "$arg" == --target || "$arg" == --target=* ]] && {
+      echo "[auv $stage] live 固定为 real，禁止用 --target 降级" >&2; return 2;
+    }
+  done
+  [[ "$live" == true && "$physical" == true ]] || {
+    echo "[auv $stage] live 必须同时给出 --allow-live --i-have-physical-auv" >&2; return 2;
+  }
+  [[ -n "$auth" && -f "$auth" ]] || { echo "[auv $stage] live 必须给出有效 --authorization-file" >&2; return 2; }
+  authorize_real_stage "$stage_id" "$auth" || return 2
+  mkdir -p "$RT/active"
+  setsid bash "$script" --target real --i-have-physical-auv --authorization-file "$auth" "${stage_args[@]}" &
+  local pid=$! rc
+  printf '%s\n' "$pid" > "$RT/active/$stage.pid"
+  wait "$pid"; rc=$?
+  rm -f "$RT/active/$stage.pid"
+  return "$rc"
+}
+
+run_local_stage() {
+  local stage="$1"; shift
+  case "$stage" in
+    L0)
+      bash "$RD_SH/00_static_preflight.sh" "$@" || return $?
+      "$PY" "$TOOLS/l0_reference.py" --repo "$ROOT" --case zero
+      "$PY" "$TOOLS/l0_reference.py" --repo "$ROOT" --case clamped999
+      ;;
+    L1)
+      local target="" prev="" mode="" auth=""
+      for arg in "$@"; do
+        [[ "$prev" == "--target" ]] && target="$arg"
+        [[ "$arg" == --target=* ]] && target="${arg#*=}"
+        [[ "$prev" == "--mode" ]] && mode="$arg"
+        [[ "$arg" == --mode=* ]] && mode="${arg#*=}"
+        [[ "$prev" == "--authorization-file" ]] && auth="$arg"
+        [[ "$arg" == --authorization-file=* ]] && auth="${arg#*=}"
+        prev="$arg"
+      done
+      [[ -z "$mode" || "$mode" == live ]] || { echo "[auv L1] --mode 仅支持 live；mock/vxsim 请用 --target" >&2; return 2; }
+      if [[ "$target" == real || "$mode" == live ]]; then
+        [[ "$target" == real ]] || { echo "[auv L1] live 必须显式使用 --target real" >&2; return 2; }
+        [[ "$auth" == /* && -f "$auth" ]] || { echo "[auv L1] real 必须给出绝对路径 --authorization-file" >&2; return 2; }
+        authorize_real_stage "S1_link_audit" "$auth" || return 2
+        link_up || return 1
+      fi
+      bash "$RD_SH/01_link_audit.sh" "$@"
+      ;;
+    L2|L3|L4|L5)
+      local mode="" prev=""
+      for arg in "$@"; do
+        [[ "$prev" == "--mode" ]] && mode="$arg"
+        [[ "$arg" == --mode=* ]] && mode="${arg#*=}"
+        prev="$arg"
+      done
+      if [[ "$mode" == live ]]; then
+        case "$stage" in
+          L2) run_acceptance_stage "$stage" "$RD_SH/02_static_actuator.sh" "$@" ;;
+          L3) echo "[auv L3] live 人工直驱没有独立实物验收脚本；请使用 L2 静态执行器、L4 影子导航或经批准的专用工具" >&2; return 2 ;;
+          L4) run_acceptance_stage "$stage" "$RD_SH/03_shadow_navigation.sh" "$@" ;;
+          L5) run_acceptance_stage "$stage" "$RD_SH/04_closed_loop_single.sh" "$@" ;;
+        esac
+      else
+        [[ -f "$PROBE" ]] || { echo "[auv $stage] 缺 tools/jetson_stage_probe.py" >&2; return 2; }
+        run_probe_stage "$stage" "$@"
+      fi
+      ;;
+    L6)
+      local mode="" auth="" live=false physical=false
+      local -a original_args=("$@")
+      while [[ $# -gt 0 ]]; do
+        case "$1" in
+          --mode) mode="${2:?}"; shift 2 ;;
+          --mode=*) mode="${1#*=}"; shift ;;
+          --authorization-file) auth="${2:?}"; shift 2 ;;
+          --authorization-file=*) auth="${1#*=}"; shift ;;
+          --allow-live) live=true; shift ;;
+          --i-have-physical-auv) physical=true; shift ;;
+          *) shift ;;
+        esac
+      done
+      if [[ "$mode" == live ]]; then
+        [[ "$live" == true && "$physical" == true ]] || { echo "[auv L6] live 必须同时给出 --allow-live --i-have-physical-auv" >&2; return 2; }
+        [[ -n "$auth" && -f "$auth" ]] || { echo "[auv L6] live 必须给出有效 --authorization-file" >&2; return 2; }
+        run_acceptance_stage L6 "$RD_SH/05_full_autonomy.sh" "${original_args[@]}"
+      else
+        run_probe_stage L6 "${original_args[@]}"
+      fi
+      ;;
+    *) echo "[auv] stage must be L0..L6" >&2; return 2 ;;
+  esac
+}
+
+safe_stop() {
+  cd "$ROOT" || return 1
+  local once=false
+  [[ "${1:-}" == "--once" ]] && once=true
+  mkdir -p "$RT/active"
+  local pidfile pid
+  for pidfile in "$RT"/active/L*.pid; do
+    [[ -f "$pidfile" ]] || continue
+    read -r pid < "$pidfile" || true
+    if [[ "${pid:-}" =~ ^[0-9]+$ ]] && kill -0 "$pid" 2>/dev/null; then
+      echo "[stop] 停止本机阶段进程组 $pid"
+      kill -TERM -- "-$pid" 2>/dev/null || kill -TERM "$pid" 2>/dev/null || true
+      sleep 1
+      kill -KILL -- "-$pid" 2>/dev/null || true
+    fi
+    rm -f "$pidfile"
+  done
+  bash "$STOP_SH" > "$RT/stop.out" 2>&1 || true
+  echo "[stop] 本机控制源与桥接已请求停止；开始独立 UDP ESTOP"
+  if [[ "$once" == true ]]; then
+    "$PY" - <<'PY'
+import socket
+from common.protocol import build_downlink_packet, KEY_THRUST, KEY_LEFT, KEY_RIGHT, KEY_TOP, KEY_BOTTOM
+pkt = build_downlink_packet(
+    command_payload={KEY_THRUST: 0.0, KEY_LEFT: 0.0, KEY_RIGHT: 0.0, KEY_TOP: 0.0, KEY_BOTTOM: 0.0},
+    frame_counter=0, obj_address=1, control_mode_byte=0x01,
+    work_instruction=0x02, orientation_deg=0.0,
+    depth_protect_params=(0, 0), bottom_protect_params=(0, 0),
+    preset_time_tenths_min=0, spare_params=(0, 0),
+    parameter_values=[0] * 12, main_motor_rpm_scale=15.0, side_motor_rpm=0,
+)
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+s.sendto(pkt, ("192.168.0.101", 21))
+print("[stop][CRITICAL] 仅发送一帧零值 ESTOP；无接收确认、未证明执行器停稳。持续停请移除 --once；实体急停优先")
+PY
+  else
+    bash "$RD_SH/kill_switch.sh" --target real --i-have-physical-auv
+  fi
 }
 
 run_stage() {
@@ -90,9 +338,11 @@ run_stage() {
     dir="$RUNS/$rid"; mkdir -p "$dir/raw" "$dir/config" "$dir/derived"
     cp "$ROOT/.runtime/pc104_fanout/logs/fanout.log" "$dir/raw/fanout.log" 2>/dev/null || true
     link_status > "$dir/derived/jetson_side_summary.txt"
+    local arbiter nonzero; arbiter="$(fanout_arbiter_state)"
+    case "$arbiter" in NONZERO_ALLOWED) nonzero="ALLOWED" ;; *) nonzero="UNKNOWN/NOT_PROVEN" ;; esac
     ( cd "$TOOLS" && "$PY" runs_manifest_cli.py make-manifest --run-dir "$dir" --stage L1J \
         --purpose "Jetson 侧 L1 配合腿快照：fan-out 全量日志(downlink/blocked/forward 计数)+栈状态" \
-        --gates '{"nonzero":"禁止","fanout_arbiter":"allow_nonzero=False","side":"jetson"}' \
+        --gates "{\"nonzero\":\"$nonzero\",\"fanout_arbiter\":\"$arbiter\",\"side\":\"jetson\",\"source\":\"fanout_cmdline\"}" \
         --thesis '["S1:fan-out 转发的 Jetson 侧对账证据"]' --verdict INFO --raw "$dir/raw/fanout.log" )
     echo "[run snapshot] $rid 已建: $dir（PC 端 ./auv.ps1 review pull $rid 汇总）"
     return 0
@@ -107,7 +357,7 @@ run_stage() {
     3) script="$RD_SH/03_shadow_navigation.sh" ;;
     4) script="$RD_SH/04_closed_loop_single.sh" ;;
     5) script="$RD_SH/05_full_autonomy.sh" ;;
-    6) echo '[auv run L6] 全自主前置硬门（G003/下水签核/L5 达标）未闭合，W4 向导接入前不放行'; return 1 ;;
+    6) run_local_stage L6 "$@"; return $? ;;
     *) echo '阶段号 0..6'; return 1 ;;
   esac
   [ -x "$script" ] || [ -f "$script" ] || { echo "[auv run] 缺脚本: $script"; return 1; }
@@ -118,6 +368,8 @@ run_stage() {
 cmd="${1:-help}"; shift || true
 case "$cmd" in
   help|-h|--help) usage ;;
+  L0|l0|L1|l1|L2|l2|L3|l3|L4|l4|L5|l5|L6|l6) run_local_stage "${cmd^^}" "$@" ;;
+  stop|estop) safe_stop "${1:-}" ;;
   doctor) doctor ;;
   status) link_status ;;
   link)
@@ -135,8 +387,12 @@ case "$cmd" in
       report) py runs_report.py "$@" ;;
       reset) py runs_reset_derived.py "$@" ;;
       push-run)
-        rid="${1:?用法: ./auv review push-run <runID>}"
-        echo "[review] push-run: 由 PC 侧拉取更稳——在 PC 运行  .\\auv.ps1 review pull $rid" ;;
+        rid="${1:?用法: ./auv review push-run <runID> <user@host:destination> [rsync args...]}"
+        dest="${2:?缺少目标路径；示例: 192.168.0.10:C:/auv_runs/}"
+        shift 2 || true
+        [[ -d "$RUNS/$rid" ]] || { echo "[review] 找不到 run: $rid" >&2; exit 1; }
+        command -v rsync >/dev/null || { echo "[review] 本机缺少 rsync" >&2; exit 127; }
+        rsync -az --delete "$RUNS/$rid/" "$dest" "$@" ;;
       *) echo 'review 子命令: list|show|plot|report|reset|push-run'; exit 1 ;;
     esac ;;
   *) usage; exit 1 ;;
