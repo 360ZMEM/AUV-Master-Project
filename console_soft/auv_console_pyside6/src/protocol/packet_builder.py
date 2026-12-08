@@ -231,32 +231,38 @@ class PacketBuilder:
         # 字节23-24: 主推进器转速 (Int16, 大端序)
         # 范围: -1500 ~ 1500 RPM
         # 负值 = 反转, 正值 = 正转
-        struct.pack_into('>h', packet, 23, motor_speeds[0])
+        # C8 硬限幅: 越界/损坏数据一律收敛到物理量程, 不再依赖 UI 约束或抛 struct 异常
+        motor_main_clamped = max(-1500, min(1500, int(motor_speeds[0])))
+        motor_side_clamped = max(-4000, min(4000, int(motor_speeds[1])))
+        struct.pack_into('>h', packet, 23, motor_main_clamped)
 
         # 字节25-26: 侧推进器转速 (Int16, 大端序)
         # 范围: -4000 ~ 4000 RPM
         # 用于横向推进和转向
-        struct.pack_into('>h', packet, 25, motor_speeds[1])
+        struct.pack_into('>h', packet, 25, motor_side_clamped)
 
         # ========== 舵角控制 (字节 27-34) ==========
         # 所有舵角单位: ×0.1°, 范围: -300 ~ 300 (±30°)
+        # C8 硬限幅: 同上, 越界收敛
+        rudder_clamped = [max(-300, min(300, int(a))) for a in rudder_angles[:4]]
 
         # 字节27-28: 左水平舵角 (Int16, 大端序)
-        struct.pack_into('>h', packet, 27, rudder_angles[0])
+        struct.pack_into('>h', packet, 27, rudder_clamped[0])
 
         # 字节29-30: 右水平舵角 (Int16, 大端序)
-        struct.pack_into('>h', packet, 29, rudder_angles[1])
+        struct.pack_into('>h', packet, 29, rudder_clamped[1])
 
         # 字节31-32: 上垂直舵角 (Int16, 大端序)
-        struct.pack_into('>h', packet, 31, rudder_angles[2])
+        struct.pack_into('>h', packet, 31, rudder_clamped[2])
 
         # 字节33-34: 下垂直舵角 (Int16, 大端序)
-        struct.pack_into('>h', packet, 33, rudder_angles[3])
+        struct.pack_into('>h', packet, 33, rudder_clamped[3])
 
         # ========== 航向角 (字节 35-36) ==========
         # 目标航向 (UInt16, 大端序)
         # 单位: ×0.1°, 范围: 0-3599 (0-359.9°)
-        struct.pack_into('>H', packet, 35, orientation)
+        # C8: 超界回绕到 0-3599, 防止 pack 异常
+        struct.pack_into('>H', packet, 35, int(orientation) % 3600)
 
         # ========== 12个可调参数 (字节 37-68) ==========
 

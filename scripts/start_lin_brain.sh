@@ -101,6 +101,8 @@ handle_sigterm() {
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BRAIN_DIR="$ROOT_DIR/brain_linux"
+BRAIN_INSTALL="${AUV_BRAIN_INSTALL:-$BRAIN_DIR/install/l0_preflight}"
+BRAIN_BUILD="${AUV_BRAIN_BUILD:-$BRAIN_DIR/build/l0_preflight}"
 WORKSPACE_ROOT="$(cd "$ROOT_DIR/.." && pwd)"
 FOXGLOVE_SDK_ROS_DIR="${FOXGLOVE_SDK_ROS_DIR:-$WORKSPACE_ROOT/foxglove-sdk/ros}"
 
@@ -131,9 +133,9 @@ if command -v python3 >/dev/null 2>&1; then
   fi
 fi
 
-if [[ -f "$BRAIN_DIR/install/setup.bash" ]]; then
+if [[ -f "$BRAIN_INSTALL/setup.bash" ]]; then
   set +u
-  source "$BRAIN_DIR/install/setup.bash"
+  source "$BRAIN_INSTALL/setup.bash"
   set -u
 fi
 
@@ -173,15 +175,16 @@ else
   colcon build \
     --executor sequential \
     --cmake-clean-cache \
+    --build-base "$BRAIN_BUILD" --install-base "$BRAIN_INSTALL" --merge-install \
     --packages-select "${PKGS[@]}" \
     --cmake-args \
       -DPython3_EXECUTABLE="$ROS_PYTHON" \
       -DPYTHON_EXECUTABLE="$ROS_PYTHON"
 fi
 
-if [[ -f "$BRAIN_DIR/install/setup.bash" ]]; then
+if [[ -f "$BRAIN_INSTALL/setup.bash" ]]; then
   set +u
-  source "$BRAIN_DIR/install/setup.bash"
+  source "$BRAIN_INSTALL/setup.bash"
   set -u
 fi
 

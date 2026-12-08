@@ -1,0 +1,35 @@
+# 出图样式配置（第2层独立可调；改样式=改本文件，不改代码）
+# 用法: runs_plot.py <run目录> --style screen|thesis
+styles:
+  screen:                      # 屏幕快览：大字号、高饱和、800x480
+    figsize: [10.0, 6.0]
+    dpi: 110
+    font_family: sans
+    grid: true
+    linewidth: 1.2
+    colors: ["#1f77b4", "#d62728", "#2ca02c", "#ff7f0e", "#9467bd", "#8c564b"]
+    facecolor: "#101418"       # 深色底
+    textcolor: "#e8e8e8"
+    title_zh: true
+  thesis:                      # 论文样式：紧凑、可灰度打印、矢量友好 300dpi
+    figsize: [6.5, 4.0]
+    dpi: 300
+    font_family: serif
+    grid: true
+    linewidth: 1.0
+    colors: ["#000000", "#555555", "#999999", "#bbbbbb", "#333333", "#777777"]
+    facecolor: "#ffffff"
+    textcolor: "#000000"
+    title_zh: true
+# 面板分组：每组一张图；组内通道全零/缺失时自动跳过（link 组恒出）
+panels:
+  link:      {title: "链路健康", channels: [rate_hz, frame_gap, checksum_err]}
+  actuator:  {title: "执行器反馈", channels: [main_rpm, side_rpm, fin_left, fin_right, fin_top, fin_bottom]}
+  navatt:    {title: "导航与姿态", channels: [depth_m, altitude_m, heading_deg, pitch_deg, roll_deg]}
+  power:     {title: "电源", channels: [voltage_v, current_a, soc]}
+  env:       {title: "环境感知（DVL/IMU/前视声呐）", channels: [dvl_x, dvl_y, dvl_z, gyro_x, gyro_y, gyro_z, sonar_slope]}
+  timing:    {title: "PC104 时统", channels: [pc104_uptime_s, dvl_bi_delta_s]}
+# 发送帧面板（send jsonl）
+send_panels:
+  cmd:       {title: "下行命令（$CKTH）", channels: [main_raw, side_raw, depth_raw]}
+  rudder:    {title: "四舵命令", channels: [rudder0, rudder1, rudder2, rudder3]}

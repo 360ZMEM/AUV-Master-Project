@@ -188,8 +188,12 @@ class UDPTransceiver:
         bind_ip: str = "0.0.0.0",
         uplink_port: int = UPLINK_PORT,
         log_port: int = LOG_PORT,
+        downlink_host: str | None = None,
+        downlink_port: int = VXWORKS_PORT,
     ):
         self.vxworks_ip = vxworks_ip
+        self.downlink_host = downlink_host or vxworks_ip
+        self.downlink_port = downlink_port
         self.bind_ip = bind_ip
         self.uplink_port = uplink_port
         self.log_port = log_port
@@ -228,7 +232,7 @@ class UDPTransceiver:
     def send_heartbeat(self, **kwargs):
         kwargs.setdefault("frame_counter", self._frame_counter)
         pkt = build_heartbeat_packet(**kwargs)
-        self._tx_sock.sendto(pkt, (self.vxworks_ip, VXWORKS_PORT))
+        self._tx_sock.sendto(pkt, (self.downlink_host, self.downlink_port))
         self._frame_counter = (self._frame_counter + 1) & 0xFF
 
     def get_last_uplink(self) -> UplinkStatus | None:
@@ -508,7 +512,7 @@ class HILTestSuite:
         """TEST-V8a: 持续发送心跳保持 Jetson 看门狗不触发。"""
         print("[TEST] 心跳保活 (5s)...")
         for _ in range(50):
-            self.udp.send_heartbeat(ctrl_mode=0xEE, motor_speed1=300)
+            self.udp.send_heartbeat(ctrl_mode=0xEE, motor_speed1=0)
             time.sleep(0.1)
         time.sleep(0.5)
         st = self.udp.get_last_uplink()
@@ -524,7 +528,7 @@ class HILTestSuite:
         print("[TEST] Jetson 失联 Bit14...")
         # 先发心跳让系统进入 Jetson 模式
         for _ in range(20):
-            self.udp.send_heartbeat(ctrl_mode=0xEE, motor_speed1=300)
+            self.udp.send_heartbeat(ctrl_mode=0xEE, motor_speed1=0)
             time.sleep(0.1)
         # 停止发送, 等待 1.5s (看门狗 1.0s 超时 + 余量)
         time.sleep(2.0)
@@ -907,7 +911,7 @@ class HILTestSuite:
         def _send():
             t0 = time.time()
             while time.time() - t0 < duration:
-                self.udp.send_heartbeat(ctrl_mode=0xEE, motor_speed1=300)
+                self.udp.send_heartbeat(ctrl_mode=0xEE, motor_speed1=0)
                 time.sleep(0.1)
         threading.Thread(target=_send, daemon=True).start()
 
@@ -987,6 +991,17 @@ def parse_args() -> argparse.Namespace:
         help=f"UdpLogger 日志监听端口 (默认: {LOG_PORT})",
     )
     parser.add_argument(
+        "--downlink-host",
+        default="",
+        help="下行发送地址；缺省等于 --host。fan-out 模式应指向 Jetson fan-out",
+    )
+    parser.add_argument(
+        "--downlink-port",
+        type=int,
+        default=VXWORKS_PORT,
+        help=f"下行发送端口 (默认: {VXWORKS_PORT})",
+    )
+    parser.add_argument(
         "--telnet-port",
         type=int,
         default=23,
@@ -1020,6 +1035,8 @@ def main() -> int:
             bind_ip=args.bind,
             uplink_port=args.uplink_port,
             log_port=args.log_port,
+            downlink_host=args.downlink_host or None,
+            downlink_port=args.downlink_port,
         )
         udp.start()
     except OSError as e:

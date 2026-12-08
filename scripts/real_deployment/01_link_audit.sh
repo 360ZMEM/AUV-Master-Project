@@ -58,18 +58,31 @@ HIL_HOST="$(case "$RD_TARGET" in
   vxsim) echo "127.0.0.1" ;;
   real)  echo "192.168.0.101" ;;
 esac)"
+HIL_UPLINK_PORT="$(case "$RD_TARGET" in
+  mock)  echo "52365" ;;
+  vxsim) echo "21" ;;
+  real)  echo "52365" ;;
+esac)"
+HIL_BIND="$(case "$RD_TARGET" in real) echo "127.0.0.1" ;; *) echo "0.0.0.0" ;; esac)"
+HIL_DOWNLINK_HOST="$(case "$RD_TARGET" in
+  mock)  echo "127.0.0.1" ;;
+  vxsim) echo "127.0.0.1" ;;
+  real)  echo "192.168.0.11" ;;
+esac)"
+HIL_DOWNLINK_PORT="$(case "$RD_TARGET" in mock) echo "52364" ;; *) echo "21" ;; esac)"
 
 if [[ "$RD_DRY_RUN" == "true" ]]; then
   rd_log "  [dry-run] timeout ${DURATION_S}s python3 ${RD_SCRIPTS_DIR}/vxworks_safety_hil.py --mode auto-udp --host ${HIL_HOST}"
 else
   set +e
-  timeout "${DURATION_S}" python3 "${RD_SCRIPTS_DIR}/vxworks_safety_hil.py" \
-      --mode auto-udp --host "$HIL_HOST" \
+  timeout "${DURATION_S}" python3 -u "${RD_SCRIPTS_DIR}/vxworks_safety_hil.py" \
+      --mode auto-udp --host "$HIL_HOST" --bind "$HIL_BIND" \
+      --uplink-port "$HIL_UPLINK_PORT" \
+      --downlink-host "$HIL_DOWNLINK_HOST" --downlink-port "$HIL_DOWNLINK_PORT" \
       > "$HIL_LOG" 2>&1
   HIL_EC=$?
   set -e
-  # timeout 124 表示超时正常结束、不视为失败
-  if [[ "$HIL_EC" -ne 0 && "$HIL_EC" -ne 124 ]]; then
+  if [[ "$HIL_EC" -ne 0 ]]; then
     rd_warn "vxworks_safety_hil exited with code $HIL_EC (see $HIL_LOG)"
   fi
 fi
@@ -98,11 +111,23 @@ rd_log "report: $REPORT"
 if [[ "$RD_DRY_RUN" == "true" ]]; then
   rd_log "[dry-run] skipping pass criteria"
   rd_mark_stage_completed
-elif [[ -f "$HIL_LOG" ]] && grep -q -E "(uplink|UPLINK|\\\$AUV)" "$HIL_LOG"; then
+elif [[ "$RD_TARGET" == "mock" ]] \
+  && [[ "$HIL_EC" -eq 0 || "$HIL_EC" -eq 1 ]] \
+  && [[ "$(grep -c '✓ PASS:' "$HIL_LOG" || true)" -eq 3 ]] \
+  && [[ "$(grep -c '✗ FAIL:' "$HIL_LOG" || true)" -eq 2 ]] \
+  && grep -q 'FAIL: UdpLogger 日志' "$HIL_LOG" \
+  && grep -q 'FAIL: Jetson 失联 Bit14' "$HIL_LOG"; then
+  rd_log "mock profile: 3 generic link tests PASS; 2 device-only tests expected FAIL"
+  rd_mark_stage_completed
+elif [[ "$RD_TARGET" != "mock" ]] \
+  && [[ "$HIL_EC" -eq 0 ]] \
+  && [[ "$(grep -c '✓ PASS:' "$HIL_LOG" || true)" -eq 5 ]] \
+  && ! grep -q '✗ FAIL:' "$HIL_LOG"; then
   rd_mark_stage_completed
 else
-  rd_warn "no uplink frames detected in HIL log; stage NOT marked passed"
+  rd_warn "S1 requires exit=0 and all 5 UDP tests PASS; stage NOT marked passed"
   rd_warn "see $HIL_LOG and docs/real_deployment/01_stage1_link_audit.md"
+  exit 1
 fi
 
 rd_log "S1 done."

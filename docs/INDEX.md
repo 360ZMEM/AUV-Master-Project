@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 论文写作与图像制作 | [可复用规则](thesis/WRITING_AND_FIGURE_RULES.md) | 正文、公式、图源与论文结果放行均核对当前证据 |
 | 环境、依赖与首次运行 | [安装说明](user-guide/00_install.md)、[首次运行](user-guide/01_quick_start.md) | Ubuntu 22.04 + ROS 2 Humble 是 ROS 主线前提 |
-| 使用脚本、上位机和 bag | [使用者指南](user-guide/INDEX.md) | 命令须按当前代码复核 |
+| 使用脚本、上位机和 bag | [使用者指南](user-guide/INDEX.md)、[Jetson auv L0–L6 命令](user-guide/15_auv_l0_l6_commands.md) | 命令须按当前代码复核 |
 | ROS 与系统架构 | [内部文档](internals/INDEX.md)、[brain_linux](../brain_linux/README.md) | 当前实现以代码和同版测试为准 |
 | 仿真与磁探测 | [sim_holoocean](../sim_holoocean/README.md)、[AUV-Master-Mag](../AUV-Master-Mag/README.md) | 仿真结果不能替代实艇证据 |
 | S0–S6 软件证据与离线对照 | [永久入口](../AUV-EVID-S0S6.md)、[工具说明](../tools/auv_evidence/README.md)、[PCAP文件观察](../tools/auv_evidence/PCAP.md)、[退化与重捕](../tools/auv_evidence/DEGRADATION.md)、[已有方法配对](../tools/auv_evidence/ATTRIBUTION.md) | 以永久 PLAN/OUTPUT、同版测试和封口 run 为准；来源不明抓包仅UNVERIFIED，SYNTHETIC回放不构成现场验收 |

@@ -48,7 +48,8 @@ if [[ "${RD_S0_SKIP_BUILD:-0}" != "1" ]]; then
       set +u; source /opt/ros/humble/setup.bash; set -u
     fi
     colcon build --merge-install --event-handlers console_direct+ \
-      --packages-select auv_interfaces auv_bridge || colcon build --packages-select auv_bridge
+      --build-base build/l0_preflight --install-base install/l0_preflight \
+      --packages-select auv_common auv_interfaces auv_bridge
   " || ANY_FAIL=1
 else
   rd_log "step 01_colcon_build: skipped (RD_S0_SKIP_BUILD=1)"
@@ -56,7 +57,16 @@ fi
 
 # Step 2: pytest of bridge package (offline, deterministic)
 run_step "02_pytest_bridge" bash -lc "
+  set -e
   cd '$RD_ROOT_DIR'
+  if [ -f /opt/ros/humble/setup.bash ]; then
+    set +u; source /opt/ros/humble/setup.bash; set -u
+  fi
+  if [ -f brain_linux/install/l0_preflight/setup.bash ]; then
+    set +u; source brain_linux/install/l0_preflight/setup.bash; set -u
+  elif [ -f brain_linux/install/setup.bash ]; then
+    set +u; source brain_linux/install/setup.bash; set -u
+  fi
   python3 -m pytest brain_linux/src/auv_bridge/test/ -x -q || python3 -m pytest brain_linux/src/auv_bridge/test/ -q
 " || ANY_FAIL=1
 

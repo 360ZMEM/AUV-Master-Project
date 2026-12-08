@@ -14,12 +14,13 @@ C# 源码参考：Form1.cs UdpClient 使用 (lines 79-91, 399-434)
 4. socket 生命周期管理
 
 通信参数：
-- 本地地址: 默认 192.168.0.11:21
-- 目标地址: 默认 192.168.0.101:52364
+- 本地/目标地址由 YAML 配置决定（见 console_config*.yaml：回环联调用 127.0.0.1:52366，
+  Jetson 中心 PC 用 192.168.0.10:52366→192.168.0.11:52364，入口A 直连才用 .101:21）
 - 缓冲区大小: 2048 字节
 """
 
 import socket
+import sys
 from PySide6.QtCore import QObject, Signal
 
 
@@ -115,6 +116,15 @@ class UDPCommunicator(QObject):
 
             # 创建 UDP socket (AF_INET=IPv4, SOCK_DGRAM=UDP)
             self.socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+            # K41: Windows 上向无监听端口发包会触发 ICMP 端口不可达，
+            # 导致同一 socket 后续 recvfrom 抛 10054(WSAECONNRESET) 刷屏。
+            # SIO_UDP_CONNRESET=0 关闭该错误传播；Linux/异常时静默跳过。
+            if sys.platform == "win32":
+                try:
+                    self.socket.ioctl(0x9800000C, False)
+                except OSError:
+                    pass
 
             # 绑定到本地地址和端口
             self.socket.bind((self.local_ip, self.local_port))

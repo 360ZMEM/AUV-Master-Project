@@ -40,6 +40,8 @@ STACK_LOG="${RD_RUN_DIR}/stack.log"
 DIFF_LOG="${RD_RUN_DIR}/shadow_diff.log"
 DIFF_CSV="${RD_RUN_DIR}/shadow_diff.csv"
 BRAIN_PARAMS_FILE="$(rd_brain_params_file)"
+STACK_PID=""
+DIFF_PID=""
 
 # 1) 后台启动 mock AMD（仅 mock 目标）+ 日志接收
 rd_start_log_receiver_bg
@@ -56,8 +58,10 @@ else
       "params_file:=${BRAIN_PARAMS_FILE}" \
       passive_mode:=true \
     > "$STACK_LOG" 2>&1 ) &
-  rd_track_bg_pid "$!"
+  STACK_PID=$!
+  rd_track_bg_pid "$STACK_PID"
   sleep 8  # 等待 colcon build + 节点起来
+  kill -0 "$STACK_PID" 2>/dev/null || { rd_die "stack exited during startup; see $STACK_LOG"; }
 fi
 
 # 3) 启动 shadow_diff_recorder
@@ -68,7 +72,8 @@ else
   python3 "${RD_ROOT_DIR}/tools/shadow_diff_recorder.py" \
       --csv "$DIFF_CSV" --duration "$DURATION_S" \
       > "$DIFF_LOG" 2>&1 &
-  rd_track_bg_pid "$!"
+  DIFF_PID=$!
+  rd_track_bg_pid "$DIFF_PID"
 fi
 
 # 4) 等待 duration（trap 会清理）
@@ -103,6 +108,25 @@ REPORT="${RD_RUN_DIR}/report.md"
 
 if [[ "$RD_DRY_RUN" == "true" ]]; then
   rd_log "[dry-run] skipping pass criteria"
+else
+  [[ -n "$DIFF_PID" ]] && wait "$DIFF_PID" || rd_die "shadow recorder failed"
+  [[ -n "$STACK_PID" ]] && wait "$STACK_PID" || stack_ec=$?
+  [[ "${stack_ec:-0}" -eq 0 || "${stack_ec:-0}" -eq 124 ]] || rd_die "stack failed exit=${stack_ec:-unknown}"
+  python3 - "$DIFF_CSV" "$DIFF_LOG" <<'PY' || rd_die "S3 requires feedback samples and RMSE within thresholds"
+import csv, math, re, sys
+csv_path, log_path = sys.argv[1:]
+with open(csv_path, newline="", encoding="utf-8") as handle:
+    rows = list(csv.DictReader(handle))
+if len(rows) < 2:
+    raise SystemExit("insufficient shadow samples")
+text = open(log_path, encoding="utf-8").read()
+match = re.search(r"RMSE heading=([0-9.]+)° depth=([0-9.]+)m", text)
+if not match:
+    raise SystemExit("missing RMSE summary")
+heading, depth = map(float, match.groups())
+if not (math.isfinite(heading) and math.isfinite(depth) and heading < 10.0 and depth < 0.5):
+    raise SystemExit(f"RMSE out of range: heading={heading}, depth={depth}")
+PY
 fi
 rd_mark_stage_completed
 rd_log "S3 done."
